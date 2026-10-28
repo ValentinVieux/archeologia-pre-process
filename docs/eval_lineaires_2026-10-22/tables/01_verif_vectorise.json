@@ -1,0 +1,17 @@
+{
+ "parcellaire": {
+  "identique": true,
+  "seuil_f1max": 0.185,
+  "ref": 0.185
+ },
+ "talus_fosse": {
+  "identique": true,
+  "seuil_f1max": 0.225,
+  "ref": 0.225
+ },
+ "chemin_creux": {
+  "identique": true,
+  "seuil_f1max": 0.15,
+  "ref": 0.15
+ }
+}

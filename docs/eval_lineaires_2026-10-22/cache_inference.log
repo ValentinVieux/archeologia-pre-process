@@ -1,0 +1,40 @@
+[2026-10-22 11:34:27] [WARNING] rf-detr - Using a different number of positional encodings than DINOv2, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.
+[2026-10-22 11:34:27] [WARNING] rf-detr - Using patch size 12 instead of 14, which means we're not loading DINOv2 backbone weights. This is not a problem if finetuning a pretrained RF-DETR model.
+[2026-10-22 11:34:27] [WARNING] rf-detr - load_pretrain_weights: args.num_queries absent; inferred ckpt_num_queries=200 from tensor rows 2600 ÷ ckpt_group_detr=13.
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+loading annotations into memory...
+Done (t=0.49s)
+creating index...
+index created!
+valid 0/1558 4s
+valid 100/1558 29s
+valid 200/1558 56s
+valid 300/1558 83s
+valid 400/1558 115s
+valid 500/1558 147s
+valid 600/1558 180s
+valid 700/1558 212s
+valid 800/1558 240s
+valid 900/1558 279s
+valid 1000/1558 312s
+valid 1100/1558 347s
+valid 1200/1558 383s
+valid 1300/1558 418s
+valid 1400/1558 452s
+valid 1500/1558 495s
+valid : 1558 images, 276353 prédictions, 530s
+loading annotations into memory...
+Done (t=0.25s)
+creating index...
+index created!
+test 0/830 0s
+test 100/830 36s
+test 200/830 75s
+test 300/830 119s
+test 400/830 160s
+test 500/830 202s
+test 600/830 244s
+test 700/830 279s
+test 800/830 316s
+test : 830 images, 147758 prédictions, 333s
+exit 0

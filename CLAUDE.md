@@ -21,7 +21,7 @@ les noms bruts sur la taxonomie, avec validation humaine de chaque décision.
 .venv\Scripts\python.exe -m audit "<dataset-path>" [--no-open]   # audit d'une livraison
 .venv\Scripts\python.exe tests\run_all.py                        # TOUS les auto-tests (la porte de parité venv_onnx se lance à part, cf. bloc bench)
 .venv\Scripts\python.exe tools\dispatch_roboflow.py <attr.json> <zips> <staging>  # cf. /dispatch-roboflow
-.venv\Scripts\python.exe tools\build_v2_index.py "<racine data_regions_v2>"       # régénère index.html
+.venv\Scripts\python.exe tools\build_v2_index.py "<racine zones>"       # régénère index.html
 .venv\Scripts\python.exe tools\build_haye_gpkg.py [--out <dossier>]  # reconstruit le GPKG de 54_foret_de_haye
 .venv\Scripts\python.exe tools\build_fontainebleau_gpkg.py <source> [--out <dossier>]  # reconstruit le GPKG de 77_fontainebleau (Digit_*.shp)
 .venv\Scripts\python.exe tools\slice_zone.py <config.yaml> [--out <dossier>] [--seed N] [--split-depuis <split_manifest.yaml>]  # tuiles 648px + split spatial (cf. configs\) ; --split-depuis = reprendre l'affectation blocs->split d'un manifest antérieur (jamais re-tirer un split)
@@ -300,7 +300,7 @@ affiché dans le journal de fin de run et le rapport de traitement du plugin.
   dans `seuils_provenance` ; une éval ancienne ne se convertit pas (il faut les masques :
   réinférer, ou relire un `--masques-cache`).
 - **Nommage des configs de découpe** (2026-08-31) : toute NOUVELLE config suit
-  `<famille>_<zone_id>_ld648_v<N>.yaml` (zone_id = id data_regions_v2, ex.
+  `<famille>_<zone_id>_ld648_v<N>.yaml` (zone_id = id zones, ex.
   `ponctuelles_41_blois_ld648_v2`) ; l'existant n'est PAS renommé (référencé par les
   manifestes). Le champ `zone:` porte l'id CANONIQUE `<region>/<dept>_<site>`
   (jointure zone↔modèle — les ids inventés d'enclos_fr ont été patchés le 2026-08-31).
@@ -380,7 +380,7 @@ un dossier par chantier, nommé comme le corpus ou le modèle visé (`ponctuelle
 chantier à la racine du disque.
 
 - **Rien de durable ne vit là** : tout ce qui compte a une destination pérenne — Drive
-  `data_regions_v2/<zone>/` (sources, GPKG d'entités, MNT/LD), Drive
+  `zones/<zone>/` (sources, GPKG d'entités, MNT/LD), Drive
   `model-training/<famille>/` (datasets, corpus, runs, évaluations, package), repo
   (configs, manifests, notebook `docs/google_collab/`), plugin `data/models/`.
   Le brouillon est une copie de travail, jamais l'original.
@@ -404,6 +404,16 @@ chantier à la racine du disque.
   supprime rien, il faut demander.
 - Les dossiers de travail du repo (`datasets\`, `corpus\`, `audits\`) suivent la même
   règle : jetables une fois déposés, régénérables depuis les configs commitées.
+- **Les données lourdes vivent sur D:, jamais sur C:** (règle utilisateur 2026-10-26 : C: n'a
+  plus de place). `corpus\` et `datasets\` sont des **jonctions** vers
+  `D:\training-models\corpus` et `D:\training-models\datasets` : les chemins relatifs des
+  outils (`corpus\<nom>`, `datasets\<dataset>`) restent valables et tout ce qui s'y écrit va
+  sur D:. Ne jamais supprimer ni recréer ces dossiers en dossiers ordinaires (une jonction
+  absente se repose par `New-Item -ItemType Junction -Path corpus -Target D:\training-models\corpus`) ;
+  vérifier `(Get-Item corpus).LinkType` = `Junction` avant un gros `build_corpus`/`slice_zone`.
+  Tout autre dossier lourd (exports, runs, MNT, mosaïques, audits volumineux) se crée
+  directement sur D: (`D:\training-models\…` ou `D:\brouillons\<chantier>\`), jamais dans le repo
+  ni dans le profil utilisateur.
 
 ## Pièges de session (outil Bash, encodage, Drive) — mesurés 2026-09-06/08
 
@@ -444,10 +454,14 @@ Cinq variantes de livraison cassées rencontrées en une semaine (2026-08) ; rè
   G:/D:, relancer via `Start-Process GoogleDriveFS.exe`, attendre le remontage ;
   robocopy exit 1 = succès (piège connu).
 
-## Stockage Drive — data_regions_v2
+## Stockage Drive — zones
 
-Racine : `G:\Mon Drive\Archeologia\Archeologia_Shared\data\data_regions_v2`.
-L'ancien `data_regions` (même parent) est **GELÉ** : lecture seule, ne jamais y écrire.
+Racine : `G:\Mon Drive\Archeologia\Archeologia_Shared\data\zones`.
+Renommages du 2026-10-28 (audit `docs/audit_donnees_2026-10-28/`) : `zones` →
+`zones` (base principale, COMPLÈTE : toute source y est) ; `data_regions` (v1) →
+`_backup_data_regions_2025`, lecture seule, en cours de vidage (sources déplacées dans `zones`,
+sorties pipeline 2025 à purger) — ne jamais y écrire ni y chercher une source. Toute livraison
+reçue non auditée va dans `zones/_inbox/<livraison>/`.
 Rapport d'audit fondateur : https://claude.ai/code/artifact/c1ccfd2e-37b0-4bfc-bf8e-7c853b3bfb03
 Audit du workflow + consolidation (2026-08-31) : `docs/audit_workflow_2026-08.html`
 (artifact : https://claude.ai/code/artifact/a20c288a-b872-4abe-8a3a-119ab8133f81)
@@ -461,7 +475,7 @@ Audit du workflow + consolidation (2026-08-31) : `docs/audit_workflow_2026-08.ht
   règle « ne pas éditer en place sur G:, redéposer » tient. Convention : **le MNT de base et
   ses indices vont TOUJOURS dans `raw/MNT/`** (même endroit dans chaque zone). Les dalles
   LiDAR IGN source (`.laz`, ~100-140 Go/zone, re-téléchargeables) ne sont **pas** en cloud
-  (pointeur manifest) ; les prédictions/détections du modèle restent **hors** `data_regions_v2`
+  (pointeur manifest) ; les prédictions/détections du modèle restent **hors** `zones`
   (pipeline_results local — risque de contamination si mêlées au raw). `transformed/` renommé
   `training/` le 2026-07-22.
 - Tags Roboflow par image : `<zone_id>` + `<region>`. Sous-classes : `<entite>_<site>`
@@ -474,15 +488,16 @@ Audit du workflow + consolidation (2026-08-31) : `docs/audit_workflow_2026-08.ht
   non bloquante), `DÉCISION <date>:` (actée, informative), sans préfixe = info. Toujours
   écrire les nouvelles notes avec ces préfixes.
 - Interdits absolus : supprimer/déplacer sans décision humaine explicite ; éditer un
-  fichier en place sur G: (copie locale puis re-dépôt) ; écrire dans data_regions v1.
+  fichier en place sur G: (copie locale puis re-dépôt) ; écrire dans `_backup_data_regions_2025`.
 - Écritures massives vers G: : toujours staging local puis `robocopy /E /MT:16`.
 - Workflows : `/dispatch-roboflow` (ranger des exports), `/audit-dataset` (auditer
   une livraison vecteur).
 - Arbitrages pendants : aucun. Dept 44 : digitalisation **livrée le 2026-09-09** (après
-  relance du 2026-07-16), rangée dans `D:\data_regions\Loire Atlantique\` — hors Drive
-  pour l'instant : `data/Digitalisation_dept_44/LiDAR_2024_2025_Digit_synthèse.gpkg`
-  (3 882 polygones EPSG:2154, campagnes 2024/2025) + 1 317 dalles MNT 1 km 0,5 m +
-  rapports ; reste à auditer (`/audit-dataset`) puis à créer en zone data_regions_v2.
+  relance du 2026-07-16), déposée dans `zones/pays_de_la_loire/44_loire_atlantique/raw/`
+  (`LiDAR_2024_2025_Digit_synthèse.gpkg` 3 882 polygones EPSG:2154, campagnes 2024/2025 ;
+  `MNT/` 1 319 dalles communales + 6 120 dalles km 0,5 m ; `docs/` rapports ; copie locale
+  `D:\data_regions\Loire Atlantique\`) ; reste à auditer (`/audit-dataset`) puis
+  `/prepare-zone-training`.
   Vosges saônoises : résolu 2026-07-16 — Bourgogne-Franche-Comté confirmée par
   l'utilisateur (Mélisey 70270, Haute-Saône).
 - Décisions actées 2026-07-27 (54_foret_de_haye, fusion parcellaire v1/v2) : quand deux

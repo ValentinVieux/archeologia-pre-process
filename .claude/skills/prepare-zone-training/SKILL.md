@@ -1,7 +1,7 @@
 ---
 name: prepare-zone-training
 description: >
-  Préparer une zone de data_regions_v2 pour l'entraînement segmentation : GPKG
+  Préparer une zone du Drive (data/zones) pour l'entraînement segmentation : GPKG
   d'entités depuis la livraison auditée, découpe en tuiles 648 px avec split
   spatial par blocs, boucle de vérification, carte de contrôle, dépôt Drive.
   Utiliser quand l'utilisateur dit « prépare la zone X », « découpe X pour
@@ -9,7 +9,7 @@ description: >
   « slice cette zone », « prepare zone for training ».
 argument-hint: <zone, ex. ile_de_france/78_rambouillet>
 entrees:
-  - "zone data_regions_v2 AUDITÉE (0 inconnu, aliases tracés — sinon /audit-dataset)"
+  - "zone zones AUDITÉE (0 inconnu, aliases tracés — sinon /audit-dataset)"
   - "raster LD 0,5 m/px en copie locale (VRT) ; absent -> chaîne telecharger_dalles_ign -> mosaique_mnt -> generer_ld"
 sorties:
   - "configs/vecteurs_<zone>.yaml + configs/<famille>_<zone_id>_ld648_v1.yaml (commitées)"
@@ -32,7 +32,9 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
   produit par le pipeline v2.0 (run sur D:\pipeline_results, dépôt raw\<Zone>_MNT_IGN,
   ou run v1 gelé en lecture seule). Absent → le signaler (TODO manifest), c'est un
   préalable côté utilisateur. Toujours travailler sur COPIE LOCALE (les outils
-  refusent G:) ; vérifier le nom réel du VRT (souvent `tif\index*.vrt`).
+  refusent G:), **sur D:, jamais sur C:** (plus de place, règle 2026-10-26 ; `datasets\` est
+  une jonction vers `D:\training-models\datasets`, cf. CLAUDE.md) ; vérifier le nom réel du
+  VRT (souvent `tif\index*.vrt`).
 - **Contrôle d'alignement OBLIGATOIRE du raster** (leçon 2026-09-06) : tout LD livré en
   images (payload Roboflow, dalles JPEG/TIF d'un archéologue) ou régénéré passe
   `tools\verif_alignement_ld.py <reference> <raster>` contre une référence indépendante
@@ -114,7 +116,7 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
 
 ## Garde-fous
 - Boucle de vérification NON NÉGOCIABLE : aucune livraison avant verdict conforme.
-- Zéro écriture sur G: hors staging+robocopy ; data_regions v1 = lecture seule.
+- Zéro écriture sur G: hors staging+robocopy ; `_backup_data_regions_2025` (ex data_regions v1) = lecture seule.
 - Sorties locales régénérables non commitées ; les configs YAML, si.
 - Relancer la skill sur une zone déjà préparée : zéro question, re-vérification puis
   arrêt (idempotence via manifestes et hashes).

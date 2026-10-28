@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Génère l'index HTML auto-suffisant de data_regions_v2.
+"""Génère l'index HTML auto-suffisant de zones.
 
 Usage :
-    .venv\\Scripts\\python.exe tools\\build_v2_index.py <racine_data_regions_v2> [-o index.html]
+    .venv\\Scripts\\python.exe tools\\build_v2_index.py <racine_zones> [-o index.html]
 
 Scanne la racine (manifest.yaml des zones, upload_manifest.yaml des datasets,
 _annotations.coco.json, raw/, _a_trier/, _archives_roboflow/) et écrit

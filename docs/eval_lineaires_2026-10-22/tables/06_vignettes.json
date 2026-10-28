@@ -1,0 +1,74 @@
+[
+ {
+  "cas": "bonne",
+  "classe": "parcellaire",
+  "image": "54_foret_de_haye_r0042_c0034.png",
+  "zone": "grand_est/54_foret_de_haye",
+  "split": "test",
+  "conf": 0.49060335755348206,
+  "n_preds_affichees": 1
+ },
+ {
+  "cas": "decalee",
+  "classe": "parcellaire",
+  "image": "41_blois_r0046_c0035.png",
+  "zone": "centre_val_de_loire/41_blois",
+  "split": "valid",
+  "conf": 0.27762332558631897,
+  "n_preds_affichees": 1
+ },
+ {
+  "cas": "fausse",
+  "classe": "parcellaire",
+  "image": "54_foret_de_haye_r0028_c0028.png",
+  "zone": "grand_est/54_foret_de_haye",
+  "split": "test",
+  "conf": 0.4113696813583374,
+  "n_preds_affichees": 1
+ },
+ {
+  "cas": "fine_dans_masque",
+  "classe": "parcellaire",
+  "image": "54_foret_de_haye_r0040_c0034.png",
+  "zone": "grand_est/54_foret_de_haye",
+  "split": "test",
+  "conf": 0.5251889228820801,
+  "n_preds_affichees": 1
+ },
+ {
+  "cas": "large_sur_axe",
+  "classe": "parcellaire",
+  "image": "54_foret_de_haye_r0040_c0024.png",
+  "zone": "grand_est/54_foret_de_haye",
+  "split": "test",
+  "conf": 0.277319997549057,
+  "n_preds_affichees": 1
+ },
+ {
+  "cas": "fragmentee",
+  "classe": "parcellaire",
+  "image": "41_blois_r0039_c0035.png",
+  "zone": "centre_val_de_loire/41_blois",
+  "split": "valid",
+  "conf": null,
+  "n_preds_affichees": 3
+ },
+ {
+  "cas": "bonne",
+  "classe": "talus_fosse",
+  "image": "77_fontainebleau_r0012_c0058.png",
+  "zone": "ile_de_france/77_fontainebleau",
+  "split": "test",
+  "conf": 0.8126296997070312,
+  "n_preds_affichees": 1
+ },
+ {
+  "cas": "bonne",
+  "classe": "chemin_creux",
+  "image": "78_rambouillet_r0040_c0005.png",
+  "zone": "ile_de_france/78_rambouillet",
+  "split": "valid",
+  "conf": 0.4797287583351135,
+  "n_preds_affichees": 1
+ }
+]

@@ -1,7 +1,7 @@
 ---
 name: dispatch-roboflow
 description: >
-  Ranger des exports Roboflow (zips COCO) dans data_regions_v2 sur le Drive :
+  Ranger des exports Roboflow (zips COCO) dans data/zones sur le Drive :
   attribution des images à leur zone, split des COCO, tags zone+région,
   manifestes, régénération de l'index. Utiliser quand l'utilisateur dit
   « dispatch les datasets », « range les exports roboflow », « j'ai téléchargé
@@ -11,16 +11,16 @@ argument-hint: <dossier-des-zips>
 entrees:
   - "zips d'exports Roboflow (COCO) + attribution.json (image -> zone)"
 sorties:
-  - "data_regions_v2/<region>/<zone>/training/roboflow/<dataset>/ (COCO filtré + upload_manifest.yaml)"
+  - "zones/<region>/<zone>/training/roboflow/<dataset>/ (COCO filtré + upload_manifest.yaml)"
   - "index.html v2 régénéré"
 suivant: [audit-dataset]
 ---
 
-# Dispatch d'exports Roboflow vers data_regions_v2
+# Dispatch d'exports Roboflow vers zones
 
 Interagir en français. Racine cible :
-`G:\Mon Drive\Archeologia\Archeologia_Shared\data\data_regions_v2` (voir CLAUDE.md
-§ Stockage Drive pour les règles — notamment : ne JAMAIS écrire dans `data_regions`
+`G:\Mon Drive\Archeologia\Archeologia_Shared\data\zones` (voir CLAUDE.md
+§ Stockage Drive pour les règles — notamment : ne JAMAIS écrire dans `_backup_data_regions_2025`
 v1, ne rien supprimer ; `raw/` n'est plus « immuable » au sens strict mais ne
 s'édite JAMAIS en place — copie locale puis redépôt, règle actuelle du § Stockage).
 
@@ -71,7 +71,7 @@ quarantaine ; décisions prises. Proposer (sans exécuter d'office) le commit de
 évolutions d'outillage/skill et la mise à jour de la mémoire de session.
 
 ## Garde-fous
-- Zéro suppression, zéro modification des zips sources et de data_regions (v1).
+- Zéro suppression, zéro modification des zips sources et du backup `_backup_data_regions_2025`.
 - Les résolutions d'ambiguïté sont des décisions utilisateur, jamais des
   suppositions silencieuses.
 - Idempotence : le dispatch saute les fichiers déjà présents (le script vérifie

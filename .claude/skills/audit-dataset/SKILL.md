@@ -9,7 +9,7 @@ description: >
   chemin d'une nouvelle livraison.
 argument-hint: <chemin-du-dossier-dataset>
 entrees:
-  - "livraison vecteur brute (dossier local ou raw/ d'une zone data_regions_v2)"
+  - "livraison vecteur brute (dossier local ou raw/ d'une zone du Drive `data/zones`, ou `zones/_inbox/<livraison>/`)"
 sorties:
   - "audits/<nom-normalise>/ (audit.json + report.html, régénérables)"
   - "taxonomy/aliases.yaml (append-only) + entités candidates (commit proposé)"

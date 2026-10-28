@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>data_regions_v2 — index des zones</title>
+<title>zones — index des zones</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -133,7 +133,7 @@
 <div class="wrap">
   <header>
     <span class="eyebrow">Archéolog'IA · stockage structuré des zones</span>
-    <h1>data_regions_v2 — index des zones</h1>
+    <h1>zones — index des zones</h1>
     <div class="sub" id="subtitle"></div>
     <div class="stats" id="stats"></div>
   </header>
@@ -404,7 +404,7 @@ document.getElementById("zones-detail").innerHTML = Object.keys(byRegion).sort()
         ${z.raw.subdirs.length ? `<div class="sub mono">${z.raw.subdirs.map(esc).join(" · ")}</div>` : ""}
         <div class="sub">${Object.entries(z.raw.exts).map(([e, n]) => `${esc(e)}×${n}`).join(", ")}${z.raw.exts_autres ? ` +${z.raw.exts_autres} autres` : ""}</div>
         ${annonce}
-      </div>` : `<div class="box"><div class="bt">raw / vérité terrain</div><span class="na">vide — livraison brute encore dans data_regions (v1)</span>${annonce}</div>`;
+      </div>` : `<div class="box"><div class="bt">raw / vérité terrain</div><span class="na">vide — livraison brute non déposée (voir _inbox/)</span>${annonce}</div>`;
     const vecBox = z.vecteurs ? `<div class="box"><div class="bt">training / vecteurs</div>
         <b>${fi(z.vecteurs.n_files)}</b> fichiers · ${fs(z.vecteurs.size)}
         ${(z.vecteurs.gpkg || []).map(g => `<div class="sub"><span class="mono">${esc(g.file)}</span> :
@@ -508,7 +508,7 @@ document.getElementById("archives-list").innerHTML = D.archives.length
   : `<div class="card"><span class="na">Aucune archive.</span></div>`;
 
 document.getElementById("foot").innerHTML =
-  `Régénérer cet index : <code>.venv\\Scripts\\python.exe tools\\build_v2_index.py "&lt;chemin data_regions_v2&gt;"</code> ` +
+  `Régénérer cet index : <code>.venv\\Scripts\\python.exe tools\\build_v2_index.py "&lt;chemin zones&gt;"</code> ` +
   `(repo <a href="https://github.com/ValentinVieux/archeologia-pre-process">archeologia-pre-process</a>).`;
 
 applyFilter();

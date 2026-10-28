@@ -654,7 +654,7 @@ def construire(racine, depot=None, plugin=None, seuil_fragile=30, min_train=100)
         "dans la fenêtre [bas du plateau F1 ≥ 95 % ; F1-max], cf. glossaire). "
         + (f"Manifestes de corpus : {len(manifestes)} (dépôt {e(Path(depot).name)}). " if depot else "")
         + (f"Plugin : {e(Path(plugin).name)}. " if plugin else "")
-        + "<a href='../data/data_regions_v2/index.html'>→ index data_regions_v2</a></p>",
+        + "<a href='../data/zones/index.html'>→ index zones</a></p>",
     ]
     avert_idx = len(parties)  # les avertissements de lecture des fiches s'ajoutent ici
 
@@ -825,7 +825,7 @@ def construire(racine, depot=None, plugin=None, seuil_fragile=30, min_train=100)
 
 
 def maj_registre(racine, chemin_registre):
-    """Met à jour modeles.yaml (registre zone<->modèle de data_regions_v2) en MERGE :
+    """Met à jour modeles.yaml (registre zone<->modèle de zones) en MERGE :
     les champs manuels des entrées existantes (statut, entites, notes, zones) sont
     conservés ; chaque run porteur d'un metriques_eval.json est ajouté/actualisé
     avec son bloc `evaluation` et ses zones mesurées. Remplace la mise à jour
@@ -881,7 +881,7 @@ def main():
     ap.add_argument("--min-train", type=int, default=100,
                     help="annotations train par zone × classe en dessous desquelles la classe est « rare »")
     ap.add_argument("--registre", default=None,
-                    help="modeles.yaml de data_regions_v2 à mettre à jour (merge)")
+                    help="modeles.yaml de zones à mettre à jour (merge)")
     a = ap.parse_args()
     sortie = a.out or os.path.join(a.racine, "index.html")
     page = construire(a.racine, depot=a.depot, plugin=a.plugin,

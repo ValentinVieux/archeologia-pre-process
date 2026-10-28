@@ -68,8 +68,8 @@ direct dans QGIS** le GPKG sur lequel on travaille.
   une zone manquante.**
 - Référence v2 : `zones\<zone>\*_v2.gpkg` (ellipses, mêmes `uid`) — comparer bbox à
   bbox. `raw/` du Drive : jamais modifié.
-- Destination : `data_regions_v2/<region>/<zone>/training/vecteurs/<zone>_entites_l93_v3.gpkg`
-  (numéro = génération des datasets). Détections brutes hors data_regions_v2.
+- Destination : `zones/<region>/<zone>/training/vecteurs/<zone>_entites_l93_v3.gpkg`
+  (numéro = génération des datasets). Détections brutes hors zones.
 
 ## Opérations
 

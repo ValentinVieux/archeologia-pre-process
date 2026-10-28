@@ -42,6 +42,9 @@ aucune recette — bras d'expérience irreproductible (audit 2026-08-31).
 - `build_corpus` (cf. CLAUDE.md). **GARDE-FOU rmtree : `--out` désigne le dossier
   DU corpus, DÉTRUIT puis reconstruit. Défaut `corpus\<nom>`. Ne JAMAIS passer
   `--out corpus`, ni un dossier contenant autre chose, ni le dossier des datasets.**
+- Le corpus s'écrit **sur D:, jamais sur C:** (règle 2026-10-26) : `corpus\` est une jonction
+  vers `D:\training-models\corpus` ; vérifier `(Get-Item corpus).LinkType` = `Junction` avant
+  de construire (cf. CLAUDE.md), et ne jamais passer un `--out` sous `C:\`.
 
 ## Étape 3 — Boucle de vérification
 - **`verif_corpus`** jusqu'à CONFORME (recomptes par classe/split/zone depuis les

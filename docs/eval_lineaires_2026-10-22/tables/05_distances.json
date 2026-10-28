@@ -1,0 +1,155 @@
+{
+ "parcellaire": {
+  "n": 13911,
+  "n_fausses_couv": 6342,
+  "largeur_pred_m": {
+   "mediane": 8.12,
+   "p10": 6.9,
+   "p90": 9.94,
+   "mediane_vraies": 8.07,
+   "mediane_fausses": 8.21
+  },
+  "longueur_pred_m": {
+   "mediane": 87.5
+  },
+  "fausses_couv_mais_axe_5m": 862,
+  "fausses_couv_mais_axe_10m": 1927,
+  "vraies_couv_mais_axe_5m_non": 43,
+  "hist_med_axe_fausses_m": [
+   33,
+   245,
+   557,
+   569,
+   515,
+   488,
+   292,
+   444,
+   3199
+  ],
+  "hist_med_axe_vraies_m": [
+   5975,
+   1243,
+   302,
+   44,
+   5,
+   0,
+   0,
+   0,
+   0
+  ],
+  "bornes_hist": [
+   0,
+   2,
+   3.5,
+   5,
+   7,
+   10,
+   15,
+   20,
+   30,
+   60
+  ]
+ },
+ "talus_fosse": {
+  "n": 4373,
+  "n_fausses_couv": 1868,
+  "largeur_pred_m": {
+   "mediane": 7.51,
+   "p10": 6.44,
+   "p90": 8.86,
+   "mediane_vraies": 7.53,
+   "mediane_fausses": 7.46
+  },
+  "longueur_pred_m": {
+   "mediane": 103.5
+  },
+  "fausses_couv_mais_axe_5m": 61,
+  "fausses_couv_mais_axe_10m": 120,
+  "vraies_couv_mais_axe_5m_non": 3,
+  "hist_med_axe_fausses_m": [
+   8,
+   26,
+   25,
+   29,
+   32,
+   44,
+   45,
+   88,
+   1571
+  ],
+  "hist_med_axe_vraies_m": [
+   2231,
+   263,
+   8,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "bornes_hist": [
+   0,
+   2,
+   3.5,
+   5,
+   7,
+   10,
+   15,
+   20,
+   30,
+   60
+  ]
+ },
+ "chemin_creux": {
+  "n": 527,
+  "n_fausses_couv": 293,
+  "largeur_pred_m": {
+   "mediane": 7.78,
+   "p10": 6.53,
+   "p90": 9.45,
+   "mediane_vraies": 7.66,
+   "mediane_fausses": 7.95
+  },
+  "longueur_pred_m": {
+   "mediane": 78.0
+  },
+  "fausses_couv_mais_axe_5m": 22,
+  "fausses_couv_mais_axe_10m": 43,
+  "vraies_couv_mais_axe_5m_non": 0,
+  "hist_med_axe_fausses_m": [
+   1,
+   7,
+   13,
+   10,
+   12,
+   17,
+   12,
+   12,
+   209
+  ],
+  "hist_med_axe_vraies_m": [
+   177,
+   47,
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "bornes_hist": [
+   0,
+   2,
+   3.5,
+   5,
+   7,
+   10,
+   15,
+   20,
+   30,
+   60
+  ]
+ }
+}

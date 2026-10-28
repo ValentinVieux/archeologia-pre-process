@@ -51,7 +51,7 @@ import pandas as pd
 from shapely import STRtree, hausdorff_distance
 
 RAW = Path(
-    r"G:\Mon Drive\Archeologia\Archeologia_Shared\data\data_regions_v2"
+    r"G:\Mon Drive\Archeologia\Archeologia_Shared\data\zones"
     r"\grand_est\54_foret_de_haye\raw\Haye_Shp_fourni_par_archéologue"
 )
 CRS_SOURCE = 27572  # NTF (Paris) / Lambert zone II étendu — cf. .prj de la livraison

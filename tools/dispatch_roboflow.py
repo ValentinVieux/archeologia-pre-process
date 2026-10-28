@@ -1,4 +1,4 @@
-"""Dispatch des exports Roboflow (COCO zips) vers l'arborescence data_regions_v2.
+"""Dispatch des exports Roboflow (COCO zips) vers l'arborescence zones.
 
 Usage :
     .venv\\Scripts\\python.exe tools\\dispatch_roboflow.py <attribution.json> <dossier_zips> <staging_dir>

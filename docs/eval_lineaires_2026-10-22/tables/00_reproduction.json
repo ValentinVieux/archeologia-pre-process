@@ -1,0 +1,76 @@
+{
+ "ecarts_par_image": {
+  "n_pred": 0,
+  "cov_tp": 0,
+  "cov_fp": 0,
+  "cov_match": 0,
+  "iou_tp": 0,
+  "iou_fp": 0,
+  "images": 0
+ },
+ "totaux_cache": {
+  "n_pred": 424111,
+  "cov_tp": 72407,
+  "cov_fp": 351704,
+  "cov_match": 15218,
+  "iou_tp": 8869
+ },
+ "n_images": 2388,
+ "categories_rederivees_model_card": {
+  "parcellaire": [
+   {
+    "categorie": "possible",
+    "seuil": 0.26,
+    "garanti": 0.35,
+    "mesure": 0.53,
+    "n": 1837
+   },
+   {
+    "categorie": "probable",
+    "seuil": 0.3,
+    "garanti": 0.6,
+    "mesure": 0.664,
+    "n": 2674
+   },
+   {
+    "categorie": "quasi_certain",
+    "seuil": 0.5,
+    "garanti": 0.85,
+    "mesure": 0.9,
+    "n": 690
+   }
+  ],
+  "talus_fosse": [
+   {
+    "categorie": "possible",
+    "seuil": 0.25,
+    "garanti": 0.35,
+    "mesure": 0.555,
+    "n": 939
+   },
+   {
+    "categorie": "probable",
+    "seuil": 0.3,
+    "garanti": 0.6,
+    "mesure": 0.701,
+    "n": 1978
+   },
+   {
+    "categorie": "quasi_certain",
+    "seuil": 0.75,
+    "garanti": 0.85,
+    "mesure": 0.931,
+    "n": 58
+   }
+  ],
+  "chemin_creux": [
+   {
+    "categorie": "probable",
+    "seuil": 0.245,
+    "garanti": 0.6,
+    "mesure": 0.68,
+    "n": 178
+   }
+  ]
+ }
+}

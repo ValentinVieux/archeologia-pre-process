@@ -11,7 +11,7 @@ argument-hint: <secteur, ex. kerry | cork_03 (cf. suivi_corpus.yaml)>
 entrees:
   - "D:\\veille_irlande\\suivi_corpus.yaml (tracker) + dalles LiDAR GSI du secteur"
 sorties:
-  - "data_regions_v2/irlande/ie_<secteur>/ : <secteur>_annotations_vN.gpkg (source humain/pipeline)"
+  - "zones/irlande/ie_<secteur>/ : <secteur>_annotations_vN.gpkg (source humain/pipeline)"
   - "suivi_corpus.yaml à jour (+ copie de sauvegarde sur le Drive)"
 suivant: [corpus-entrainement]
 ---
@@ -54,7 +54,7 @@ nouveau secteur (objectif dans le tracker).
 - Fusionner vérité terrain humaine + propositions acceptées avec champ **`source`**
   (`humain` / `pipeline_vN`) → `<secteur>_annotations_vN.gpkg`. **Jamais d'écrasement :
   chaque extension = nouveau fichier _vN.**
-- Dépôt `data_regions_v2\irlande\ie_<secteur>\` (staging local puis robocopy, hash
+- Dépôt `zones\irlande\ie_<secteur>\` (staging local puis robocopy, hash
   vérifié, note DÉCISION au manifest, double attribution CC-BY SMR+GSI) puis
   `build_v2_index`. Mettre à jour cumuls et statuts du tracker, et **copier
   `suivi_corpus.yaml` vers le Drive du corpus** (D: n'a aucune sauvegarde —

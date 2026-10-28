@@ -2,7 +2,7 @@
 
 Un chantier d'entraînement produit un dossier de travail local (`D:\\brouillons\\<chantier>`)
 qui n'a AUCUNE vocation à survivre : tout ce qui compte est déposé sur le Drive
-(data_regions_v2, model-training), commité dans le repo, ou installé dans le plugin.
+(zones, model-training), commité dans le repo, ou installé dans le plugin.
 
 Cet outil répond à la seule question qui autorise la suppression : *quel fichier du
 brouillon n'a de jumeau nulle part ailleurs ?* Il indexe les destinations pérennes par
@@ -49,7 +49,7 @@ SIENS = {IGNORE, RAPPORT}
 # Destinations pérennes standard (cf. CLAUDE.md § Stockage Drive, § Rangement model-training).
 CIBLES_DEFAUT = [
     r"G:\Mon Drive\Archeologia\Archeologia_Shared\model-training",
-    r"G:\Mon Drive\Archeologia\Archeologia_Shared\data\data_regions_v2",
+    r"G:\Mon Drive\Archeologia\Archeologia_Shared\data\zones",
     r"G:\Mon Drive\Colab Notebooks",
     os.path.expandvars(
         r"%APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\archeologia-pipeline\data\models"
