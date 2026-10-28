@@ -9,10 +9,10 @@ description: >
   « où en est le corpus », « next Irish sector », ou livre une couche de points recalés.
 argument-hint: <secteur, ex. kerry | cork_03 (cf. suivi_corpus.yaml)>
 entrees:
-  - "D:\\veille_irlande\\suivi_corpus.yaml (tracker) + dalles LiDAR GSI du secteur"
+  - "D:\\veille_irlande\\suivi_corpus.yaml (tracker ; copie Drive model-training/enclos/enclos_ie/corpus/_suivi/) + dalles LiDAR GSI du secteur"
 sorties:
-  - "zones/irlande/ie_<secteur>/ : <secteur>_annotations_vN.gpkg (source humain/pipeline)"
-  - "suivi_corpus.yaml à jour (+ copie de sauvegarde sur le Drive)"
+  - "zones/irlande/ie_<secteur>/ : training/vecteurs/<secteur>_annotations_vN.gpkg (source humain/pipeline) + raw/MNT/ld_<secteur>.tif (LD 1 m, source des datasets)"
+  - "suivi_corpus.yaml à jour + copie Drive (_suivi/) ; décodeur SAM et paramètres dans model-training/_poids_base/sam_ft/"
 suivant: [corpus-entrainement]
 ---
 
@@ -20,8 +20,14 @@ suivant: [corpus-entrainement]
 
 Interagir en français. Commandes exactes : CLAUDE.md § Commands. Données, modèles et
 tracker : `D:\veille_irlande` (état par secteur dans `suivi_corpus.yaml` — le lire
-AVANT toute action, l'écrire après chaque étape). La mémoire persistante documente
-le pipeline et ses pièges. UN secteur en revue humaine à la fois ; le téléchargement
+AVANT toute action, l'écrire après chaque étape). **Copies pérennes sur le Drive depuis le
+2026-10-28** (audit : ces fichiers n'existaient que sur D:) — à tenir à jour à chaque
+étape : LD 1 m de chaque secteur dans `zones/irlande/ie_<secteur>/raw/MNT/ld_<secteur>.tif`
+(cible des `configs/enclos_ie_*.yaml`), décodeur SAM de production + archives +
+`split_irlande.yaml` + paramètres dans `model-training/_poids_base/sam_ft/`, tracker +
+index des dalles GSI + README dans `model-training/enclos/enclos_ie/corpus/_suivi/`,
+prospections dans `model-training/enclos/enclos_ie/runs/inference/`. La mémoire
+persistante documente le pipeline et ses pièges. UN secteur en revue humaine à la fois ; le téléchargement
 du suivant peut tourner pendant. Vérifier le cumul par classe avant d'ouvrir un
 nouveau secteur (objectif dans le tracker).
 
@@ -39,7 +45,9 @@ nouveau secteur (objectif dans le tracker).
 ## Étape 3 — LD automatique + recalage des points [Vous pour le recalage seul]
 - LD généré par `generer_ld` (mosaïque → LD 8 bits) : **rayons dérivés de la
   résolution automatiquement** (anneau métrique constant 5-10 m ; refus si trop
-  grossier), étirement fixe 0,5-1,8, auto-vérification **CONFORME obligatoire**.
+  grossier), étirement fixe 0,5-1,8, auto-vérification **CONFORME obligatoire** ; le
+  déposer aussitôt dans `zones/irlande/ie_<secteur>/raw/MNT/` (la zone doit porter la
+  source de ses datasets).
 - Préparer la couche des points SMR du secteur non encore annotés (exclure invisibles
   déjà jugés et polygones existants), triée par score de contraste local sur le LD.
 - [Vous] recalage : déplacer chaque point sur sa structure ; **supprimer = invisible**.
@@ -56,15 +64,17 @@ nouveau secteur (objectif dans le tracker).
   chaque extension = nouveau fichier _vN.**
 - Dépôt `zones\irlande\ie_<secteur>\` (staging local puis robocopy, hash
   vérifié, note DÉCISION au manifest, double attribution CC-BY SMR+GSI) puis
-  `inventaire_donnees` puis `build_site_donnees`. Mettre à jour cumuls et statuts du tracker, et **copier
-  `suivi_corpus.yaml` vers le Drive du corpus** (D: n'a aucune sauvegarde —
-  point de perte unique constaté à l'audit 2026-08-31).
+  `tools\inventaire_donnees.py --verif` puis `tools\build_site_donnees.py`. Mettre à jour
+  cumuls et statuts du tracker, et **recopier `suivi_corpus.yaml` dans
+  `model-training/enclos/enclos_ie/corpus/_suivi/`** (D: n'a aucune autre sauvegarde —
+  point de perte unique constaté à l'audit 2026-08-31, copie créée le 2026-10-28).
 - **Passerelle entraînement** : secteur soldé et cumuls atteints → découpe
   (`configs/enclos_ie_<secteur>_ld648_v1.yaml` + slice_zone) puis
   `/corpus-entrainement` (corpus enclos_ie_*).
 
 ## Garde-fous
-- **Évals gelées 100 % humaines et jamais re-tirées** (`sam_ft/split_irlande.yaml`) :
+- **Évals gelées 100 % humaines et jamais re-tirées** (`sam_ft/split_irlande.yaml`, copie
+  Drive `_poids_base/sam_ft/`) :
   une annotation `source: pipeline_*` n'entre JAMAIS dans une éval.
 - Tout recalibrage (rayons, seuils cascade, décodeur) se mesure sur les évals gelées
   avant adoption — jamais de réglage à l'œil.

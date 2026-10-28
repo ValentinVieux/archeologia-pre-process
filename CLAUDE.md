@@ -458,11 +458,16 @@ Cinq variantes de livraison cassées rencontrées en une semaine (2026-08) ; rè
 ## Stockage Drive — zones
 
 Racine : `G:\Mon Drive\Archeologia\Archeologia_Shared\data\zones`.
-Renommages du 2026-10-28 (audit `docs/audit_donnees_2026-10-28/`) : `zones` →
-`zones` (base principale, COMPLÈTE : toute source y est) ; `data_regions` (v1) →
-`_backup_data_regions_2025`, lecture seule, en cours de vidage (sources déplacées dans `zones`,
-sorties pipeline 2025 à purger) — ne jamais y écrire ni y chercher une source. Toute livraison
-reçue non auditée va dans `zones/_inbox/<livraison>/`.
+Renommages du 2026-10-28 (audit `docs/audit_donnees_2026-10-28/`) : `data_regions_v2` →
+`zones` (base principale, COMPLÈTE : toute source y est, preuve fichier par fichier) ;
+`data_regions` (v1) → `_backup_data_regions_2025`, vidé puis **SUPPRIMÉ le 2026-10-28**
+(sources déplacées dans `zones`, 279 Gio de sorties pipeline 2025 purgés, corbeille Drive 30 j,
+résumé `docs/audit_donnees_2026-10-28/purge_backup.md`). Il n'existe plus de v1 : toute
+livraison reçue non auditée va dans `zones/_inbox/<livraison>/` (5 en attente au 2026-10-28 :
+mormal, ille_et_vilaine, bretagne_2, vérité terrain Dreux, captures dropcloud), passe
+`/audit-dataset`, puis devient une zone. Zips d'origine des livraisons : `raw/archives/`.
+`zones/inventaire.json` (généré par `tools/inventaire_donnees.py`) est la SEULE source du
+site `zones/index.html` (`tools/build_site_donnees.py`) : régénérer les deux après tout dépôt.
 Rapport d'audit fondateur : https://claude.ai/code/artifact/c1ccfd2e-37b0-4bfc-bf8e-7c853b3bfb03
 Audit du workflow + consolidation (2026-08-31) : `docs/audit_workflow_2026-08.html`
 (artifact : https://claude.ai/code/artifact/a20c288a-b872-4abe-8a3a-119ab8133f81)
@@ -482,8 +487,12 @@ Audit du workflow + consolidation (2026-08-31) : `docs/audit_workflow_2026-08.ht
 - Tags Roboflow par image : `<zone_id>` + `<region>`. Sous-classes : `<entite>_<site>`
   (ex. charbonniere_vosges). L'export Roboflow ne préserve PAS les tags : les
   `upload_manifest.yaml` locaux font foi.
-- `index.html` à la racine v2 = tableau de bord ; le régénérer (`tools/build_v2_index.py`)
-  après toute évolution du dossier.
+- `index.html` à la racine de `zones` = site des données (8 vues : tableau de bord, entités ×
+  zones, zones, datasets, corpus, modèles, non utilisé, incohérences) ; il ne lit que
+  `inventaire.json`. Régénérer après toute évolution (zone, dataset, corpus, modèle) :
+  `tools\inventaire_donnees.py --verif` (CONFORME requis) puis `tools\build_site_donnees.py`.
+  Les datasets découpés vivent dans `model-training/_datasets/` (jamais dans une zone), les
+  corpus dans `model-training/<famille>/<sous>/corpus/` (plus de `dataset/`).
 - **Notes typées** dans les `manifest.yaml` (alimentent la section « À traiter » de l'index) :
   `ARBITRAGE:` (bloquant, décision humaine), `TODO:` (action à mener), `ATTENTION:` (alerte
   non bloquante), `DÉCISION <date>:` (actée, informative), sans préfixe = info. Toujours

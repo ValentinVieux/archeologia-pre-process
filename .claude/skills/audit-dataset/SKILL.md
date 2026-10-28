@@ -24,7 +24,9 @@ validation post-édition).
 
 ## Étape 1 — Résoudre les entrées
 - Chemin du dataset : depuis l'argument ; sinon le demander. Vérifier que le dossier
-  existe. `<dataset-name>` = nom du dossier normalisé comme `normalize()` de scan.py :
+  existe. Une livraison reçue et pas encore auditée vit dans `zones/_inbox/<livraison>/`
+  (convention 2026-10-28 ; il n'y a plus de v1) : `zones/index.html` → vue « Non utilisé »
+  et le bloc `inbox` d'`inventaire.json` listent ce qui attend. `<dataset-name>` = nom du dossier normalisé comme `normalize()` de scan.py :
   accents supprimés, minuscules, runs non alphanumériques fusionnés en un seul `_`,
   `_` de bord retirés, repli `dataset` si vide.
 - Lire en entier `taxonomy/entities.yaml` et `taxonomy/aliases.yaml`.
@@ -83,6 +85,12 @@ Laisser l'utilisateur accepter ou ajuster avant d'écrire quoi que ce soit.
   ignorés / inconnus restants — doit être 0).
 - Proposer (sans l'exécuter d'office) :
   `git add taxonomy && git commit -m "taxonomy: map <N> aliases from <dataset-name>"`
+- Si la livraison venait de `zones/_inbox/` : proposer (décision utilisateur, déplacement
+  interne au Drive = métadonnées, 0 octet) la création de sa zone `<region>/<dept>_<site>/`
+  — `manifest.yaml` (notes typées, pas de contact dans le dépôt), `raw/<livraison>/`,
+  `raw/docs/`, `raw/archives/` pour le zip d'origine — puis régénérer
+  `tools\inventaire_donnees.py --verif` et `tools\build_site_donnees.py`. Rien ne reste
+  dans `_inbox/` sans une note qui dit pourquoi.
 - Si la zone est destinée à l'entraînement : proposer d'enchaîner sur
   `/prepare-zone-training`.
 

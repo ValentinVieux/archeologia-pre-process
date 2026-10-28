@@ -97,6 +97,10 @@ colle les sorties de cellules : les valider une à une.
   dépôt (jointure par CORPUS_DRIVE_DIR de params_run.yaml) : un run sans
   params_run.yaml ni manifeste de corpus affiche « non tracé » — le notebook
   doit donc écrire params_run.yaml et le corpus avoir son manifeste versionné.
+- **Site des zones** : après tout dépôt de run/évaluation, `tools\inventaire_donnees.py
+  --verif` puis `tools\build_site_donnees.py` (vues Modèles et Entités × zones : runs
+  mesurés, zones apprises, « sans mesure »). Un lancement raté se supprime AVANT, sinon il
+  apparaît en `RUN_SANS_POIDS_NI_EVAL`.
 - **Section 11 non exécutée dans Colab** (cas 2026-09-08) : éval sur le poste, en
   chaîne (venv_adaf, un seul job CUDA) : (1) éval canonique `runs/training/<run>/
   evaluation/` = nouveau modèle + modèle DÉPLOYÉ de la même famille superposés (même

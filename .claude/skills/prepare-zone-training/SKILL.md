@@ -90,7 +90,7 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
    VRT, `verif_alignement_ld` vs LD régénéré = 0,0 m CONFORME.
 4. Dépôt : `raw/MNT/{mnt, ld, LD_livre_dalles/ + .vrt, LISEZ-MOI.md}`,
    `training/vecteurs/<zone>_entites_l93_v3.gpkg`, notes ATTENTION/DÉCISION/TODO au
-   manifest, `LISEZ-MOI-georef.md` local dans `zones\<zone>\`, index régénéré.
+   manifest, `LISEZ-MOI-georef.md` local dans `zones\<zone>\`, inventaire + site régénérés.
 5. Preuve modèle si un diagnostic dépendait des anciennes données (ex. « MNT gomme
    les fours ») : refaire la mesure avec les annotations corrigées avant de conclure.
 
@@ -103,11 +103,17 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
   si l'image est mal géoréférencée (leçon 2026-09-06, ±50 m sur trois zones).
 
 ## Étape 6 — Dépôt et comptabilité
-- Dépôt vers `training/datasets/<dataset>/` (**robocopy /E** — jamais /MIR : il
-  SUPPRIME côté destination, interdit § Stockage Drive ; comparer comptes + SHA1
-  du split_manifest). Copier le split_manifest dans `manifests/split/<dataset>.yaml`
-  (versionné, règle 2026-08-31). Note `DÉCISION:` au manifest de zone (comptes par
-  classe, splits, reproductibilité), `TODO:` pour l'upload. Régénérer index.html.
+- Dépôt vers `model-training/_datasets/<dataset>/` — UN seul emplacement pour tous les
+  datasets découpés (convention 2026-10-28 ; les 5 `lineaires_*_ld_648_v2` encore dans
+  `zones/<zone>/training/datasets/` et les 14 dans `<famille>/<sous>/_datasets/` y
+  seront regroupés par décision utilisateur, jamais en créer de nouveaux ailleurs)
+  (**robocopy /E** — jamais /MIR : il SUPPRIME côté destination, interdit § Stockage
+  Drive ; comparer comptes + SHA1 du split_manifest). Copier le split_manifest dans
+  `manifests/split/<dataset>.yaml` (versionné, règle 2026-08-31). Toute ligne `raster:`/
+  `gpkg:` locale de la config porte son équivalent Drive en commentaire (sinon
+  `inventaire_donnees` le signale : `CONFIG_SANS_EQUIV_DRIVE`). Note `DÉCISION:` au
+  manifest de zone (comptes par classe, splits, reproductibilité), `TODO:` pour l'upload.
+  Régénérer `tools\inventaire_donnees.py --verif` puis `tools\build_site_donnees.py`.
 
 ## Étape 7 — Récapitulatif
 - Tableau : tuiles/splits/classes/négatifs, chemins, commits proposés (config +
@@ -116,7 +122,8 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
 
 ## Garde-fous
 - Boucle de vérification NON NÉGOCIABLE : aucune livraison avant verdict conforme.
-- Zéro écriture sur G: hors staging+robocopy ; `_backup_data_regions_2025` (ex data_regions v1) = lecture seule.
+- Zéro écriture sur G: hors staging+robocopy ; il n'existe plus de v1 : toute source est
+  dans `zones/<zone>/raw/` (MNT et indices à plat dans `raw/MNT/`).
 - Sorties locales régénérables non commitées ; les configs YAML, si.
 - Relancer la skill sur une zone déjà préparée : zéro question, re-vérification puis
   arrêt (idempotence via manifestes et hashes).

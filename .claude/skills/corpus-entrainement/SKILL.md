@@ -12,7 +12,7 @@ entrees:
   - "datasets/<dataset>/ locaux CONFORMES (verif_dataset), split_manifest.yaml présents"
 sorties:
   - "corpus/<nom>/ local (train/valid/test + corpus_manifest.yaml enrichi) CONFORME"
-  - "model-training/<famille>/dataset/<nom>/ (Drive) + manifests/corpus/<nom>.yaml (commité)"
+  - "model-training/<famille>/<sous_famille>/corpus/<nom>/ (Drive, convention 2026-10-28 : corpus/, plus jamais dataset/) + manifests/corpus/<nom>.yaml (commité)"
 suivant: [entrainement-modele]
 ---
 
@@ -56,9 +56,12 @@ aucune recette — bras d'expérience irreproductible (audit 2026-08-31).
 ## Étape 4 — Dépôt + traçabilité
 - Vérifier AVANT que la famille cible existe à la racine de model-training (règle
   anti « fours-à-chaux_charbonnieres » : une famille par thème, snake_case ASCII).
-- Staging local → `model-training/<famille>/dataset/<nom>/` (robocopy /E, jamais
+- Staging local → `model-training/<famille>/<sous_famille>/corpus/<nom>/` (dossier
+  `corpus/`, plus jamais `dataset/` : l'audit 2026-10-28 a trouvé les deux ; robocopy /E, jamais
   /MIR ; exit 1 = succès) ; comparer comptes + sha1 échantillon par relecture G:.
 - Copier `corpus_manifest.yaml` dans `manifests/corpus/<nom>.yaml` (versionné).
+- Régénérer `tools\inventaire_donnees.py --verif` puis `tools\build_site_donnees.py` : le
+  site des zones (vues Corpus, Datasets, Entités × zones) lit les manifests et le Drive.
 
 ## Étape 5 — Récapitulatif
 - Tableau comptes/splits/zones + notes du manifeste ; commit de la config + du

@@ -12,7 +12,7 @@ entrees:
   - "zips d'exports Roboflow (COCO) + attribution.json (image -> zone)"
 sorties:
   - "zones/<region>/<zone>/training/roboflow/<dataset>/ (COCO filtré + upload_manifest.yaml)"
-  - "index.html v2 régénéré"
+  - "zones/inventaire.json (--verif CONFORME) + zones/index.html régénérés"
 suivant: [audit-dataset]
 ---
 
@@ -20,8 +20,8 @@ suivant: [audit-dataset]
 
 Interagir en français. Racine cible :
 `G:\Mon Drive\Archeologia\Archeologia_Shared\data\zones` (voir CLAUDE.md
-§ Stockage Drive pour les règles — notamment : ne JAMAIS écrire dans `_backup_data_regions_2025`
-v1, ne rien supprimer ; `raw/` n'est plus « immuable » au sens strict mais ne
+§ Stockage Drive pour les règles — notamment : il n'existe plus de v1 (supprimé le
+2026-10-28), ne rien supprimer ; `raw/` n'est plus « immuable » au sens strict mais ne
 s'édite JAMAIS en place — copie locale puis redépôt, règle actuelle du § Stockage).
 
 ## Étape 1 — Inspecter les zips (sans extraire)
@@ -37,11 +37,12 @@ Présenter le tableau à l'utilisateur avec les indications qu'il donne.
 - TOUTE nouvelle règle de résolution (ambiguïté entre zones, extension de bbox,
   nouvelle zone) doit être validée par l'utilisateur (AskUserQuestion), puis
   documentée dans le script ET dans les notes du manifest.yaml de la zone.
-- Le reste part en quarantaine `_a_trier/<dataset>/` — jamais de rangement deviné.
+- Le reste part en quarantaine `zones/_inbox/roboflow_<dataset>_a_trier/` (le dossier
+  racine `_a_trier/`, vide, a été supprimé le 2026-10-28) — jamais de rangement deviné.
 
 ## Étape 3 — Dispatch vers un staging local
 `.venv\Scripts\python.exe tools\dispatch_roboflow.py <attribution.json> <zips> <staging>`
-avec un staging local (ex. `D:\data_regions\_staging_...`) — jamais d'écriture
+avec un staging local (`D:\brouillons\<chantier>\staging\`) — jamais d'écriture
 directe fichier par fichier sur G:. Le script écrit les COCO refiltrés par
 zone/split et les `upload_manifest.yaml` (fichier ↔ tags zone+région ↔ méthode
 d'attribution).
@@ -56,14 +57,15 @@ Les notes suivent la convention de préfixes de CLAUDE.md § Stockage Drive :
 elles alimentent la section « À traiter » de l'index.
 
 ## Étape 5 — Pousser vers le Drive
-`robocopy <staging> <racine v2> /E /MT:16 /R:3 /W:10` (arrière-plan). Archiver les
+`robocopy <staging> <racine zones> /E /MT:16 /R:3 /W:10` (arrière-plan). Archiver les
 zips d'origine intacts dans `_archives_roboflow/` s'ils n'y sont pas déjà.
 Vérifier ensuite : comptes fichiers/tailles staging vs Drive (écart attendu :
 les desktop.ini générés par Drive for Desktop).
 
-## Étape 6 — Régénérer l'index
-`.venv\Scripts\python.exe tools\inventaire_donnees.py` puis `.venv\Scripts\python.exe tools\build_site_donnees.py "<racine zones>\inventaire.json"` puis ouvrir
-`index.html`. L'index doit TOUJOURS refléter l'état courant du dossier.
+## Étape 6 — Régénérer l'inventaire et le site
+`.venv\Scripts\python.exe tools\inventaire_donnees.py --verif` (CONFORME exigé) puis
+`.venv\Scripts\python.exe tools\build_site_donnees.py "<racine zones>\inventaire.json"`,
+puis ouvrir `index.html`. Le site doit TOUJOURS refléter l'état courant du dossier.
 
 ## Étape 7 — Récapituler
 Tableau : dataset | zone | images | annotations | méthode d'attribution ;
@@ -71,7 +73,7 @@ quarantaine ; décisions prises. Proposer (sans exécuter d'office) le commit de
 évolutions d'outillage/skill et la mise à jour de la mémoire de session.
 
 ## Garde-fous
-- Zéro suppression, zéro modification des zips sources et du backup `_backup_data_regions_2025`.
+- Zéro suppression, zéro modification des zips sources (`_archives_roboflow/`).
 - Les résolutions d'ambiguïté sont des décisions utilisateur, jamais des
   suppositions silencieuses.
 - Idempotence : le dispatch saute les fichiers déjà présents (le script vérifie
