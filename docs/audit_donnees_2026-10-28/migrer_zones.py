@@ -9,6 +9,7 @@ est déjà fait. Jamais de suppression ici (la purge est une étape séparée, d
   python migrer_zones.py copier [--go]        # étape 3 : sources D: -> Drive / dépôt
   python migrer_zones.py verifier             # étape 4 : tailles, sha1 des copies, v1 vidé de ses sources
   python migrer_zones.py purge_liste          # ce qui reste dans le backup (liste pour la décision humaine)
+  python migrer_zones.py purger [--go]        # étape 5 : suppression (corbeille Drive) après confirmation humaine
 
 Journal : D:/brouillons/migration_zones_2026-10-28/journal.jsonl (chemins complets, non commité).
 """
@@ -390,9 +391,84 @@ def purge_liste(p: dict) -> int:
     return 0 if "INCONNU" not in tot else 2
 
 
+def purger(p: dict, go: bool) -> int:
+    """Étape 5 (décision humaine) : supprime du backup les fichiers listés par purge_liste
+    (jumeaux de zones + sorties régénérables), puis les dossiers vides, puis la racine du backup.
+    Refuse s'il reste un INCONNU. Archive d'abord un résumé par livraison (sans nom de personne)
+    dans docs/audit_donnees_2026-10-28/purge_backup.md. Les fichiers vont dans la corbeille Drive."""
+    liste = json.load(open(BROUILLON / "purge_liste.json", encoding="utf-8"))
+    root = liste["racine"]
+    if any(f["action"] == "INCONNU" for f in liste["fichiers"]):
+        print("REFUS : des fichiers INCONNU restent dans le backup — relancer purge_liste et examiner")
+        return 2
+    if root != v1_actuel() or not os.path.isdir(root):
+        print("REFUS : racine du backup inattendue", root)
+        return 2
+    par_liv = {}
+    for f in liste["fichiers"]:
+        liv = "/".join(f["chemin"][len(root) + 1:].split("/")[:2])
+        d = par_liv.setdefault((f["action"], liv), [0, 0])
+        d[0] += 1
+        d[1] += f["octets"]
+    tot = sum(f["octets"] for f in liste["fichiers"])
+    print(f"{'PURGE' if go else 'dry-run'} : {len(liste['fichiers'])} fichiers, {tot / 2**30:.2f} Gio, racine {root}")
+    for (act, liv), (n, o) in sorted(par_liv.items()):
+        print(f"  {act:14} {o / 2**30:8.2f} Gio {n:7d} f  {liv}")
+    if not go:
+        return 0
+    md = [f"# Purge de `_backup_data_regions_2025` — {datetime.now():%Y-%m-%d}", "",
+          "Décision utilisateur du 2026-10-28 (après preuve de complétude de `zones`, cf. rapport.md § A.6 et",
+          "`D:/brouillons/migration_zones_2026-10-28/`). Chaque fichier était soit un jumeau (nom + taille) d'un",
+          "fichier de `zones`, soit une sortie de pipeline 2025 régénérable (RVT, tuiles, prédictions de modèles",
+          "retirés). Suppression = corbeille Drive (30 jours).", "",
+          "| action | livraison | fichiers | Gio |", "|---|---|---|---|"]
+    md += [f"| {act} | {liv} | {n} | {o / 2**30:.2f} |" for (act, liv), (n, o) in sorted(par_liv.items())]
+    md += ["", f"**Total : {len(liste['fichiers'])} fichiers, {tot / 2**30:.2f} Gio.**"]
+    Path(f"{REPO}/docs/audit_donnees_2026-10-28/purge_backup.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    n_ok = n_err = 0
+    t0 = time.time()
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _rm(chemin: str) -> str | None:
+        try:
+            os.remove(chemin)
+            return None
+        except FileNotFoundError:
+            return None  # déjà parti (reprise)
+        except OSError as e:
+            return f"{chemin} : {e}"
+
+    # ponytail: 6 fils = ~6x plus vite sur les métadonnées DriveFS sans le saturer (mesuré 0,14 s/fichier en séquentiel)
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for i, err in enumerate(ex.map(_rm, [f["chemin"] for f in liste["fichiers"]]), 1):
+            if err:
+                n_err += 1
+                print("ERREUR", err)
+            else:
+                n_ok += 1
+            if i % 2000 == 0:
+                print(f"  {i} traités, {time.time() - t0:.0f} s", flush=True)
+    log("purger", fichiers=n_ok, erreurs=n_err, octets=tot, s=round(time.time() - t0))
+    print(f"supprimés : {n_ok} ; erreurs : {n_err} ; {time.time() - t0:.0f} s")
+    if n_err:
+        return 2
+    # dossiers vides, de bas en haut (desktop.ini restants compris), puis la racine
+    for dp, dn, fn in os.walk(root, topdown=False):
+        for n in fn:
+            if n.lower() in JUNK:
+                os.remove(os.path.join(dp, n))
+        try:
+            os.rmdir(dp)
+        except OSError as e:
+            print("dossier non vide :", dp, e)
+    print("backup supprimé :", not os.path.exists(root))
+    log("purger_dossiers", backup_supprime=not os.path.exists(root))
+    return 0 if not os.path.exists(root) else 2
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("etape", choices=["fraicheur", "renommer", "deplacer", "copier", "verifier", "purge_liste"])
+    ap.add_argument("etape", choices=["fraicheur", "renommer", "deplacer", "copier", "verifier", "purge_liste", "purger"])
     ap.add_argument("--go", action="store_true", help="exécuter (sinon dry-run)")
     ap.add_argument("--test", action="store_true", help="deplacer : un seul fichier, chronométré")
     ap.add_argument("--id", default="", help="deplacer : ne traiter que les actions dont l'id commence par ce préfixe")
@@ -404,7 +480,8 @@ def main() -> int:
     p = plan()
     return {"fraicheur": lambda: fraicheur(p), "renommer": lambda: renommer(p, args.go),
             "deplacer": lambda: deplacer(p, args.go, args.test, args.id), "copier": lambda: copier(p, args.go),
-            "verifier": lambda: verifier(p), "purge_liste": lambda: purge_liste(p)}[args.etape]()
+            "verifier": lambda: verifier(p), "purge_liste": lambda: purge_liste(p),
+            "purger": lambda: purger(p, args.go)}[args.etape]()
 
 
 if __name__ == "__main__":
