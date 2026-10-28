@@ -56,7 +56,7 @@ nouveau secteur (objectif dans le tracker).
   chaque extension = nouveau fichier _vN.**
 - Dépôt `zones\irlande\ie_<secteur>\` (staging local puis robocopy, hash
   vérifié, note DÉCISION au manifest, double attribution CC-BY SMR+GSI) puis
-  `build_v2_index`. Mettre à jour cumuls et statuts du tracker, et **copier
+  `inventaire_donnees` puis `build_site_donnees`. Mettre à jour cumuls et statuts du tracker, et **copier
   `suivi_corpus.yaml` vers le Drive du corpus** (D: n'a aucune sauvegarde —
   point de perte unique constaté à l'audit 2026-08-31).
 - **Passerelle entraînement** : secteur soldé et cumuls atteints → découpe

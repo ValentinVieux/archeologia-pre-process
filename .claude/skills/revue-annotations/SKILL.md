@@ -110,6 +110,6 @@ chablis) ; ranger dans `raw/docs/` de la zone, pas dans le repo.
 2. `Get-PSDrive G` (DriveFS meurt en session : relancer `launch.bat`) ; `robocopy
    <staging> <training\vecteurs> /E /MT:16` (exit 1 = succès) ; sha256 et effectifs
    relus sur G:.
-3. Note `DÉCISION <date>:` au manifest (copie locale → redépôt) + `build_v2_index.py`.
+3. Note `DÉCISION <date>:` au manifest (copie locale → redépôt) + `inventaire_donnees.py` puis `build_site_donnees.py`.
    « Dépose » s'arrête là ; `/prepare-zone-training` (`--split-depuis`) est proposé,
    pas lancé. `.bak`, logs et GPKG `_sam` séparés restent locaux.

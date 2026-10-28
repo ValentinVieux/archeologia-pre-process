@@ -62,7 +62,7 @@ Vérifier ensuite : comptes fichiers/tailles staging vs Drive (écart attendu :
 les desktop.ini générés par Drive for Desktop).
 
 ## Étape 6 — Régénérer l'index
-`.venv\Scripts\python.exe tools\build_v2_index.py "<racine v2>"` puis ouvrir
+`.venv\Scripts\python.exe tools\inventaire_donnees.py` puis `.venv\Scripts\python.exe tools\build_site_donnees.py "<racine zones>\inventaire.json"` puis ouvrir
 `index.html`. L'index doit TOUJOURS refléter l'état courant du dossier.
 
 ## Étape 7 — Récapituler
