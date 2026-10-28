@@ -21,7 +21,8 @@ les noms bruts sur la taxonomie, avec validation humaine de chaque décision.
 .venv\Scripts\python.exe -m audit "<dataset-path>" [--no-open]   # audit d'une livraison
 .venv\Scripts\python.exe tests\run_all.py                        # TOUS les auto-tests (la porte de parité venv_onnx se lance à part, cf. bloc bench)
 .venv\Scripts\python.exe tools\dispatch_roboflow.py <attr.json> <zips> <staging>  # cf. /dispatch-roboflow
-.venv\Scripts\python.exe tools\build_v2_index.py "<racine zones>"       # régénère index.html
+.venv\Scripts\python.exe tools\build_v2_index.py "<racine zones>"       # régénère index.html (ANCIEN index — remplacé par build_site_donnees, à retirer)
+.venv\Scripts\python.exe tools\build_site_donnees.py <inventaire.json> [-o <index.html>]  # site autonome des données (zones/index.html) depuis l'inventaire généré par tools\inventaire_donnees.py ; spec docs/superpowers/specs/2026-10-28-site-donnees-design.md
 .venv\Scripts\python.exe tools\build_haye_gpkg.py [--out <dossier>]  # reconstruit le GPKG de 54_foret_de_haye
 .venv\Scripts\python.exe tools\build_fontainebleau_gpkg.py <source> [--out <dossier>]  # reconstruit le GPKG de 77_fontainebleau (Digit_*.shp)
 .venv\Scripts\python.exe tools\slice_zone.py <config.yaml> [--out <dossier>] [--seed N] [--split-depuis <split_manifest.yaml>]  # tuiles 648px + split spatial (cf. configs\) ; --split-depuis = reprendre l'affectation blocs->split d'un manifest antérieur (jamais re-tirer un split)

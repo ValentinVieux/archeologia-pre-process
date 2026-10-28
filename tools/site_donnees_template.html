@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zones — données d'entraînement</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7; --surface: #fcfcfb; --surface-2: #f0efec;
+    --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s7: #6250d6;
+    --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #1c5cab;
+    --good: #0ca30c; --warn: #fab219; --serious: #ec835a; --crit: #d03b3b; --good-ink: #006300;
+    --good-bg: #e2f3e2; --warn-bg: #fdf1d3; --serious-bg: #fbe4da; --crit-bg: #f8d9d9; --s1-bg: #dfeafb; --s3-bg: #dbf3ea;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #262625;
+    --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s7: #9085e9;
+    --seq-1: #184f95; --seq-2: #1c5cab; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #86b6ef;
+    --good-ink: #0ca30c;
+    --good-bg: #163a16; --warn-bg: #3d3010; --serious-bg: #45261a; --crit-bg: #461c1c; --s1-bg: #16304f; --s3-bg: #123a2c;
+  } }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #262625;
+    --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s7: #9085e9;
+    --seq-1: #184f95; --seq-2: #1c5cab; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #86b6ef;
+    --good-ink: #0ca30c;
+    --good-bg: #163a16; --warn-bg: #3d3010; --serious-bg: #45261a; --crit-bg: #461c1c; --s1-bg: #16304f; --s3-bg: #123a2c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--s1); text-decoration: none; } a:hover { text-decoration: underline; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--grid);
+    display: flex; align-items: center; gap: 16px; padding: 8px 16px; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  header .meta { color: var(--muted); font-size: 12px; }
+  header input { margin-left: auto; min-width: 260px; padding: 6px 10px; border: 1px solid var(--axis); border-radius: 6px;
+    background: var(--page); color: var(--ink); font: inherit; }
+  header button { padding: 6px 10px; border: 1px solid var(--axis); border-radius: 6px; background: var(--page); color: var(--ink); cursor: pointer; font: inherit; }
+  nav { display: flex; gap: 2px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--grid); overflow-x: auto; }
+  nav a { padding: 9px 12px; color: var(--ink-2); border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav a.on { color: var(--ink); border-color: var(--s1); font-weight: 600; } nav a:hover { text-decoration: none; color: var(--ink); }
+  main { padding: 16px; max-width: 1600px; margin: 0 auto; }
+  h2 { font-size: 18px; margin: 4px 0 12px; } h3 { font-size: 14px; margin: 18px 0 8px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: stretch; }
+  .card { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 12px 14px; }
+  .kpi { min-width: 150px; flex: 1 1 150px; } .kpi .v { font-size: 26px; font-weight: 650; line-height: 1.1; } .kpi .l { color: var(--ink-2); font-size: 12px; margin-top: 2px; } .kpi .d { color: var(--muted); font-size: 12px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; }
+  table { border-collapse: collapse; width: 100%; background: var(--surface); font-variant-numeric: tabular-nums; }
+  .wrap { overflow: auto; border: 1px solid var(--grid); border-radius: 8px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--surface-2); color: var(--ink-2); font-weight: 600; font-size: 12px; cursor: pointer; user-select: none; white-space: nowrap; }
+  th.num, td.num { text-align: right; } th .arrow { color: var(--muted); font-size: 10px; margin-left: 3px; }
+  tr:hover td { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+  td.mono, .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .muted { color: var(--muted); } .small { font-size: 12px; } .nowrap { white-space: nowrap; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11.5px; font-weight: 600; line-height: 1.5; border: 1px solid transparent; white-space: nowrap; }
+  .b-good { background: var(--good-bg); color: var(--good-ink); } .b-warn { background: var(--warn-bg); color: var(--ink); }
+  .b-serious { background: var(--serious-bg); color: var(--ink); } .b-crit { background: var(--crit-bg); color: var(--crit); }
+  .b-s1 { background: var(--s1-bg); color: var(--ink); } .b-s3 { background: var(--s3-bg); color: var(--ink); } .b-muted { background: var(--surface-2); color: var(--ink-2); }
+  .chip { display: inline-block; padding: 0 6px; border: 1px solid var(--grid); border-radius: 4px; font-size: 12px; margin: 1px 2px 1px 0; background: var(--page); }
+  .dots { display: inline-flex; gap: 3px; } .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--axis); display: inline-block; }
+  .dots i.on { background: var(--good); border-color: var(--good); }
+  .bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; background: transparent; min-width: 90px; }
+  .bar i { display: block; height: 100%; } .bar .t { background: var(--s1); } .bar .v { background: var(--s2); } .bar .e { background: var(--s3); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 6px 0 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; align-items: center; }
+  select { padding: 5px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--page); color: var(--ink); font: inherit; }
+  label.f { font-size: 12px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; }
+  .note { padding: 6px 10px; border-left: 3px solid var(--axis); margin: 4px 0; background: var(--surface); font-size: 13px; }
+  .note.todo { border-color: var(--s1); } .note.arbitrage { border-color: var(--crit); } .note.attention { border-color: var(--warn); } .note.decision { border-color: var(--good); }
+  .mx { border-collapse: separate; border-spacing: 2px; width: auto; }
+  .mx th { writing-mode: vertical-rl; transform: rotate(180deg); position: static; text-align: left; padding: 6px 2px; height: 130px; font-weight: 500; cursor: default; background: transparent; }
+  .mx th.rg { writing-mode: horizontal-tb; transform: none; height: auto; text-align: center; border-bottom: 2px solid var(--axis); font-size: 11px; color: var(--muted); max-width: 46px; overflow: hidden; text-overflow: ellipsis; }
+  th.num, td.num, td.nowrap { white-space: nowrap; }
+  .mx td { border: 0; padding: 0; } .mx td.lab { padding: 0 10px 0 4px; white-space: nowrap; font-weight: 500; } .mx td.lab .muted { font-weight: 400; }
+  .mx td.tot { padding: 0 8px; text-align: right; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+  .cell { display: block; width: 44px; height: 28px; line-height: 28px; text-align: center; border-radius: 4px; font-size: 11.5px; cursor: pointer; border: 1px solid transparent; color: var(--ink); }
+  .cell:hover { border-color: var(--ink); } .cell.sel { outline: 2px solid var(--ink); }
+  .c-modele { background: var(--good-bg); font-weight: 650; } .c-corpus { background: var(--s1-bg); } .c-dataset { background: var(--s3-bg); }
+  .c-dispo { background: var(--warn-bg); } .c-aucune { background: var(--surface-2); color: var(--muted); }
+  .detail { margin-top: 12px; }
+  .ok { color: var(--good-ink); font-weight: 650; } .ko { color: var(--crit); font-weight: 650; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 0; } dt { color: var(--ink-2); } dd { margin: 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--surface-2); padding: 0 4px; border-radius: 3px; }
+  .hidden { display: none; }
+  footer { color: var(--muted); font-size: 12px; padding: 20px 16px; text-align: center; }
+  @media (max-width: 700px) { header input { min-width: 0; width: 100%; } main { padding: 10px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>zones — données d'entraînement</h1>
+  <span class="meta" id="meta"></span>
+  <input id="q" type="search" placeholder="Filtrer la vue (zone, entité, dataset, modèle…)" autocomplete="off">
+  <button id="theme" title="Clair / sombre">◐</button>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script id="inv" type="application/json">__INVENTAIRE_JSON__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("inv").textContent);
+
+// ---------------------------------------------------------------- helpers
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("fr-FR");
+const kfmt = n => n == null ? "" : n >= 1e6 ? (n / 1e6).toLocaleString("fr-FR", {maximumFractionDigits: 1}) + " M" : n >= 1e4 ? Math.round(n / 1e3).toLocaleString("fr-FR") + " k" : n >= 1e3 ? (n / 1e3).toLocaleString("fr-FR", {maximumFractionDigits: 1}) + " k" : String(n);
+const gio = b => b == null ? "—" : (b / 2 ** 30).toLocaleString("fr-FR", {maximumFractionDigits: b >= 10 * 2 ** 30 ? 0 : 1}) + " Gio";
+const pct = x => x == null ? "—" : (100 * x).toLocaleString("fr-FR", {maximumFractionDigits: 0}) + " %";
+const f3 = x => x == null ? "—" : Number(x).toLocaleString("fr-FR", {minimumFractionDigits: 3, maximumFractionDigits: 3});
+const zid = p => String(p ?? "").split("/").filter(Boolean).pop() ?? "";
+const date = s => s ? String(s).slice(0, 10) : "—";
+const norm = s => String(s ?? "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const uniq = a => [...new Set(a)];
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+const L = (arr) => Array.isArray(arr) ? arr : [];
+const O = (obj) => obj && typeof obj === "object" ? obj : {};
+const link = (href, txt, cls) => `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ""}>${esc(txt)}</a>`;
+const badge = (cls, txt, title) => `<span class="badge ${cls}"${title ? ` title="${esc(title)}"` : ""}>${esc(txt)}</span>`;
+const chips = (arr, lim = 12) => L(arr).slice(0, lim).map(x => `<span class="chip">${esc(x)}</span>`).join("") + (L(arr).length > lim ? `<span class="muted small"> +${L(arr).length - lim}</span>` : "");
+
+// ---------------------------------------------------------------- données dérivées
+const ZONES = L(D.zones).slice().sort((a, b) => (a.region + a.zone_id).localeCompare(b.region + b.zone_id, "fr"));
+const Z = {}; ZONES.forEach(z => { Z[z.zone_id] = z; Z[z.zone] = z; });
+const zone = k => Z[k] || Z[zid(k)];
+const DATASETS = L(D.datasets); const DS = {}; DATASETS.forEach(d => DS[d.nom] = d);
+const CORPUS = L(D.corpus); const CO = {}; CORPUS.forEach(c => CO[c.nom] = c);
+const MODELES = L(D.modeles).slice().sort((a, b) => (b.installe_plugin - a.installe_plugin) || a.nom.localeCompare(b.nom));
+const MO = {}; MODELES.forEach(m => MO[m.nom] = m);
+const INSTALLES = MODELES.filter(m => m.installe_plugin);
+const RUNS = L(D.runs);
+const ENTITES = L(O(D.taxonomie).entites).filter(e => e.id);  // canoniques ET candidates (les classes des modèles peuvent être candidates)
+const CANON = ENTITES.filter(e => e.status === "canonical");
+const FUSIONS = {}; CORPUS.forEach(c => Object.entries(O(c.fusions)).forEach(([s, d]) => FUSIONS[s] = d));
+const BILAN = {}; L(O(D.non_utilise).entites_bilan).forEach(b => BILAN[b.id] = b);
+const INCO = L(D.incoherences);
+const GRAV = {"élevée": 0, "moyenne": 1, "faible": 2, "info": 3};
+const GRAV_CLS = {"élevée": "b-crit", "moyenne": "b-serious", "faible": "b-warn", "info": "b-muted"};
+const ETAPES = [["raw_livre", "livraison dans raw/"], ["raw_vecteurs", "vecteurs livrés"], ["raw_mnt_ou_indices", "MNT ou indices"],
+  ["gpkg_entites", "GPKG d'entités"], ["gpkg_revu", "GPKG revu (decision_humaine)"], ["dataset_decoupe", "dataset découpé"],
+  ["corpus", "dans un corpus"], ["modele_appris", "un modèle l'a apprise"], ["modele_installe_appris", "appris par un modèle installé"]];
+
+function gpkgCourant(z) {
+  const nom = typeof z.gpkg_courant === "string" ? z.gpkg_courant : O(z.gpkg_courant).fichier;
+  return L(z.gpkg_entites).find(g => g.fichier === nom) || L(z.gpkg_entites).slice(-1)[0] || null;
+}
+function couchesEntites(z) { const g = gpkgCourant(z); return g ? L(g.couches).filter(c => c.role !== "sam" && !/_(supprimees|doublons|ignorer)$/.test(c.nom)) : []; }
+function annotationsZone(z) { return sum(couchesEntites(z).map(c => c.n)); }
+function datasetsZone(z) { return L(z.datasets_decoupes).map(n => DS[n]).filter(Boolean); }
+function classeDans(e, classes) { const c = L(classes); return c.includes(e) || (FUSIONS[e] && c.includes(FUSIONS[e])); }
+function cellule(e, z) {
+  const couches = couchesEntites(z).filter(c => c.nom === e.id);
+  const dispo = sum(couches.map(c => c.n));
+  const ds = datasetsZone(z).filter(d => classeDans(e.id, d.classes));
+  const co = CORPUS.filter(c => L(c.zones).map(zid).includes(z.zone_id) && classeDans(e.id, c.classes));
+  const mo = MODELES.filter(m => L(m.zones_apprises).map(zid).includes(z.zone_id) && classeDans(e.id, m.classes));
+  const inst = mo.filter(m => m.installe_plugin);
+  const dsAnnot = sum(ds.map(d => sum(Object.values(O(d.annotations_par_split_classe)).map(sp => sp[e.id] || sp[FUSIONS[e.id]] || 0))));
+  const statut = inst.length ? "modele" : mo.length || co.length ? "corpus" : ds.length ? "dataset" : dispo ? "dispo" : "aucune";
+  return {dispo, couches, ds, co, mo, inst, statut, dsAnnot};
+}
+const STATUT = {modele: ["●", "modèle installé l'a apprise"], corpus: ["◐", "dans un corpus / modèle non installé"], dataset: ["○", "dataset découpé seulement"], dispo: ["▲", "disponible, jamais utilisée"], aucune: ["", "aucune annotation"]};
+function notesATraiter() {
+  const out = [];
+  ZONES.forEach(z => L(O(z.manifest).notes_a_traiter).forEach(n => {
+    const m = /^\s*(ARBITRAGE|TODO|ATTENTION)\s*:?\s*(.*)$/is.exec(n);
+    out.push({zone: z.zone_id, type: m ? m[1].toUpperCase() : "NOTE", texte: m ? m[2] : n});
+  }));
+  const ordre = {ARBITRAGE: 0, TODO: 1, ATTENTION: 2, NOTE: 3};
+  return out.sort((a, b) => ordre[a.type] - ordre[b.type] || a.zone.localeCompare(b.zone));
+}
+
+// ---------------------------------------------------------------- tableau triable
+const TS = {};
+function table(id, cols, rows, opts = {}) {
+  const st = TS[id] || (TS[id] = {k: opts.tri || cols[0].k, dir: opts.dir || 1});
+  const col = cols.find(c => c.k === st.k) || cols[0];
+  const val = (r, c) => c.v ? c.v(r) : r[c.k];
+  rows = rows.slice().sort((a, b) => {
+    const x = val(a, col), y = val(b, col);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "fr", {numeric: true})) * st.dir;
+  });
+  const th = cols.map(c => `<th data-t="${id}" data-k="${esc(c.k)}" class="${c.num ? "num" : ""}">${esc(c.t)}${c.k === st.k ? `<span class="arrow">${st.dir > 0 ? "▲" : "▼"}</span>` : ""}</th>`).join("");
+  const tr = rows.map(r => {
+    const cells = cols.map(c => `<td class="${c.num ? "num" : ""}${c.cls ? " " + c.cls : ""}">${c.f ? c.f(r) : esc(val(r, c))}</td>`).join("");
+    const s = cols.map(c => c.s ? c.s(r) : (c.f ? "" : val(r, c))).join(" ");
+    return `<tr data-s="${esc(norm(s + " " + (opts.s ? opts.s(r) : "")))}">${cells}</tr>`;
+  }).join("");
+  return `<div class="wrap"><table id="${id}"><thead><tr>${th}</tr></thead><tbody>${tr || `<tr><td colspan="${cols.length}" class="muted">rien</td></tr>`}</tbody></table></div>`;
+}
+document.addEventListener("click", ev => {
+  const th = ev.target.closest("th[data-t]");
+  if (!th) return;
+  const st = TS[th.dataset.t]; if (!st) return;
+  if (st.k === th.dataset.k) st.dir = -st.dir; else { st.k = th.dataset.k; st.dir = 1; }
+  render();
+});
+
+// ---------------------------------------------------------------- vues
+const VUES = [["tableau", "Tableau de bord"], ["matrice", "Entités × zones"], ["zones", "Zones"], ["datasets", "Datasets"],
+  ["corpus", "Corpus"], ["modeles", "Modèles"], ["non-utilise", "Non utilisé"], ["incoherences", "Incohérences"]];
+
+function vueTableau() {
+  const T = O(D.totaux), notes = notesATraiter();
+  const entTrain = CANON.filter(e => O(BILAN[e.id]).entrainee).length;
+  const entDispo = CANON.filter(e => !O(BILAN[e.id]).entrainee && O(BILAN[e.id]).annotations_vecteur_gpkg_courants > 0).length;
+  const prod = INSTALLES.filter(m => m.statut_plugin === "production").length;
+  const grav = {}; INCO.forEach(i => grav[i.gravite] = (grav[i.gravite] || 0) + 1);
+  const kpi = (v, l, d, href) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${href ? link(href, l) : esc(l)}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
+  const annotTot = sum(ZONES.map(annotationsZone));
+  return `<h2>Tableau de bord</h2>
+  <div class="row">
+    ${kpi(ZONES.length, "zones", `${uniq(ZONES.map(z => z.region)).length} régions · ${gio(T.v2_octets)}`, "#/zones")}
+    ${kpi(`${entTrain}<span class="muted"> / ${CANON.length}</span>`, "entités canoniques entraînées", `${entDispo} disponibles jamais utilisées`, "#/matrice")}
+    ${kpi(kfmt(annotTot), "annotations dans les GPKG courants", "toutes couches d'entités", "#/matrice")}
+    ${kpi(DATASETS.length, "datasets découpés", `${CORPUS.length} corpus`, "#/datasets")}
+    ${kpi(INSTALLES.length, "modèles installés", `${prod} en production · ${MODELES.length - INSTALLES.length} mesurés ou retirés`, "#/modeles")}
+    ${kpi(notes.length, "notes à traiter", `${notes.filter(n => n.type === "ARBITRAGE").length} arbitrages · ${notes.filter(n => n.type === "TODO").length} TODO`, "#/tableau")}
+    ${kpi(INCO.length, "incohérences", Object.entries(grav).sort((a, b) => GRAV[a[0]] - GRAV[b[0]]).map(([g, n]) => `${n} ${g}`).join(" · "), "#/incoherences")}
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3>À traiter (notes typées des manifests)</h3>
+      ${notes.length ? notes.map(n => `<div class="note ${n.type.toLowerCase()}">${badge(n.type === "ARBITRAGE" ? "b-crit" : n.type === "TODO" ? "b-s1" : "b-warn", n.type)} ${link("#/zones/" + n.zone, n.zone)} — ${esc(n.texte)}</div>`).join("") : '<p class="muted">aucune</p>'}
+    </div>
+    <div>
+      <div class="card"><h3>Données jamais utilisées</h3>
+        <dl>
+          <dt>zones sans dataset</dt><dd>${L(O(D.non_utilise).zones_sans_dataset).map(z => link("#/zones/" + zid(z), zid(z))).join(", ") || "—"}</dd>
+          <dt>livraisons sans GPKG d'entités</dt><dd>${L(O(D.non_utilise).zones_raw_sans_gpkg_entites).map(z => link("#/zones/" + zid(z), zid(z))).join(", ") || "—"}</dd>
+          <dt>couches de GPKG non consommées</dt><dd>${L(O(D.non_utilise).couches_gpkg_non_consommees).length} couches, ${fmt(sum(L(O(D.non_utilise).couches_gpkg_non_consommees).map(c => c.n)))} géométries ${link("#/non-utilise", "→ détail")}</dd>
+          <dt>entités canoniques jamais entraînées</dt><dd>${CANON.length - entTrain} ${link("#/matrice", "→ matrice")}</dd>
+          <dt>datasets sans corpus · corpus sans run · runs sans éval</dt><dd>${L(O(D.non_utilise).datasets_sans_corpus).length} · ${L(O(D.non_utilise).corpus_sans_run).length} · ${L(O(D.non_utilise).runs_sans_eval).length}</dd>
+        </dl>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Inventaire</h3>
+        <dl>
+          <dt>collecté le</dt><dd>${esc(date(D.genere_le))} <span class="muted">(site généré le ${esc(String(O(D.site).genere_le || "").replace("T", " "))})</span></dd>
+          <dt>zones</dt><dd class="mono">${esc(O(D.racines).v2 || O(D.racines).zones || "")}</dd>
+          <dt>model-training</dt><dd class="mono">${esc(O(D.racines).model_training || "")} · ${gio(T.model_training_octets)}</dd>
+          <dt>plugin</dt><dd class="mono">${esc(zid(O(D.racines).plugin) || "")} · ${T.modeles_installes ?? INSTALLES.length} modèles</dd>
+          <dt>D:</dt><dd>${O(D.racines).D_monte ? `monté, ${gio(O(D.racines).D_libre_octets)} libres` : "non monté lors de la collecte"}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>`;
+}
+
+const MX = {sel: null, region: "", seulementDonnees: true};
+function vueMatrice() {
+  const zones = ZONES.filter(z => !MX.region || z.region === MX.region);
+  const cells = {}; ENTITES.forEach(e => zones.forEach(z => cells[e.id + "|" + z.zone_id] = cellule(e, z)));
+  const lignes = ENTITES.filter(e => !MX.seulementDonnees || zones.some(z => cells[e.id + "|" + z.zone_id].statut !== "aucune"))
+    .sort((a, b) => a.morphology.localeCompare(b.morphology) || a.label_fr.localeCompare(b.label_fr, "fr"));
+  const regions = []; zones.forEach(z => { const r = regions[regions.length - 1]; if (r && r.r === z.region) r.n++; else regions.push({r: z.region, n: 1}); });
+  const head = `<tr><th class="rg"></th>${regions.map(r => `<th class="rg" colspan="${r.n}">${esc(r.r)}</th>`).join("")}<th class="rg" colspan="3"></th></tr>
+    <tr><th class="rg" style="text-align:left">entité (morphologie)</th>${zones.map(z => `<th title="${esc(z.zone)}">${esc(z.zone_id)}</th>`).join("")}<th title="annotations disponibles, toutes zones">dispo</th><th title="zones où l'entité est disponible">zones</th><th title="zones apprises par un modèle installé">apprises</th></tr>`;
+  let morph = "";
+  const body = lignes.map(e => {
+    const row = zones.map(z => { const c = cells[e.id + "|" + z.zone_id]; const sel = MX.sel && MX.sel.e === e.id && MX.sel.z === z.zone_id;
+      const n = c.dispo ? kfmt(c.dispo) : c.dsAnnot ? `<i class="muted" title="couche du GPKG non nommée comme l'entité : annotations du dataset">(${kfmt(c.dsAnnot)})</i>` : "";
+      return `<td><span class="cell c-${c.statut}${sel ? " sel" : ""}" data-e="${esc(e.id)}" data-z="${esc(z.zone_id)}" title="${esc(z.zone_id)} · ${STATUT[c.statut][1]} · ${fmt(c.dispo)} annotations dans le GPKG courant${c.dsAnnot ? ", " + fmt(c.dsAnnot) + " dans les datasets" : ""}">${c.statut === "aucune" ? "" : STATUT[c.statut][0] + " " + n}</span></td>`; }).join("");
+    const tot = zones.map(z => cells[e.id + "|" + z.zone_id]);
+    const sep = e.morphology !== morph ? `<tr><td class="lab muted small" colspan="${zones.length + 4}" style="padding-top:8px">${esc(e.morphology)}</td></tr>` : "";
+    morph = e.morphology;
+    return `${sep}<tr data-s="${esc(norm(e.id + " " + e.label_fr + " " + e.morphology))}"><td class="lab">${esc(e.label_fr)} <span class="muted small">${esc(e.id)}</span>${e.status !== "canonical" ? " " + badge("b-muted", "candidate", "entité candidate de la taxonomie") : ""}</td>${row}
+      <td class="tot">${fmt(sum(tot.map(c => c.dispo)))}</td><td class="tot">${tot.filter(c => c.dispo).length}</td><td class="tot">${tot.filter(c => c.statut === "modele").length}</td></tr>`;
+  }).join("");
+  const sel = MX.sel ? detailCellule(MX.sel) : `<p class="muted small">Cliquer une cellule pour le détail (couches, datasets, corpus, modèles).</p>`;
+  return `<h2>Entités × zones</h2>
+  <div class="filters">
+    <label class="f">région <select id="mx-region"><option value="">toutes</option>${uniq(ZONES.map(z => z.region)).map(r => `<option${MX.region === r ? " selected" : ""}>${esc(r)}</option>`).join("")}</select></label>
+    <label class="f"><input type="checkbox" id="mx-donnees"${MX.seulementDonnees ? " checked" : ""}> seulement les entités avec des données</label>
+  </div>
+  <div class="legend">${Object.entries(STATUT).map(([k, [s, l]]) => `<span><i class="cell c-${k}" style="width:12px;height:12px;line-height:12px;display:inline-block"></i>${s ? s + " " : ""}${l}</span>`).join("")}<span class="muted">chiffre = annotations dans le GPKG courant de la zone</span></div>
+  <div class="wrap" style="padding:6px"><table class="mx"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+  <div class="detail">${sel}</div>`;
+}
+function detailCellule(s) {
+  const e = ENTITES.find(x => x.id === s.e), z = zone(s.z); if (!e || !z) return "";
+  const c = cellule(e, z), g = gpkgCourant(z);
+  return `<div class="card"><h3>${esc(e.label_fr)} <span class="muted">(${esc(e.id)})</span> × ${link("#/zones/" + z.zone_id, z.zone_id)} — ${STATUT[c.statut][1]}</h3>
+    <dl>
+      <dt>couches du GPKG courant</dt><dd>${c.couches.length ? c.couches.map(k => `<code>${esc(k.nom)}</code> ${fmt(k.n)} ${esc(k.geom)}${k.revue_humaine ? " · revue humaine" : ""}`).join("<br>") : "aucune"}${g ? ` <span class="muted small">(${esc(g.fichier)})</span>` : ""}</dd>
+      <dt>datasets découpés</dt><dd>${c.ds.length ? c.ds.map(d => `${link("#/datasets", d.nom)} <span class="muted small">${fmt(sum(Object.values(O(d.annotations_par_split_classe)).map(sp => sp[e.id] || sp[FUSIONS[e.id]] || 0)))} annot.</span>`).join("<br>") : "aucun"}</dd>
+      <dt>corpus</dt><dd>${c.co.length ? c.co.map(x => link("#/corpus", x.nom)).join(", ") : "aucun"}</dd>
+      <dt>modèles ayant appris cette zone</dt><dd>${c.mo.length ? c.mo.map(m => `${link("#/modeles", m.nom)} ${m.installe_plugin ? badge("b-good", "installé") : badge("b-muted", "non installé")}`).join("<br>") : "aucun"}</dd>
+      ${c.statut === "dispo" ? `<dt>pour l'utiliser</dt><dd>décider : classe à entraîner, fusion ou <code>ignorer:</code> dans la config de découpe ; puis /prepare-zone-training</dd>` : ""}
+    </dl></div>`;
+}
+document.addEventListener("click", ev => {
+  const c = ev.target.closest(".cell[data-e]"); if (!c) return;
+  MX.sel = {e: c.dataset.e, z: c.dataset.z}; render();
+  document.querySelector(".detail")?.scrollIntoView({block: "nearest"});
+});
+document.addEventListener("change", ev => {
+  if (ev.target.id === "mx-region") { MX.region = ev.target.value; render(); }
+  if (ev.target.id === "mx-donnees") { MX.seulementDonnees = ev.target.checked; render(); }
+  if (ev.target.id === "ds-famille") { DSF.famille = ev.target.value; render(); }
+  if (ev.target.id === "ds-zone") { DSF.zone = ev.target.value; render(); }
+  if (ev.target.id === "in-grav") { INF.grav = ev.target.value; render(); }
+  if (ev.target.id === "in-code") { INF.code = ev.target.value; render(); }
+});
+
+function dots(z) { return `<span class="dots">${ETAPES.map(([k, t]) => `<i class="${O(z.etapes)[k] ? "on" : ""}" title="${esc(t)} : ${O(z.etapes)[k] ? "oui" : "non"}"></i>`).join("")}</span>`; }
+function aTraiter(z) { const n = O(O(z.manifest).notes_typees); const t = (n.TODO || 0) + (n.ARBITRAGE || 0) + (n.ATTENTION || 0); return t; }
+function vueZones() {
+  const cols = [
+    {t: "zone", k: "zone_id", f: z => link("#/zones/" + z.zone_id, z.zone_id, "nowrap"), s: z => z.zone_id + " " + z.zone},
+    {t: "région", k: "region"},
+    {t: "chaîne", k: "chaine", v: z => ETAPES.filter(([k]) => O(z.etapes)[k]).length, f: z => dots(z), num: true},
+    {t: "GPKG courant", k: "gpkg", v: z => (gpkgCourant(z) || {}).fichier || "", f: z => `<span class="mono">${esc((gpkgCourant(z) || {}).fichier || "—")}</span>`},
+    {t: "annotations", k: "annot", v: annotationsZone, f: z => fmt(annotationsZone(z)), num: true},
+    {t: "entités", k: "ent", v: z => couchesEntites(z).length, num: true},
+    {t: "datasets", k: "nds", v: z => L(z.datasets_decoupes).length, num: true},
+    {t: "corpus", k: "nco", v: z => L(z.corpus).length, num: true},
+    {t: "modèles installés", k: "nmo", v: z => L(z.modeles_appris).filter(m => O(MO[m]).installe_plugin).length, num: true},
+    {t: "volume", k: "octets", f: z => gio(z.octets), num: true},
+    {t: "modifié", k: "derniere_modif", f: z => date(z.derniere_modif), cls: "nowrap"},
+    {t: "à traiter", k: "atr", v: aTraiter, f: z => aTraiter(z) ? badge("b-warn", aTraiter(z)) : "", num: true},
+    {t: "écarts", k: "eca", v: z => L(z.ecarts_convention).length, num: true},
+  ];
+  return `<h2>Zones <span class="muted small">(${ZONES.length})</span></h2>
+  <div class="legend"><span>chaîne : ${ETAPES.map(e => e[1]).join(" → ")}</span></div>
+  ${table("zones", cols, ZONES, {tri: "zone_id"})}`;
+}
+function vueZone(id) {
+  const z = zone(id); if (!z) return `<h2>Zone inconnue : ${esc(id)}</h2>`;
+  const m = O(z.manifest), ak = O(m.autres_cles), raw = O(z.raw);
+  const dsz = datasetsZone(z);
+  const niv = Object.entries(O(raw.niveau1)).map(([k, v]) => ({k, ...v}));
+  const gpkgRows = L(z.gpkg_entites).flatMap(g => L(g.couches).map(c => ({g, c})));
+  const courant = (gpkgCourant(z) || {}).fichier;
+  const consomme = {}; dsz.forEach(d => L(d.couches_source).forEach(c => (consomme[c] = consomme[c] || []).push(d.nom)));
+  const notes = L(m.notes_a_traiter);
+  return `<h2>${esc(z.zone_id)} <span class="muted">${esc(z.region)}${z.pays && !/^(fr|france)$/i.test(z.pays) ? " · " + esc(z.pays) : ""}</span></h2>
+  <div class="grid2">
+    <div class="card"><h3>Identité</h3><dl>
+      <dt>chaîne</dt><dd>${dots(z)} <span class="small muted">${ETAPES.filter(([k]) => O(z.etapes)[k]).length}/${ETAPES.length}</span></dd>
+      <dt>organisme</dt><dd>${esc(m.organisme || "—")}</dd><dt>licence</dt><dd>${esc(m.licence || "—")}</dd>
+      <dt>créée</dt><dd>${esc(date(m.created))} · modifiée ${esc(date(z.derniere_modif))}</dd>
+      ${ak.surface_km2 ? `<dt>surface</dt><dd>${fmt(ak.surface_km2)} km²</dd>` : ""}
+      ${ak.donnees_annoncees ? `<dt>données annoncées</dt><dd>${esc(ak.donnees_annoncees)}</dd>` : ""}
+      <dt>volume</dt><dd>${gio(z.octets)} · ${fmt(z.n_fichiers)} fichiers</dd>
+      <dt>tags Roboflow</dt><dd>${chips(m.roboflow_tags)}</dd>
+      <dt>notes</dt><dd>${fmt(m.notes_total)} (${Object.entries(O(m.notes_typees)).map(([k, v]) => `${v} ${k}`).join(", ") || "—"})</dd>
+      ${L(z.a_faire).length || (typeof z.a_faire === "string" && z.a_faire) ? `<dt>à faire</dt><dd>${esc(Array.isArray(z.a_faire) ? z.a_faire.join(" ; ") : z.a_faire)}</dd>` : ""}
+    </dl></div>
+    <div class="card"><h3>raw/ — sources</h3>
+      ${raw.present ? table("raw-" + z.zone_id, [{t: "dossier", k: "k", cls: "mono"}, {t: "fichiers", k: "n", num: true}, {t: "volume", k: "octets", f: r => gio(r.octets), num: true},
+        {t: "extensions", k: "ext", v: r => Object.keys(O(r.ext)).join(" "), f: r => chips(Object.entries(O(r.ext)).sort((a, b) => b[1] - a[1]).map(([e, n]) => `${e} ${n}`), 6)}], niv) : '<p class="muted">vide — livraison brute non déposée (voir _inbox/)</p>'}
+      ${L(raw.gpkg_livres).length ? `<p class="small">GPKG livrés : ${chips(raw.gpkg_livres)}</p>` : ""}
+    </div>
+  </div>
+  <h3>GPKG d'entités (training/vecteurs) — ${L(z.gpkg_entites).length} fichiers, courant : <code>${esc(courant || "—")}</code></h3>
+  ${table("gpkg-" + z.zone_id, [
+    {t: "fichier", k: "f", v: r => r.g.fichier, f: r => `<span class="mono">${esc(r.g.fichier)}</span> ${r.g.fichier === courant ? badge("b-good", "courant") : ""}`},
+    {t: "couche", k: "c", v: r => r.c.nom, f: r => `<code>${esc(r.c.nom)}</code>`},
+    {t: "n", k: "n", v: r => r.c.n, num: true}, {t: "géométrie", k: "geom", v: r => r.c.geom}, {t: "rôle", k: "role", v: r => r.c.role},
+    {t: "revue humaine", k: "rev", v: r => r.c.revue_humaine ? 1 : 0, f: r => r.c.revue_humaine ? '<span class="ok">✓</span>' : ""},
+    {t: "consommée par", k: "cons", v: r => (consomme[r.c.nom] || []).join(" "), f: r => chips(consomme[r.c.nom] || [], 4)},
+    {t: "modifié", k: "mt", v: r => r.g.mtime, f: r => date(r.g.mtime)},
+  ], gpkgRows, {tri: "f", dir: -1})}
+  <h3>Datasets découpés (${dsz.length}) · corpus (${L(z.corpus).length}) · modèles</h3>
+  ${table("ds-" + z.zone_id, colsDatasets(false), dsz)}
+  <p>corpus : ${L(z.corpus).map(c => link("#/corpus", c)).join(", ") || "—"}<br>
+  modèles ayant appris cette zone : ${L(z.modeles_appris).map(n => `${link("#/modeles", n)} ${O(MO[n]).installe_plugin ? badge("b-good", "installé") : ""}`).join(" · ") || "—"}<br>
+  modèles mesurés sur cette zone : ${L(z.modeles_mesures).map(n => link("#/modeles", n)).join(", ") || "—"}</p>
+  ${L(z.roboflow_legacy).length ? `<h3>Roboflow 2025 (archives de provenance)</h3>${chips(L(z.roboflow_legacy).map(r => typeof r === "string" ? r : r.nom || r.dataset || JSON.stringify(r)), 20)}` : ""}
+  <h3>Notes à traiter (${notes.length})</h3>
+  ${notes.map(n => { const t = (/^\s*(ARBITRAGE|TODO|ATTENTION)/i.exec(n) || [, "note"])[1].toLowerCase(); return `<div class="note ${t}">${esc(n)}</div>`; }).join("") || '<p class="muted">aucune</p>'}
+  ${L(z.ecarts_convention).length ? `<h3>Écarts à la convention (${L(z.ecarts_convention).length})</h3><ul class="small">${L(z.ecarts_convention).map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}`;
+}
+
+const DSF = {famille: "", zone: ""};
+function splitBar(d) {
+  const s = O(d.images_par_split), t = O(s.train).images || 0, v = O(s.valid).images || 0, e = O(s.test).images || 0, tot = t + v + e || 1;
+  return `<div class="bar" title="train ${fmt(t)} · valid ${fmt(v)} · test ${fmt(e)}"><i class="t" style="width:${100 * t / tot}%"></i><i class="v" style="width:${100 * v / tot}%"></i><i class="e" style="width:${100 * e / tot}%"></i></div><span class="small muted nowrap">${fmt(t)} / ${fmt(v)} / ${fmt(e)}</span>`;
+}
+function annotParClasse(d) { const out = {}; Object.values(O(d.annotations_par_split_classe)).forEach(sp => Object.entries(O(sp)).forEach(([c, n]) => out[c] = (out[c] || 0) + n)); return out; }
+function colsDatasets(avecZone = true) {
+  return [
+    {t: "dataset", k: "nom", f: d => `<span class="mono">${esc(d.nom)}</span>`, s: d => d.nom},
+    ...(avecZone ? [{t: "zone", k: "zone", f: d => link("#/zones/" + zid(d.zone), zid(d.zone)), s: d => zid(d.zone)}] : []),
+    {t: "famille", k: "famille"}, {t: "repr.", k: "representation"},
+    {t: "gsd", k: "gsd", v: d => L(d.gsd_m)[0], f: d => L(d.gsd_m).length ? L(d.gsd_m).map(g => g + " m").join(", ") : "—", num: true},
+    {t: "px", k: "tuile_px", num: true},
+    {t: "images train / valid / test", k: "img", v: d => sum(Object.values(O(d.images_par_split)).map(s => s.images)), f: splitBar},
+    {t: "annotations", k: "annotations_total", f: d => `${fmt(d.annotations_total)}<br><span class="small">${Object.entries(annotParClasse(d)).map(([c, n]) => `<span class="chip">${esc(c)} ${kfmt(n)}</span>`).join("")}</span>`, num: true, s: d => Object.keys(annotParClasse(d)).join(" ")},
+    {t: "corpus", k: "corpus", v: d => L(d.corpus).join(" "), f: d => L(d.corpus).map(c => link("#/corpus", c)).join("<br>") || '<span class="muted">aucun</span>'},
+    {t: "généré", k: "genere_le", f: d => date(d.genere_le)},
+    {t: "Drive", k: "drive", v: d => L(d.emplacements_drive).join(" "), f: d => L(d.emplacements_drive).map(p => `<span class="mono small">${esc(p)}</span>`).join("<br>") || '<span class="ko">absent</span>'},
+    {t: "config ↔ Drive", k: "cfg", v: d => d.config_equivalent_drive_commente ? 1 : 0, f: d => d.config_equivalent_drive_commente ? '<span class="ok" title="chemin local avec équivalent Drive en commentaire">✓</span>' : '<span class="muted" title="config sans équivalent Drive commenté">—</span>'},
+  ];
+}
+function vueDatasets() {
+  const rows = DATASETS.filter(d => (!DSF.famille || d.famille === DSF.famille) && (!DSF.zone || zid(d.zone) === DSF.zone));
+  return `<h2>Datasets découpés <span class="muted small">(${rows.length} / ${DATASETS.length})</span></h2>
+  <div class="filters">
+    <label class="f">famille <select id="ds-famille"><option value="">toutes</option>${uniq(DATASETS.map(d => d.famille)).sort().map(f => `<option${DSF.famille === f ? " selected" : ""}>${esc(f)}</option>`).join("")}</select></label>
+    <label class="f">zone <select id="ds-zone"><option value="">toutes</option>${uniq(DATASETS.map(d => zid(d.zone))).sort().map(f => `<option${DSF.zone === f ? " selected" : ""}>${esc(f)}</option>`).join("")}</select></label>
+    <span class="legend"><span><i style="background:var(--s1)"></i>train</span><span><i style="background:var(--s2)"></i>valid</span><span><i style="background:var(--s3)"></i>test</span></span>
+  </div>
+  ${table("datasets", colsDatasets(true), rows)}`;
+}
+function vueCorpus() {
+  const cols = [
+    {t: "corpus", k: "nom", f: c => `<span class="mono">${esc(c.nom)}</span>`, s: c => c.nom},
+    {t: "généré", k: "genere_le", f: c => date(c.genere_le)},
+    {t: "classes", k: "classes", v: c => L(c.classes).join(" "), f: c => chips(c.classes) + (Object.keys(O(c.fusions)).length ? `<div class="small muted">fusions : ${Object.entries(c.fusions).map(([a, b]) => `${esc(a)}→${esc(b)}`).join(", ")}</div>` : "")},
+    {t: "datasets", k: "nds", v: c => L(c.datasets).length, f: c => `${L(c.datasets).length} <span class="small muted">${L(c.zones).map(zid).join(", ")}</span>`, num: true, s: c => L(c.datasets).join(" ") + " " + L(c.zones).join(" ")},
+    {t: "images train / valid / test", k: "img", v: c => sum(Object.values(O(c.totaux)).map(s => s.images)), f: c => { const t = O(c.totaux); return `${fmt(O(t.train).images)} / ${fmt(O(t.valid).images)} / ${fmt(O(t.test).images)}`; }, num: true},
+    {t: "annotations", k: "annot", v: c => sum(Object.values(O(c.totaux)).map(s => sum(Object.values(O(s.annotations))))), f: c => { const a = {}; Object.values(O(c.totaux)).forEach(s => Object.entries(O(s.annotations)).forEach(([k, n]) => a[k] = (a[k] || 0) + n)); return Object.entries(a).map(([k, n]) => `<span class="chip">${esc(k)} ${kfmt(n)}</span>`).join(""); }, num: true},
+    {t: "modèles", k: "mod", v: c => MODELES.filter(m => L(m.corpus).includes(c.nom)).map(m => m.nom).join(" "), f: c => MODELES.filter(m => L(m.corpus).includes(c.nom)).map(m => `${link("#/modeles", m.nom)}${m.installe_plugin ? " " + badge("b-good", "installé") : ""}`).join("<br>") || `<span class="muted">aucun ${L(c.runs_drive).length ? "(runs : " + L(c.runs_drive).map(zid).join(", ") + ")" : ""}</span>`},
+    {t: "Drive", k: "drive", v: c => L(c.drive).map(d => d.chemin).join(" "), f: c => L(c.drive).map(d => `<span class="mono small">${esc(d.chemin)}</span> <span class="small muted">${gio(d.octets)}</span>`).join("<br>") || '<span class="ko">absent</span>'},
+  ];
+  return `<h2>Corpus <span class="muted small">(${CORPUS.length})</span></h2>${table("corpus", cols, CORPUS, {tri: "genere_le", dir: -1})}`;
+}
+function vueModeles() {
+  const carte = m => { const ev = O(m.eval_reference), spc = O(m.seuil_par_classe);
+    const diff = m.statut_registre && m.statut_plugin && m.statut_registre !== m.statut_plugin;
+    return `<div class="card"><h3 style="margin-top:0">${esc(m.display_name || m.nom)} <span class="muted mono small">${esc(m.nom)}</span></h3>
+    <p>${badge(m.statut_plugin === "production" ? "b-good" : "b-s1", "plugin : " + (m.statut_plugin || "?"))} ${m.statut_registre ? badge(diff ? "b-serious" : "b-muted", "registre : " + m.statut_registre, diff ? "le registre modeles.yaml ne dit pas la même chose que le model_card" : "") : ""} ${m.fiche_presente ? badge("b-muted", "fiches ✓") : badge("b-crit", "sans fiche")} ${esc(m.tache || "")}</p>
+    <dl>
+      <dt>classes</dt><dd>${chips(m.classes)}</dd>
+      <dt>corpus</dt><dd>${L(m.corpus).map(c => link("#/corpus", c)).join(", ") || "—"}</dd>
+      <dt>zones apprises</dt><dd>${L(m.zones_apprises).length} : ${L(m.zones_apprises).map(z => link("#/zones/" + zid(z), zid(z))).join(", ") || "—"}</dd>
+      <dt>mesure (F1-max)</dt><dd>F1 <b>${f3(ev.F1)}</b> · AP50 ${f3(ev.AP50)} · seuil F1-max ${ev.seuil_f1max ?? "—"} ${ev.critere ? `· critère ${esc(ev.critere)}` : ""}</dd>
+      <dt>seuil déployé</dt><dd><b>${m.seuil_deploye ?? "—"}</b>${Object.keys(spc).length ? ` <span class="small muted">(${Object.entries(spc).map(([c, s]) => `${esc(c)} ${s}`).join(" · ")})</span>` : ""}${m.fiabilite_critere ? ` · fiabilité : ${esc(m.fiabilite_critere)}` : ""}</dd>
+    </dl></div>`; };
+  const autres = MODELES.filter(m => !m.installe_plugin);
+  const cols = [{t: "modèle", k: "nom", f: m => `<span class="mono">${esc(m.nom)}</span>`, s: m => m.nom}, {t: "statut registre", k: "statut_registre"},
+    {t: "corpus", k: "corpus", v: m => L(m.corpus).join(" "), f: m => L(m.corpus).map(c => link("#/corpus", c)).join(", ")},
+    {t: "F1", k: "f1", v: m => O(m.eval_reference).F1, f: m => f3(O(m.eval_reference).F1), num: true}, {t: "AP50", k: "ap", v: m => O(m.eval_reference).AP50, f: m => f3(O(m.eval_reference).AP50), num: true},
+    {t: "zones mesurées", k: "zm", v: m => L(m.zones_mesurees).length, f: m => L(m.zones_mesurees).map(z => link("#/zones/" + zid(z), zid(z))).join(", "), num: true}];
+  return `<h2>Modèles <span class="muted small">(${INSTALLES.length} installés dans le plugin · ${autres.length} mesurés, baselines ou retirés)</span> <a class="small" href="../../model-training/index.html">→ dashboard des entraînements</a></h2>
+  <div class="grid2">${INSTALLES.map(carte).join("")}</div>
+  <h3>Mesurés, baselines ou retirés</h3>${table("modeles-autres", cols, autres)}`;
+}
+function vueNonUtilise() {
+  const N = O(D.non_utilise);
+  const liste = (titre, arr, f) => `<h3>${esc(titre)} (${L(arr).length})</h3>${L(arr).length ? `<p>${L(arr).map(f || esc).join(", ")}</p>` : '<p class="muted">aucun</p>'}`;
+  return `<h2>Non utilisé</h2>
+  ${liste("zones sans dataset", N.zones_sans_dataset, z => link("#/zones/" + zid(z), zid(z)))}
+  ${liste("livraisons sans GPKG d'entités", N.zones_raw_sans_gpkg_entites, z => link("#/zones/" + zid(z), zid(z)))}
+  <h3>couches de GPKG courants qu'aucun dataset ne consomme (${L(N.couches_gpkg_non_consommees).length})</h3>
+  ${table("nu-couches", [{t: "zone", k: "zone", f: r => link("#/zones/" + zid(r.zone), zid(r.zone)), s: r => zid(r.zone)}, {t: "GPKG", k: "gpkg", cls: "mono"}, {t: "couche", k: "couche", f: r => `<code>${esc(r.couche)}</code>`, s: r => r.couche},
+    {t: "n", k: "n", num: true}, {t: "géométrie", k: "geom"}, {t: "revue", k: "revue_humaine", f: r => r.revue_humaine ? '<span class="ok">✓</span>' : ""},
+    {t: "entité canonique", k: "ent", v: r => ENTITES.some(e => e.id === r.couche) ? "oui" : "non"}], L(N.couches_gpkg_non_consommees), {tri: "n", dir: -1})}
+  ${liste("entités canoniques sans aucune annotation", N.entites_canoniques_sans_annotation)}
+  <h3>GPKG obsolètes ou hors nommage (${L(N.gpkg_obsoletes_ou_non_canoniques).length})</h3>
+  ${table("nu-gpkg", [{t: "zone", k: "zone", f: r => link("#/zones/" + zid(r.zone), zid(r.zone)), s: r => zid(r.zone)}, {t: "GPKG", k: "gpkg", cls: "mono"}, {t: "taille", k: "octets", f: r => (r.octets / 2 ** 20).toLocaleString("fr-FR", {maximumFractionDigits: 1}) + " Mio", num: true}, {t: "modifié", k: "mtime", f: r => date(r.mtime)}, {t: "motif", k: "motif"}], L(N.gpkg_obsoletes_ou_non_canoniques))}
+  ${liste("datasets sans corpus", N.datasets_sans_corpus)} ${liste("corpus sans run évalué", N.corpus_sans_run)} ${liste("runs sans évaluation", N.runs_sans_eval, r => esc(zid(r)))}
+  ${liste("évaluations sans modèle installé", N.evals_sans_modele_installe)} ${liste("datasets Roboflow 2025 non réutilisés", N.roboflow_legacy_non_reutilises)}`;
+}
+const INF = {grav: "", code: ""};
+function vueIncoherences() {
+  const rows = INCO.filter(i => (!INF.grav || i.gravite === INF.grav) && (!INF.code || i.code === INF.code));
+  const codes = {}; INCO.forEach(i => codes[i.code] = (codes[i.code] || 0) + 1);
+  return `<h2>Incohérences <span class="muted small">(${rows.length} / ${INCO.length})</span></h2>
+  <div class="filters">
+    <label class="f">gravité <select id="in-grav"><option value="">toutes</option>${Object.keys(GRAV).map(g => `<option${INF.grav === g ? " selected" : ""}>${g}</option>`).join("")}</select></label>
+    <label class="f">code <select id="in-code"><option value="">tous</option>${Object.entries(codes).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<option value="${esc(c)}"${INF.code === c ? " selected" : ""}>${esc(c)} (${n})</option>`).join("")}</select></label>
+  </div>
+  ${table("inco", [{t: "gravité", k: "gravite", v: i => GRAV[i.gravite] ?? 9, f: i => badge(GRAV_CLS[i.gravite] || "b-muted", i.gravite), s: i => i.gravite}, {t: "code", k: "code", cls: "mono"}, {t: "objet", k: "objet", f: i => { const z = zone(zid(i.objet)); return z ? link("#/zones/" + z.zone_id, i.objet) : esc(i.objet); }, s: i => i.objet}, {t: "constat", k: "constat"}, {t: "preuve", k: "preuve", cls: "mono small"}], rows, {tri: "gravite"})}`;
+}
+
+// ---------------------------------------------------------------- routage, recherche, thème
+function render() {
+  const h = location.hash.replace(/^#\/?/, ""), [vue, ...rest] = h.split("/"), param = rest.join("/");
+  const app = document.getElementById("app");
+  const f = {tableau: vueTableau, matrice: vueMatrice, zones: () => param ? vueZone(param) : vueZones(), datasets: vueDatasets, corpus: vueCorpus, modeles: vueModeles, "non-utilise": vueNonUtilise, incoherences: vueIncoherences}[vue] || vueTableau;
+  try { app.innerHTML = f(); } catch (e) { app.innerHTML = `<p class="ko">erreur de rendu : ${esc(e.message)}</p>`; console.error(e); }
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === (f === vueTableau && !vue ? "tableau" : vue)));
+  filtrer();
+  window.scrollTo({top: 0});
+}
+function filtrer() {
+  const q = norm(document.getElementById("q").value.trim());
+  document.querySelectorAll("tr[data-s]").forEach(tr => tr.classList.toggle("hidden", !!q && !tr.dataset.s.includes(q)));
+}
+document.getElementById("nav").innerHTML = VUES.map(([v, l]) => `<a href="#/${v}" data-v="${v}">${l}</a>`).join("");
+document.getElementById("meta").textContent = `inventaire du ${date(D.genere_le)} · ${ZONES.length} zones · ${DATASETS.length} datasets · ${INSTALLES.length} modèles installés`;
+document.getElementById("foot").innerHTML = `Site généré le ${esc(String(O(D.site).genere_le || "").replace("T", " "))} depuis <code>${esc(O(D.site).inventaire || "inventaire.json")}</code> (collecté le ${esc(date(D.genere_le))}). Régénérer : <code>tools\\inventaire_donnees.py</code> puis <code>tools\\build_site_donnees.py</code>. Aucune donnée personnelle.`;
+document.getElementById("q").addEventListener("input", filtrer);
+document.getElementById("theme").addEventListener("click", () => {
+  const r = document.documentElement, cur = r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  r.dataset.theme = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", r.dataset.theme); } catch (e) { /* stockage indisponible */ }
+});
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* idem */ }
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
