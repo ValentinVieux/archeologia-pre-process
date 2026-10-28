@@ -345,7 +345,7 @@ function vueZone(id) {
   const courant = (gpkgCourant(z) || {}).fichier;
   const consomme = {}; dsz.forEach(d => L(d.couches_source).forEach(c => (consomme[c] = consomme[c] || []).push(d.nom)));
   const notes = L(m.notes_a_traiter);
-  return `<h2>${esc(z.zone_id)} <span class="muted">${esc(z.region)}${z.pays && !/^(fr|france)$/i.test(z.pays) ? " · " + esc(z.pays) : ""}</span></h2>
+  return `<h2>${esc(z.zone_id)} <span class="muted">${esc(z.region)}${z.pays && !/^(fr|france)$/i.test(z.pays) && norm(z.pays) !== norm(z.region) ? " · " + esc(z.pays) : ""}</span></h2>
   <div class="grid2">
     <div class="card"><h3>Identité</h3><dl>
       <dt>chaîne</dt><dd>${dots(z)} <span class="small muted">${ETAPES.filter(([k]) => O(z.etapes)[k]).length}/${ETAPES.length}</span></dd>
