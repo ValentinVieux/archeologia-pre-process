@@ -7,11 +7,16 @@ Usage :
 Le site = gabarit `tools/site_donnees_template.html` + JSON incrusté (ouvrable en file:// depuis le
 Drive). Il ne lit RIEN d'autre : toute évolution des données passe par `tools/inventaire_donnees.py`
 (collecte) puis ce générateur (rendu). Défaut de sortie : `index.html` à côté de l'inventaire.
+Seule exception : la vue « Sources externes » lit la veille de données ouvertes commitée
+(`docs/veille_donnees_<date>/sources.json`, la plus récente par défaut, `--veille` pour une autre) ;
+ses images sont réduites et incrustées en data URI (le site reste un seul fichier).
 Conception : docs/superpowers/specs/2026-10-28-site-donnees-design.md.
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import io
 import json
 import sys
 from datetime import datetime
@@ -19,12 +24,47 @@ from pathlib import Path
 
 TEMPLATE = Path(__file__).with_name("site_donnees_template.html")
 MARQUEUR = "__INVENTAIRE_JSON__"
+VEILLES = sorted(Path(__file__).resolve().parents[1].glob("docs/veille_donnees_*/sources.json"))
+IMAGE_PX = 720  # ponytail: largeur max des vignettes incrustées ; relever si la lecture l'exige
 
 
-def generer(inventaire: Path, sortie: Path) -> dict:
+def _data_uri(chemin: Path) -> str | None:
+    """Vignette JPEG (≤ IMAGE_PX de large) en data URI, None si l'image est absente ou illisible."""
+    try:
+        from PIL import Image
+        im = Image.open(chemin)
+        im.thumbnail((IMAGE_PX, IMAGE_PX * 2))
+        if im.mode != "RGB":
+            fond = Image.new("RGB", im.size, "white")
+            fond.paste(im, mask=im.convert("RGBA").split()[-1])
+            im = fond
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=82, optimize=True)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception as e:  # noqa: BLE001 — une image cassée ne bloque pas le site
+        print(f"  image ignorée : {chemin.name} ({str(e)[:80]})")
+        return None
+
+
+def charger_veille(chemin: Path) -> dict:
+    v = json.loads(chemin.read_text(encoding="utf-8"))
+    for s in v.get("sources", []):
+        imgs = []
+        for im in s.get("images") or []:
+            uri = _data_uri(chemin.parent / im.get("fichier", ""))
+            if uri:
+                imgs.append({**im, "src": uri})
+        s["images"] = imgs
+    v["fichier"] = f"{chemin.parent.name}/{chemin.name}"
+    return v
+
+
+def generer(inventaire: Path, sortie: Path, veille: Path | None = None) -> dict:
     data = json.loads(inventaire.read_text(encoding="utf-8"))
     data.setdefault("site", {})["genere_le"] = datetime.now().isoformat(timespec="minutes")
     data["site"]["inventaire"] = inventaire.name
+    if veille:
+        data["veille"] = charger_veille(veille)
     gabarit = TEMPLATE.read_text(encoding="utf-8")
     assert gabarit.count(MARQUEUR) == 1, "gabarit : marqueur __INVENTAIRE_JSON__ attendu une fois"
     # `</` dans une chaîne JSON fermerait le <script> : on l'échappe (JSON reste valide)
@@ -33,18 +73,20 @@ def generer(inventaire: Path, sortie: Path) -> dict:
     sortie.write_text(gabarit.replace(MARQUEUR, blob), encoding="utf-8")
     return {"zones": len(data.get("zones", [])), "datasets": len(data.get("datasets", [])),
             "corpus": len(data.get("corpus", [])), "modeles": len(data.get("modeles", [])),
-            "octets": sortie.stat().st_size}
+            "sources_externes": len(data.get("veille", {}).get("sources", [])), "octets": sortie.stat().st_size}
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inventaire", type=Path, help="inventaire.json produit par tools/inventaire_donnees.py")
     ap.add_argument("-o", "--out", type=Path, default=None, help="index.html de sortie (défaut : à côté de l'inventaire)")
+    ap.add_argument("--veille", type=Path, default=VEILLES[-1] if VEILLES else None,
+                    help="sources.json de la veille de données ouvertes (défaut : la plus récente de docs/veille_donnees_*)")
     a = ap.parse_args(argv)
     sortie = a.out or a.inventaire.with_name("index.html")
-    r = generer(a.inventaire, sortie)
+    r = generer(a.inventaire, sortie, a.veille)
     print(f"site : {sortie}\n  {r['zones']} zones, {r['datasets']} datasets, {r['corpus']} corpus, "
-          f"{r['modeles']} modèles ; {r['octets'] / 1024:.0f} Ko")
+          f"{r['modeles']} modèles, {r['sources_externes']} sources externes ; {r['octets'] / 1024:.0f} Ko")
     return 0
 
 

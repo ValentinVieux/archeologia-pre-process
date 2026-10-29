@@ -94,6 +94,19 @@
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 0; } dt { color: var(--ink-2); } dd { margin: 0; }
   code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--surface-2); padding: 0 4px; border-radius: 3px; }
   .hidden { display: none; }
+  details.src { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; margin: 0 0 8px; }
+  details.src > summary { cursor: pointer; padding: 10px 14px; list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  details.src > summary::-webkit-details-marker { display: none; }
+  details.src > summary::before { content: "▸"; color: var(--muted); width: 10px; } details.src[open] > summary::before { content: "▾"; }
+  details.src > summary .t { font-weight: 650; } details.src > .in { padding: 0 14px 12px 32px; }
+  details.src dl { margin-top: 4px; }
+  .figs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .figs figure { margin: 0; max-width: 360px; flex: 1 1 260px; } .figs img { width: 100%; border-radius: 6px; border: 1px solid var(--grid); background: var(--surface-2); cursor: zoom-in; }
+  .figs figcaption { font-size: 12px; color: var(--ink-2); margin-top: 4px; } .figs figcaption .muted { display: block; }
+  .reco { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; } .reco .n { font-size: 22px; font-weight: 650; color: var(--s1); }
+  .gloss dt { font-weight: 600; color: var(--ink); } .gloss dd { color: var(--ink-2); margin-bottom: 4px; }
+  #zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 20; cursor: zoom-out; padding: 16px; }
+  #zoom.on { display: flex; } #zoom img { max-width: 100%; max-height: 100%; }
   footer { color: var(--muted); font-size: 12px; padding: 20px 16px; text-align: center; }
   @media (max-width: 700px) { header input { min-width: 0; width: 100%; } main { padding: 10px; } }
 </style>
@@ -108,6 +121,7 @@
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer id="foot"></footer>
+<div id="zoom"><img alt=""></div>
 <script id="inv" type="application/json">__INVENTAIRE_JSON__</script>
 <script>
 "use strict";
@@ -211,7 +225,8 @@ document.addEventListener("click", ev => {
 
 // ---------------------------------------------------------------- vues
 const VUES = [["tableau", "Tableau de bord"], ["matrice", "Entités × zones"], ["zones", "Zones"], ["datasets", "Datasets"],
-  ["corpus", "Corpus"], ["modeles", "Modèles"], ["non-utilise", "Non utilisé"], ["incoherences", "Incohérences"]];
+  ["corpus", "Corpus"], ["modeles", "Modèles"], ["non-utilise", "Non utilisé"], ["incoherences", "Incohérences"],
+  ...(D.veille ? [["veille", "Sources externes"]] : [])];
 
 function vueTableau() {
   const T = O(D.totaux), notes = notesATraiter();
@@ -477,19 +492,144 @@ function vueIncoherences() {
   ${table("inco", [{t: "gravité", k: "gravite", v: i => GRAV[i.gravite] ?? 9, f: i => badge(GRAV_CLS[i.gravite] || "b-muted", i.gravite), s: i => i.gravite}, {t: "code", k: "code", cls: "mono"}, {t: "objet", k: "objet", f: i => { const z = zone(zid(i.objet)); return z ? link("#/zones/" + z.zone_id, i.objet) : esc(i.objet); }, s: i => i.objet}, {t: "constat", k: "constat"}, {t: "preuve", k: "preuve", cls: "mono small"}], rows, {tri: "gravite"})}`;
 }
 
+// ---------------------------------------------------------------- sources externes (veille de données ouvertes)
+const VF = {pays: "", classe: "", prio: "", type: "", images: false};
+const PRIO = {1: ["b-good", "priorité 1", "comparable à l'Irlande : inventaire ouvert précis + LiDAR ouvert + licence claire"],
+  2: ["b-s1", "priorité 2", "utilisable avec effort ou accord"], 3: ["b-muted", "priorité 3", "à surveiller"]};
+const ext = (url, txt) => /^https?:\/\//i.test(String(url || "")) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(txt || url)}</a>` : esc(txt || url || "—");
+const oui = b => b === true ? '<span class="ok">✓</span>' : b === false ? '<span class="ko">✗</span>' : '<span class="muted">?</span>';
+function classeChip(c) {
+  const s = String(c);
+  if (s.startsWith("nouvelle:")) return `<span class="chip" title="classe absente de notre taxonomie">${esc(s.slice(9))} ${badge("b-warn", "nouvelle")}</span>`;
+  const e = ENTITES.find(x => x.id === s), b = O(BILAN[s]);
+  const etat = !e ? badge("b-muted", "hors taxonomie") : b.entrainee ? badge("b-good", "déjà entraînée", "une de nos zones l'a déjà apprise") : e.status === "candidate" ? badge("b-s1", "candidate") : "";
+  return `<span class="chip" title="${esc(e ? e.label_fr : s)}">${esc(e ? e.label_fr : s)} ${etat}</span>`;
+}
+function carteSource(s, ouvert) {
+  const inv = O(s.inventaire), li = s.lidar ? O(s.lidar) : null, v = O(s.verifie), p = PRIO[s.priorite] || PRIO[3];
+  const indices = li ? L(li.indices_publies) : [];
+  return `<details class="src" id="src-${esc(s.id)}"${ouvert ? " open" : ""} data-s="${esc(norm([s.id, s.nom, s.pays, s.region, s.objets, L(s.classes).join(" ")].join(" ")))}">
+    <summary><span class="t">${esc(s.nom)}</span><span class="muted">${esc(s.pays)}${s.region ? " · " + esc(s.region) : ""}</span>
+      ${badge(p[0], p[1], p[2])} ${badge("b-muted", s.type || "?")} ${s.effort ? badge(s.effort === "faible" ? "b-good" : s.effort === "moyen" ? "b-warn" : "b-serious", "effort " + s.effort) : ""}
+      ${L(s.images).length ? badge("b-s3", L(s.images).length + " image" + (L(s.images).length > 1 ? "s" : "")) : ""}
+      <span class="small muted">${esc(s.effectif || "")}</span></summary>
+    <div class="in">
+      <p>${esc(s.objets || "")}</p>
+      <p>${L(s.classes).map(classeChip).join("")}</p>
+      <div class="grid2">
+        <div><h3>Ce qui est inventorié</h3><dl>
+          <dt>effectif</dt><dd>${esc(s.effectif || "—")}</dd>
+          <dt>géométrie</dt><dd>${esc(s.geometrie || "—")}</dd>
+          <dt>précision</dt><dd>${esc(s.precision || "—")}</dd>
+          <dt>accès</dt><dd>${ext(inv.url, inv.url ? "ouvrir la source" : "—")} · ${esc(inv.acces || "?")}</dd>
+          <dt>format</dt><dd>${esc(inv.format || "—")}</dd>
+          <dt>licence</dt><dd>${esc(inv.licence || "—")}</dd>
+        </dl></div>
+        <div><h3>LiDAR disponible</h3>${li ? `<dl>
+          <dt>jeu</dt><dd>${ext(li.url, li.nom || li.url)}</dd>
+          <dt>produits</dt><dd>${L(li.produits).length ? chips(li.produits) : "—"}</dd>
+          <dt>résolution</dt><dd>${li.resolution_m != null ? esc(li.resolution_m) + " m" : "—"}${li.densite_pts_m2 != null ? ` · ${esc(li.densite_pts_m2)} pts/m²` : ""}</dd>
+          <dt>années</dt><dd>${esc(li.annees || "—")}</dd>
+          <dt>couverture</dt><dd>${esc(li.couverture || "—")}</dd>
+          <dt>licence · accès</dt><dd>${esc(li.licence || "—")} · ${esc(li.acces || "—")}</dd>
+          <dt>indices publiés</dt><dd>${indices.length ? indices.map(i => `<span class="chip">${i.url ? ext(i.url, i.nom) : esc(i.nom)} <span class="muted">${esc(i.acces || "")}</span></span>`).join("") : '<span class="muted">aucun : à calculer nous-mêmes depuis le MNT</span>'}</dd>
+        </dl>` : '<p class="muted">pas de LiDAR associé (jeu autonome ou inventaire seul)</p>'}</div>
+      </div>
+      <dl style="margin-top:10px">
+        <dt>ce que ça apporterait</dt><dd>${esc(s.pourquoi || "—")}</dd>
+        <dt>travail à faire</dt><dd>${esc(s.effort_detail || "—")}</dd>
+        <dt>risques</dt><dd>${esc(s.risques || "—")}</dd>
+        ${s.precedents_ml ? `<dt>précédents ML</dt><dd>${esc(s.precedents_ml)}</dd>` : ""}
+        <dt>vérifié</dt><dd>inventaire ${oui(v.inventaire)} · LiDAR ${oui(v.lidar)} · licence ${oui(v.licence)} <span class="small muted">${esc(v.note || "")}</span></dd>
+      </dl>
+      ${L(s.images).length ? `<div class="figs">${L(s.images).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.legende || "")}" loading="lazy"><figcaption>${esc(im.legende || "")}<span class="muted">${esc(im.credit || "")} ${im.url_origine ? "· " + ext(im.url_origine, "origine") : ""}</span></figcaption></figure>`).join("")}</div>` : ""}
+    </div></details>`;
+}
+const GLOSSAIRE_LIDAR = [
+  ["nuage de points (LAZ)", "les échos laser bruts, classés (sol, végétation, bâti). Tout se recalcule à partir de là, mais c'est lourd : 100 à 140 Go par zone chez nous."],
+  ["MNT / DTM", "modèle numérique de terrain : la surface du sol, végétation retirée. C'est le produit dont nos indices dérivent. Il faut ≤ 1 m de résolution pour voir une charbonnière ou un tumulus."],
+  ["MNS / DSM", "modèle numérique de surface : sommet des arbres et des toits. Inutile pour l'archéologie forestière."],
+  ["densité (pts/m²)", "nombre d'échos au m². Au-delà de 8 à 10 pts/m² au sol, le MNT à 0,5 m est fiable sous forêt. IGN LiDAR HD vise 10 pts/m²."],
+];
+const GLOSSAIRE_INDICES = [
+  ["ombrage (hillshade)", "relief éclairé d'une direction. Lisible, mais cache ce qui est parallèle à la lumière. Le multi-ombrage corrige en partie."],
+  ["relief local (SLRM, LRM)", "MNT moins sa version lissée : ne garde que les petites bosses et creux. Standard ADAF, rayon 10 m chez nous."],
+  ["SVF (sky-view factor)", "part du ciel visible depuis chaque point : les creux sont sombres, sans effet de direction de lumière."],
+  ["openness (positive / négative)", "proche du SVF, distingue mieux les bosses (positive) et les creux (négative)."],
+  ["VAT (Visualisation for Archaeological Topography)", "mélange ombrage, pente, SVF et openness (Kokalj, Slovénie). Le « VAT combiné » est l'une de nos planches de jugement."],
+  ["LD (local dominance)", "dominance locale sur un anneau de 5 à 10 m : notre représentation d'entraînement principale."],
+  ["RRIM (red relief image map), MSRM", "variantes japonaise (pente + openness en rouge) et multi-échelles du relief local, servies par certains portails."],
+];
+function vueVeille(id) {
+  const V = O(D.veille), S = L(V.sources);
+  const rows = S.filter(s => (!VF.pays || s.pays === VF.pays) && (!VF.classe || L(s.classes).includes(VF.classe)) && (!VF.prio || String(s.priorite) === VF.prio)
+    && (!VF.type || s.type === VF.type) && (!VF.images || L(s.images).length)).sort((a, b) => (a.priorite || 9) - (b.priorite || 9) || String(a.pays).localeCompare(String(b.pays), "fr") || String(a.nom).localeCompare(String(b.nom), "fr"));
+  const pays = {}; S.forEach(s => { const p = pays[s.pays] || (pays[s.pays] = {pays: s.pays, n: 0, p1: 0, p2: 0, p3: 0, img: 0}); p.n++; p["p" + (s.priorite || 3)]++; p.img += L(s.images).length; });
+  const classes = uniq(S.flatMap(s => L(s.classes))).sort();
+  const kpi = (v, l, d) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${esc(l)}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
+  const sel = (idS, val, opts) => `<select id="${idS}"><option value="">tous</option>${opts.map(([v, t]) => `<option value="${esc(v)}"${val === String(v) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  const reco = L(V.recommandations).slice().sort((a, b) => a.rang - b.rang);
+  return `<h2>Sources externes de données d'entraînement <span class="muted small">veille du ${esc(V.genere_le || "?")}</span></h2>
+  <div class="card"><p style="margin:0"><b>Pourquoi cette page.</b> Le corpus irlandais des enclos s'est construit sans annotation d'archéologue : un <b>inventaire national ouvert</b> de sites typés et géolocalisés, un <b>LiDAR ouvert</b> qui les couvre, une <b>licence</b> qui permet d'entraîner. Nous avons recalé les points sur le relief, SAM a proposé les contours, un humain a validé. Cette page recense les gisements du même type en France et ailleurs, pour de nouvelles classes ou pour renforcer les nôtres.</p>
+  <p class="small muted" style="margin:6px 0 0">${esc(V.perimetre || "")} ${esc(V.methode || "")}</p></div>
+  <div class="row" style="margin-top:12px">
+    ${kpi(S.length, "sources recensées", `${Object.keys(pays).length} pays`)}
+    ${kpi(S.filter(s => s.priorite === 1).length, "priorité 1", "comparables à l'Irlande")}
+    ${kpi(S.filter(s => s.type === "jeu_annote_ml").length, "jeux ML déjà annotés", "utilisables directement")}
+    ${kpi(classes.length, "classes concernées", `${classes.filter(c => c.startsWith("nouvelle:")).length} hors taxonomie`)}
+    ${kpi(sum(S.map(s => L(s.images).length)), "exemples visuels", "cliquer une image pour l'agrandir")}
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3>Constats</h3><ul style="margin:0;padding-left:18px">${L(V.synthese).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div class="card"><h3>Recommandations</h3>${reco.map(r => `<div class="reco"><div class="n">${esc(r.rang)}</div><div><b>${esc(r.titre)}</b><br>
+      <span class="small">${L(r.classes).map(classeChip).join("")}</span><br><span class="small">${esc(r.pourquoi || "")}</span><br>
+      <span class="small"><b>Première étape :</b> ${esc(r.premiere_etape || "")}</span><br><span class="small muted">sources : ${L(r.sources).map(x => `<a href="#/veille/${esc(x)}">${esc(O(S.find(s => s.id === x)).nom || x)}</a>`).join(", ")}</span></div></div>`).join('<hr style="border:0;border-top:1px solid var(--grid)">') || '<p class="muted">aucune</p>'}</div>
+  </div>
+  <h3>Sources <span class="muted">(${rows.length} / ${S.length})</span></h3>
+  <div class="filters">
+    <label class="f">pays ${sel("vf-pays", VF.pays, Object.keys(pays).sort().map(p => [p, `${p} (${pays[p].n})`]))}</label>
+    <label class="f">classe ${sel("vf-classe", VF.classe, classes.map(c => [c, c.startsWith("nouvelle:") ? c.slice(9) + " (nouvelle)" : O(ENTITES.find(e => e.id === c)).label_fr || c]))}</label>
+    <label class="f">priorité ${sel("vf-prio", VF.prio, [[1, "1"], [2, "2"], [3, "3"]])}</label>
+    <label class="f">type ${sel("vf-type", VF.type, uniq(S.map(s => s.type)).filter(Boolean).map(t => [t, t]))}</label>
+    <label class="f"><input type="checkbox" id="vf-images"${VF.images ? " checked" : ""}> avec images</label>
+    <span class="legend">${Object.values(PRIO).map(p => `<span title="${esc(p[2])}">${badge(p[0], p[1])} ${esc(p[2])}</span>`).join("")}</span>
+  </div>
+  ${rows.map(s => carteSource(s, s.id === id)).join("") || '<p class="muted">aucune source pour ces filtres</p>'}
+  <h3>Bilan par classe</h3>
+  ${table("veille-classes", [{t: "classe", k: "classe", f: r => classeChip(r.classe), s: r => r.classe}, {t: "sources", k: "n", v: r => L(r.sources).length, num: true},
+    {t: "bilan", k: "bilan"}, {t: "liens", k: "l", v: r => L(r.sources).join(" "), f: r => L(r.sources).map(x => `<a href="#/veille/${esc(x)}">${esc(x)}</a>`).join(", ")}], L(V.classes), {tri: "n", dir: -1})}
+  <h3>Par pays</h3>
+  ${table("veille-pays", [{t: "pays", k: "pays"}, {t: "sources", k: "n", num: true}, {t: "priorité 1", k: "p1", num: true}, {t: "priorité 2", k: "p2", num: true}, {t: "priorité 3", k: "p3", num: true}, {t: "images", k: "img", num: true}], Object.values(pays), {tri: "n", dir: -1})}
+  <div class="grid2" style="margin-top:12px">
+    <div class="card gloss"><h3>Lire la fiche LiDAR</h3><dl>${GLOSSAIRE_LIDAR.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl></div>
+    <div class="card gloss"><h3>Indices de visualisation</h3><dl>${GLOSSAIRE_INDICES.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl></div>
+  </div>
+  <p class="small muted">Source : <code>${esc(V.fichier || "sources.json")}</code> du dépôt training-models, rapport détaillé dans <code>rapport.md</code> du même dossier. Les jugements « vérifié » datent de la veille : une licence ou une URL peut avoir changé depuis.</p>`;
+}
+document.addEventListener("change", ev => {
+  const m = {"vf-pays": "pays", "vf-classe": "classe", "vf-prio": "prio", "vf-type": "type"}[ev.target.id];
+  if (m) { VF[m] = ev.target.value; render(); }
+  if (ev.target.id === "vf-images") { VF.images = ev.target.checked; render(); }
+});
+document.addEventListener("click", ev => {
+  const im = ev.target.closest(".figs img"), z = document.getElementById("zoom");
+  if (im) { z.querySelector("img").src = im.src; z.classList.add("on"); } else if (ev.target.closest("#zoom")) z.classList.remove("on");
+});
+
 // ---------------------------------------------------------------- routage, recherche, thème
 function render() {
   const h = location.hash.replace(/^#\/?/, ""), [vue, ...rest] = h.split("/"), param = rest.join("/");
   const app = document.getElementById("app");
-  const f = {tableau: vueTableau, matrice: vueMatrice, zones: () => param ? vueZone(param) : vueZones(), datasets: vueDatasets, corpus: vueCorpus, modeles: vueModeles, "non-utilise": vueNonUtilise, incoherences: vueIncoherences}[vue] || vueTableau;
+  const f = {tableau: vueTableau, matrice: vueMatrice, zones: () => param ? vueZone(param) : vueZones(), datasets: vueDatasets, corpus: vueCorpus, modeles: vueModeles, "non-utilise": vueNonUtilise, incoherences: vueIncoherences, veille: () => vueVeille(param)}[vue] || vueTableau;
   try { app.innerHTML = f(); } catch (e) { app.innerHTML = `<p class="ko">erreur de rendu : ${esc(e.message)}</p>`; console.error(e); }
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === (f === vueTableau && !vue ? "tableau" : vue)));
   filtrer();
-  window.scrollTo({top: 0});
+  const cible = vue === "veille" && param && document.getElementById("src-" + param);
+  if (cible) cible.scrollIntoView(); else window.scrollTo({top: 0});
 }
 function filtrer() {
   const q = norm(document.getElementById("q").value.trim());
-  document.querySelectorAll("tr[data-s]").forEach(tr => tr.classList.toggle("hidden", !!q && !tr.dataset.s.includes(q)));
+  document.querySelectorAll("tr[data-s], details[data-s]").forEach(tr => tr.classList.toggle("hidden", !!q && !tr.dataset.s.includes(q)));
 }
 document.getElementById("nav").innerHTML = VUES.map(([v, l]) => `<a href="#/${v}" data-v="${v}">${l}</a>`).join("");
 document.getElementById("meta").textContent = `inventaire du ${date(D.genere_le)} · ${ZONES.length} zones · ${DATASETS.length} datasets · ${INSTALLES.length} modèles installés`;
