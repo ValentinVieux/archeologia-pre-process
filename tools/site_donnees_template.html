@@ -512,7 +512,7 @@ function carteSource(s, ouvert) {
     <summary><span class="t">${esc(s.nom)}</span><span class="muted">${esc(s.pays)}${s.region ? " · " + esc(s.region) : ""}</span>
       ${badge(p[0], p[1], p[2])} ${badge("b-muted", s.type || "?")} ${s.effort ? badge(s.effort === "faible" ? "b-good" : s.effort === "moyen" ? "b-warn" : "b-serious", "effort " + s.effort) : ""}
       ${L(s.images).length ? badge("b-s3", L(s.images).length + " image" + (L(s.images).length > 1 ? "s" : "")) : ""}
-      <span class="small muted">${esc(s.effectif || "")}</span></summary>
+      <span class="small muted" title="${esc(s.effectif || "")}">${esc(String(s.effectif || "").length > 90 ? String(s.effectif).slice(0, 88).replace(/[\s;,]+\S*$/, "") + " …" : s.effectif || "")}</span></summary>
     <div class="in">
       <p>${esc(s.objets || "")}</p>
       <p>${L(s.classes).map(classeChip).join("")}</p>
@@ -562,9 +562,12 @@ const GLOSSAIRE_INDICES = [
 ];
 function vueVeille(id) {
   const V = O(D.veille), S = L(V.sources);
-  const rows = S.filter(s => (!VF.pays || s.pays === VF.pays) && (!VF.classe || L(s.classes).includes(VF.classe)) && (!VF.prio || String(s.priorite) === VF.prio)
+  // un pays = un code ISO ; libellé = le plus court des noms sans précision régionale (« Royaume-Uni (Écosse) » → « Royaume-Uni »)
+  const NOM = {}; S.forEach(s => { const c = s.code_pays || s.pays, n = String(s.pays || c).replace(/\s*\(.*$/, ""); if (!NOM[c] || n.length < NOM[c].length) NOM[c] = n; });
+  const P = s => NOM[s.code_pays || s.pays];
+  const rows = S.filter(s => (!VF.pays || P(s) === VF.pays) && (!VF.classe || L(s.classes).includes(VF.classe)) && (!VF.prio || String(s.priorite) === VF.prio)
     && (!VF.type || s.type === VF.type) && (!VF.images || L(s.images).length)).sort((a, b) => (a.priorite || 9) - (b.priorite || 9) || String(a.pays).localeCompare(String(b.pays), "fr") || String(a.nom).localeCompare(String(b.nom), "fr"));
-  const pays = {}; S.forEach(s => { const p = pays[s.pays] || (pays[s.pays] = {pays: s.pays, n: 0, p1: 0, p2: 0, p3: 0, img: 0}); p.n++; p["p" + (s.priorite || 3)]++; p.img += L(s.images).length; });
+  const pays = {}; S.forEach(s => { const p = pays[P(s)] || (pays[P(s)] = {pays: P(s), n: 0, p1: 0, p2: 0, p3: 0, img: 0}); p.n++; p["p" + (s.priorite || 3)]++; p.img += L(s.images).length; });
   const classes = uniq(S.flatMap(s => L(s.classes))).sort();
   const kpi = (v, l, d) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${esc(l)}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
   const sel = (idS, val, opts) => `<select id="${idS}"><option value="">tous</option>${opts.map(([v, t]) => `<option value="${esc(v)}"${val === String(v) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
