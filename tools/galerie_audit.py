@@ -47,7 +47,8 @@ from audit.scan import normalize  # noqa: E402
 
 NODATA_MIN = -1000.0
 RX_DALLE = re.compile(r"_(\d{3,4})_(\d{4})_")
-MAX_INDEX_OUVERTURE = 600  # dalles sans grille dans le nom : on ouvre chacune pour lire son emprise
+MAX_INDEX_OUVERTURE = 80  # dalles sans grille dans le nom : on ouvre chacune pour lire son emprise (DriveFS : ~1 s chacune)
+LIGNES_REFERENCE = 2000  # entités lues par couche de référence (Verdun : 731 905 cratères, on n'en montre que 2)
 
 
 # ---------------------------------------------------------------- MNT : dalles ou raster unique
@@ -72,6 +73,8 @@ class SourceMNT:
                 premier = next(iter(self.grille.values()))
             else:
                 cand = [t for t in tifs if "mnt" in os.path.basename(t).lower()] or tifs
+                if len(cand) > MAX_INDEX_OUVERTURE:
+                    print(f"  {chemin} : {len(cand)} rasters sans grille dans le nom, seuls les {MAX_INDEX_OUVERTURE} premiers sont indexés", flush=True)
                 for t in cand[:MAX_INDEX_OUVERTURE]:
                     with rasterio.open(t) as r:
                         self.emprises.append((tuple(r.bounds), t))
@@ -316,13 +319,15 @@ def main(argv=None) -> int:
             continue
         for r in lst:
             try:
-                gr = gpd.read_file(r["vecteur"], layer=r["couche"])
+                gr = gpd.read_file(r["vecteur"], layer=r["couche"], rows=LIGNES_REFERENCE)
                 sr = sources_ref.setdefault(r["mnt"], SourceMNT(r["mnt"]))
             except Exception as e:  # noqa: BLE001
-                print(f"  référence {ent} / {r.get('zone')} ignorée : {str(e)[:80]}")
+                print(f"  référence {ent} / {r.get('zone')} ignorée : {str(e)[:80]}", flush=True)
                 continue
+            print(f"  référence {ent} / {r['zone']} : {len(gr)} entités lues, MNT {os.path.basename(r['mnt'])}", flush=True)
             for i, fid in enumerate(choisir(gr, list(gr.index), a.ref_n, a.fenetre_max)):
                 taches_ref.append((ent, r["zone"], i, gr, fid, sr))
+    print(f"{len(taches_ref)} vignettes de référence à rendre pour {len(entites)} entités", flush=True)
 
     def rendre(g_, src_, fid, nom, titre, legende):
         row = g_.loc[fid]
@@ -339,6 +344,7 @@ def main(argv=None) -> int:
         return {"fid": int(fid), "img": f"img/{nom}", "taille": f"{b[2] - b[0]:.0f} × {b[3] - b[1]:.0f} m", "legende": leg, "ld": src_.est_ld}
 
     taches = [(val, i, fid) for val, _, idx in sel for i, fid in enumerate(idx)]
+    print(f"{len(taches)} vignettes à rendre pour {len(sel)} valeurs", flush=True)
     with ThreadPoolExecutor(max_workers=a.paralleles) as ex:
         res = list(ex.map(lambda t: (t[0], rendre(g, src, t[2], f"{normalize(t[0])[:40] or 'vide'}_{t[1]}_{t[2]}.png", f"{t[0]} — fid {t[2]}", a.legende)), taches))
         res_ref = list(ex.map(lambda t: (t[0], dict(zone=t[1], **(rendre(t[3], t[5], t[4], f"ref_{normalize(t[0])}_{normalize(t[1])}_{t[2]}_{t[4]}.png", f"référence {t[0]} — {t[1]} — fid {t[4]}", []) or {}))), taches_ref))
