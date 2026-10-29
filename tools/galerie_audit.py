@@ -410,7 +410,11 @@ def main(argv=None) -> int:
         cote = max(a.fenetre, 1.3 * max(b[2] - b[0], b[3] - b[1]))
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
         emp = (cx - cote / 2, cy - cote / 2, cx + cote / 2, cy + cote / 2)
-        z = src_.lire(*emp)
+        try:
+            z = src_.lire(*emp)
+        except OSError as e:  # DriveFS qui meurt en cours de route : on signale, on continue
+            print(f"  lecture MNT impossible pour fid {fid} ({str(e)[:60]})", flush=True)
+            return None
         if z is None:
             return None
         pans, W, H = [], 0, 0
