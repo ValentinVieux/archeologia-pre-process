@@ -1,0 +1,72 @@
+"""galerie_audit : grille de dalles par le nom (coin NW), vignettes par valeur, références, page.
+
+Jeu synthétique dans un tmp : 2 dalles km (1 m, 1000 x 1000) avec une butte, 3 polygones sur 2
+valeurs de Type, une proposition avec référence explicite et une valeur « ignorer ».
+
+Lancement : .venv\\Scripts\\python.exe tests\\test_galerie_audit.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import rasterio
+from rasterio.transform import from_origin
+from shapely.geometry import Polygon, box
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import galerie_audit as ga  # noqa: E402
+
+
+def dalle(path: Path, x_km: int, y_km_nw: int) -> None:
+    z = np.full((1000, 1000), 100.0, dtype=np.float32)
+    yy, xx = np.mgrid[0:1000, 0:1000]
+    z += 2.0 * np.exp(-(((xx - 500) ** 2 + (yy - 500) ** 2) / (2 * 15.0 ** 2)))  # butte de 2 m
+    with rasterio.open(path, "w", driver="GTiff", width=1000, height=1000, count=1, dtype="float32",
+                       crs="EPSG:2154", transform=from_origin(x_km * 1000, y_km_nw * 1000, 1.0, 1.0)) as d:
+        d.write(z, 1)
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "dalles").mkdir()
+        dalle(t / "dalles" / "LHD_0500_6701_MNT.tif", 500, 6701)  # couvre x 500-501 km, y 6700-6701 km
+        dalle(t / "dalles" / "LHD_0501_6701_MNT.tif", 501, 6701)
+        src = ga.SourceMNT(str(t / "dalles"))
+        assert set(src.grille) == {(500, 6701), (501, 6701)} and src.res == 1.0 and not src.est_ld
+        z = src.lire(500_400, 6_700_400, 500_600, 6_700_600)
+        assert z is not None and z.shape == (200, 200) and abs(float(z[100, 100]) - 102.0) < 0.05, "butte au centre attendue"
+        zc = src.lire(500_900, 6_700_400, 501_100, 6_700_600)  # fenêtre à cheval sur les 2 dalles
+        assert zc is not None and not np.isnan(zc).any(), "raccord des deux dalles"
+        assert src.fichiers(499_000, 6_699_000, 499_500, 6_699_500) == []
+
+        g = gpd.GeoDataFrame({"Type": ["butte", "butte", "gare"], "Doute": ["non", "oui", "non"]},
+                             geometry=[box(500_480, 6_700_480, 500_520, 6_700_520), box(501_470, 6_700_470, 501_530, 6_700_530),
+                                       Polygon([(500_100, 6_700_100), (500_150, 6_700_100), (500_125, 6_700_140)])], crs="EPSG:2154")
+        vec = t / "livraison.gpkg"
+        g.to_file(vec, driver="GPKG")
+        props = t / "props.json"
+        props.write_text(json.dumps({"butte": "tumulus|butte", "gare": "ignorer"}), encoding="utf-8")
+        refs = t / "refs.json"
+        refs.write_text(json.dumps({"tumulus": [{"vecteur": str(vec), "couche": "livraison", "mnt": str(t / "dalles"), "zone": "zone_test"}]}), encoding="utf-8")
+        out = t / "galerie"
+        ga.main([str(vec), "--champ", "Type", "--mnt", str(t / "dalles"), "--n", "2", "--ref-n", "1", "--fenetre", "100",
+                 "--legende", "Doute", "--propositions", str(props), "--references", str(refs), "--out", str(out)])
+        html = (out / "index.html").read_text(encoding="utf-8")
+        imgs = sorted(p.name for p in (out / "img").glob("*.png"))
+        assert len([i for i in imgs if not i.startswith("ref_")]) == 3, imgs  # 2 buttes + 1 gare
+        assert any(i.startswith("ref_tumulus_zone_test") for i in imgs), imgs
+        assert html.count("<section") == 2 and "→ tumulus" in html and "Doute : oui" in html
+        assert "aucune zone n'a de couche" in html  # butte : référence 'butte' non fournie dans refs.json
+        assert "référence : ignorer" not in html
+    print("OK")
+
+
+if __name__ == "__main__":
+    main()

@@ -346,7 +346,13 @@ class _Candidates:
 
 # ---------------------------------------------------------------- audit
 
-def build_audit(dataset_path: Path, taxonomy_dir: Path, row_cap: int = 50_000) -> dict:
+def build_audit(dataset_path: Path, taxonomy_dir: Path, row_cap: int = 50_000,
+                distinct_cap: int = 30, value_cap: int = 100) -> dict:
+    """distinct_cap : un champ string est un champ catégoriel (ses valeurs = noms candidats) s'il a au
+    plus ce nombre de valeurs distinctes ; value_cap : valeurs conservées par champ. Les typologies
+    riches (44 Loire-Atlantique : 139 types) exigent de relever les deux (--distinct-cap / --value-cap)."""
+    global VALUE_CAP, CANDIDATE_DISTINCT_CAP  # ponytail: globals plutôt que de les enfiler dans 3 fonctions
+    VALUE_CAP, CANDIDATE_DISTINCT_CAP = value_cap, distinct_cap
     dataset_path = Path(dataset_path)
     tax = load_taxonomy(Path(taxonomy_dir))
     audit = {

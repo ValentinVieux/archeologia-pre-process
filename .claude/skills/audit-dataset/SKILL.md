@@ -11,7 +11,7 @@ argument-hint: <chemin-du-dossier-dataset>
 entrees:
   - "livraison vecteur brute (dossier local ou raw/ d'une zone du Drive `data/zones`, ou `zones/_inbox/<livraison>/`)"
 sorties:
-  - "audits/<nom-normalise>/ (audit.json + report.html, régénérables)"
+  - "audits/<nom-normalise>/ (audit.json + report.html + galerie_<champ>/index.html, régénérables)"
   - "taxonomy/aliases.yaml (append-only) + entités candidates (commit proposé)"
 suivant: [prepare-zone-training]
 ---
@@ -43,6 +43,27 @@ ne pas recalculer le nom normalisé) → candidats dont `match` est `null`.
 Re-vérification défensive (idempotence) : écarter tout candidat dont la forme
 normalisée correspond déjà à un alias, un ignored, un id d'entité, un label_fr ou une
 classe Roboflow. S'il ne reste rien : afficher le tableau récap (Étape 8) et s'arrêter.
+
+## Étape 3bis — Galerie de jugement sur le relief (OBLIGATOIRE, règle utilisateur 2026-10-29)
+Avant toute question de mapping, l'utilisateur doit VOIR ce qu'il classe : chaque valeur du champ
+de typologie illustrée sur le relief, suivie d'exemples de la ou des entités de rapprochement
+pris dans les autres zones. Procédure standard :
+1. Écrire les propositions dans un JSON `{valeur: "entite[|entite_de_reference ...]"}` (scratchpad) :
+   le premier id = la proposition (badge), les suivants = références à montrer en plus ;
+   `"ignorer"` pour une valeur sans entité. Les valeurs déjà connues y figurent aussi avec leur
+   mapping existant : on juge tout.
+2. `tools\galerie_audit.py <vecteur> --champ <champ> --mnt <raw/MNT de la zone ou dalles IGN>
+   --propositions <json> --references-auto "<racine zones>" --legende <champs utiles> --ouvrir`
+   (CLAUDE.md § Commands). Pas de MNT livré → `telecharger_dalles_ign.py` d'abord. Les références
+   viennent de `zones/inventaire.json` (couche de même nom dans le GPKG courant + dossier MNT) :
+   régénérer l'inventaire s'il est antérieur au dernier dépôt. Sortie :
+   `audits/<nom>/galerie_<champ>/index.html` (régénérable, non commitée).
+3. Affichage standard, ne pas en dévier : par valeur, effectif, badge de proposition, jusqu'à 3
+   exemples (ombrage 315°/45° à gauche, relief local ±0,5 m r = 10 m à droite, contour rouge,
+   échelle 50 m, légende fid · taille · champs), puis par entité de référence jusqu'à 2 exemples
+   par zone dans 2 zones (cadre vert, zone en légende) ; un LD 8 bits s'affiche tel quel.
+4. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
+   avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 
 ## Étape 4 — Clusteriser les variantes
 Grouper les inconnus dont les formes normalisées sont identiques ou trivialement

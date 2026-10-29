@@ -17,6 +17,9 @@ def main() -> int:
     p.add_argument("dataset", help="Chemin du dossier de la livraison")
     p.add_argument("-o", "--out", help="Dossier de sortie (défaut : audits/<nom-du-dataset>/)")
     p.add_argument("--row-cap", type=int, default=50_000, help="Nb max d'entités lues par couche")
+    p.add_argument("--distinct-cap", type=int, default=30,
+                   help="Nb max de valeurs distinctes pour qu'un champ string soit catégoriel (ses valeurs = noms candidats)")
+    p.add_argument("--value-cap", type=int, default=100, help="Nb max de valeurs conservées par champ string")
     p.add_argument("--no-open", action="store_true", help="Ne pas ouvrir le rapport dans le navigateur")
     args = p.parse_args()
 
@@ -28,7 +31,8 @@ def main() -> int:
     outdir = Path(args.out).resolve() if args.out else ROOT / "audits" / (normalize(dataset.name) or "dataset")
     outdir.mkdir(parents=True, exist_ok=True)
 
-    audit = build_audit(dataset, ROOT / "taxonomy", row_cap=args.row_cap)
+    audit = build_audit(dataset, ROOT / "taxonomy", row_cap=args.row_cap,
+                        distinct_cap=args.distinct_cap, value_cap=args.value_cap)
     json_path = outdir / "audit.json"
     html_path = outdir / "report.html"
     json_path.write_text(dump_audit(audit), encoding="utf-8")
