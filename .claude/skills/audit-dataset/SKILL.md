@@ -59,9 +59,13 @@ pris dans les autres zones. Procédure standard :
    régénérer l'inventaire s'il est antérieur au dernier dépôt. Sortie :
    `audits/<nom>/galerie_<champ>/index.html` (régénérable, non commitée).
 3. Affichage standard, ne pas en dévier : par valeur, effectif, badge de proposition, jusqu'à 3
-   exemples (ombrage 315°/45° à gauche, relief local ±0,5 m r = 10 m à droite, contour rouge,
-   échelle 50 m, légende fid · taille · champs), puis par entité de référence jusqu'à 2 exemples
-   par zone dans 2 zones (cadre vert, zone en légende) ; un LD 8 bits s'affiche tel quel.
+   exemples, chacun = PLANCHE de 5 indices dans cet ordre : ombrage 315°/45°, relief local ±0,5 m
+   (r = 10 m), SVF r = 10 m (0,7-1), LD anneau 5-10 m (étirement fixe 0,5-1,8 de generer_ld),
+   VAT combiné (recette CVAT de repeindre_dataset) ; contour rouge de l'entité = calque SVG
+   MASQUABLE (case « annotations » ou touche A, exigence utilisateur), échelle 50 m toujours
+   visible, légende fid · taille · champs ; chaque indice se masque aussi par sa case. Puis, par
+   entité de référence, jusqu'à 2 exemples par zone dans 2 zones (cadre vert, zone en légende) ;
+   un LD 8 bits livré s'affiche tel quel en un panneau. SVF/LD/VAT exigent rvt (plugin rvt-qgis).
 4. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
    avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 

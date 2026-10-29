@@ -1,28 +1,33 @@
 # -*- coding: utf-8 -*-
-"""Galerie de jugement d'un audit : des exemples de chaque valeur d'un champ, découpés sur le relief,
-suivis d'exemples de la ou des classes de rapprochement proposées, pris dans les autres zones.
+"""Galerie de jugement d'un audit : des exemples de chaque valeur d'un champ, découpés sur le relief
+(planche d'indices), suivis d'exemples de la ou des classes de rapprochement, pris dans les autres zones.
 
 Usage :
     .venv\\Scripts\\python.exe tools\\galerie_audit.py <vecteur> --champ <Type> --mnt <dalles|raster>
         [--propositions <json>] [--references-auto <racine zones>] [--references <json>]
         [--out <dossier>] [--n 3] [--ref-n 2] [--ref-zones 2] [--fenetre 300] [--fenetre-max 1000]
-        [--couche <nom>] [--legende <champ> ...] [--valeurs <v> ...] [--ouvrir]
+        [--indices ombrage relief svf ld cvat] [--couche <nom>] [--legende <champ> ...] [--valeurs <v> ...] [--ouvrir]
 
 Pour chaque valeur distincte du champ (effectif décroissant) : N exemples pris à intervalles réguliers
 dans l'ordre des entités (déterministe, sans tirage), puis, si une proposition existe pour la valeur,
 jusqu'à ref-n exemples de chaque entité de rapprochement dans jusqu'à ref-zones zones. Un exemple =
-OMBRAGE (azimut 315°, 45°) + RELIEF LOCAL (MNT - moyenne glissante 10 m, ±0,5 m), contour rouge de
-l'entité, échelle de 50 m ; un raster 8 bits (LD livré) est affiché tel quel.
+une PLANCHE d'indices calculés sur la fenêtre du MNT, dans l'ordre standard : ombrage 315°/45°,
+relief local (MNT - moyenne glissante 10 m, ±0,5 m), SVF (r = 10 m, 0,7-1), LD (anneau 5-10 m,
+étirement fixe 0,5-1,8 de generer_ld) et VAT combiné (recette CVAT de repeindre_dataset, radii en
+mètres) ; l'annotation est un calque SVG MASQUABLE (case « annotations » ou touche A), avec une échelle
+de 50 m toujours visible. Un raster 8 bits (LD livré) s'affiche tel quel, en un seul panneau.
+SVF/LD/VAT exigent la bibliothèque rvt (celle du plugin rvt-qgis du profil QGIS, comme generer_ld) ;
+sans elle la planche se limite à ombrage + relief local (signalé).
 
 `--mnt` : dossier (parcouru récursivement) de dalles nommées <prefixe>_<X>_<Y>_… (X, Y en km, coin
-NORD-OUEST, convention IGN — noms sans grille : indexés par leurs emprises) ou raster/VRT unique.
+NORD-OUEST, convention IGN — noms sans grille : indexés par leurs emprises, 80 au plus) ou raster/VRT.
 `--propositions` : JSON {valeur: "entite[|entite_de_reference ...]"} — le premier id est la
 proposition affichée en badge, tous servent à chercher des références ; "ignorer" = pas de référence.
 `--references-auto` : lit <racine>/inventaire.json (tools/inventaire_donnees.py) et prend, pour chaque
 entité, les zones dont le GPKG courant porte une couche de ce nom et qui ont un dossier MNT dans raw/.
 `--references` : JSON {entite: [{"vecteur", "couche", "mnt", "zone"}]} pour forcer les références.
-Sortie : <out>/index.html + img/ (défaut audits/<nom-normalisé-du-vecteur>/galerie_<champ>/).
-Lecture seule ; CPU seulement ; étape obligatoire de /audit-dataset avant toute question de mapping.
+Sortie : <out>/index.html + img/ (défaut audits/<nom-normalisé du DOSSIER du vecteur>/galerie_<champ>/).
+Lecture seule ; CPU seulement ; étape 3bis obligatoire de /audit-dataset avant toute question de mapping.
 """
 from __future__ import annotations
 
@@ -40,15 +45,33 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 import rasterio
+from PIL import Image
 from rasterio.windows import from_bounds
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from audit.scan import normalize  # noqa: E402
 
+CHEMIN_RVT_QGIS = Path.home() / "AppData/Roaming/QGIS/QGIS3/profiles/default/python/plugins/rvt-qgis"
+try:
+    import rvt.vis
+    from rvt.blend_func import blend_images, normalize_image, render_images
+except ImportError:
+    sys.path.insert(0, str(CHEMIN_RVT_QGIS))
+    try:
+        import rvt.vis
+        from rvt.blend_func import blend_images, normalize_image, render_images
+    except ImportError:
+        rvt = None
+
 NODATA_MIN = -1000.0
 RX_DALLE = re.compile(r"_(\d{3,4})_(\d{4})_")
 MAX_INDEX_OUVERTURE = 80  # dalles sans grille dans le nom : on ouvre chacune pour lire son emprise (DriveFS : ~1 s chacune)
 LIGNES_REFERENCE = 2000  # entités lues par couche de référence (Verdun : 731 905 cratères, on n'en montre que 2)
+ANNEAU_LD_M = (5.0, 10.0)  # generer_ld.ANNEAU_M
+ETIREMENT_LD = (0.5, 1.8)  # generer_ld.ETIREMENT
+INDICES = ["ombrage", "relief", "svf", "ld", "cvat"]
+TITRES = {"ombrage": "ombrage 315°/45°", "relief": "relief local ±0,5 m", "svf": "SVF r10 m", "ld": "LD 5-10 m", "cvat": "VAT combiné", "ld_livre": "LD livré"}
+LARGEUR_PANNEAU = 420
 
 
 # ---------------------------------------------------------------- MNT : dalles ou raster unique
@@ -123,63 +146,95 @@ class SourceMNT:
         return None if np.isnan(canevas).all() else canevas
 
 
-# ---------------------------------------------------------------- rendus
+# ---------------------------------------------------------------- indices
 def ombrage(z: np.ndarray, res: float, az: float = 315.0, alt: float = 45.0) -> np.ndarray:
-    zz = np.where(np.isnan(z), np.nanmean(z), z)
-    dy, dx = np.gradient(zz, res)
+    dy, dx = np.gradient(z, res)
     slope = np.arctan(np.hypot(dx, dy))
     aspect = np.arctan2(-dx, dy)
     azr, altr = math.radians(360 - az + 90), math.radians(alt)
-    hs = np.sin(altr) * np.cos(slope) + np.cos(altr) * np.sin(slope) * np.cos(azr - aspect)
-    return np.clip(hs, 0, 1)
+    return np.clip(np.sin(altr) * np.cos(slope) + np.cos(altr) * np.sin(slope) * np.cos(azr - aspect), 0, 1)
 
 
 def relief_local(z: np.ndarray, res: float, rayon_m: float = 10.0, amp: float = 0.5) -> np.ndarray:
     from scipy.ndimage import uniform_filter
-    zz = np.where(np.isnan(z), np.nanmean(z), z)
     k = max(3, int(rayon_m / res) * 2 + 1)
-    lrm = zz - uniform_filter(zz, size=k, mode="nearest")
-    return np.clip((lrm + amp) / (2 * amp), 0, 1)
+    return np.clip((z - uniform_filter(z, size=k, mode="nearest") + amp) / (2 * amp), 0, 1)
 
 
-def _tracer(ax, geom):
+def cvat(z: np.ndarray, res: float) -> np.ndarray:
+    """VAT combiné = VAT general à 50 % sur VAT flat (recette de repeindre_dataset, rayons en mètres)."""
+    r10, r20 = max(2, round(10 / res)), max(3, round(20 / res))
+    pente = rvt.vis.slope_aspect(dem=z.copy(), resolution_x=res, resolution_y=res, output_units="degree", ve_factor=1)["slope"]
+    hs35 = rvt.vis.hillshade(dem=z.copy(), resolution_x=res, resolution_y=res, sun_azimuth=315, sun_elevation=35, ve_factor=1)
+    hs15 = rvt.vis.hillshade(dem=z.copy(), resolution_x=res, resolution_y=res, sun_azimuth=315, sun_elevation=15, ve_factor=1)
+    d10 = rvt.vis.sky_view_factor(dem=z.copy(), resolution=res, compute_svf=True, compute_opns=True, svf_n_dir=16, svf_r_max=r10, svf_noise=0, ve_factor=1)
+    svf10, opns_pos = d10["svf"], d10["opns"]
+    svf_flat = rvt.vis.sky_view_factor(dem=z.copy(), resolution=res, compute_svf=True, svf_n_dir=16, svf_r_max=r20, svf_noise=3, ve_factor=1)["svf"]
+
+    def vat(svf_a, svf_lo, opns_lo, opns_hi, pente_hi, hs_a):
+        rendu = normalize_image("hillshade", np.clip(hs_a, 0, 1), 0.0, 1.0, "value")
+        pente_n = normalize_image("slope gradient", pente, 0.0, pente_hi, "value")
+        opns_n = normalize_image("openness - positive", opns_pos, opns_lo, opns_hi, "value")
+        svf_n = normalize_image("sky-view factor", svf_a, svf_lo, 1.0, "value")
+        rendu = render_images(blend_images("luminosity", pente_n, rendu), rendu, 50)
+        rendu = render_images(blend_images("overlay", opns_n, rendu), rendu, 50)
+        return render_images(blend_images("multiply", svf_n, rendu), rendu, 25)
+
+    return np.clip(render_images(blend_images("normal", vat(svf10, 0.7, 68.0, 93.0, 50.0, hs35), vat(svf_flat, 0.9, 85.0, 93.0, 15.0, hs15)), vat(svf_flat, 0.9, 85.0, 93.0, 15.0, hs15), 50), 0, 1)
+
+
+def planche(z: np.ndarray, src: SourceMNT, indices: list[str]) -> list[tuple[str, np.ndarray]]:
+    """[(indice, image [0,1])] dans l'ordre standard ; NaN remplis par la moyenne pour le calcul."""
+    if src.est_ld:
+        return [("ld_livre", np.clip(np.nan_to_num(z, nan=float(np.nanmean(z))) / 255.0, 0, 1))]
+    zz = np.where(np.isnan(z), np.nanmean(z), z).astype(np.float32)
+    res = src.res
+    out = []
+    for ind in indices:
+        if ind == "ombrage":
+            out.append((ind, ombrage(zz, res)))
+        elif ind == "relief":
+            out.append((ind, relief_local(zz, res)))
+        elif rvt is None:
+            continue
+        elif ind == "svf":
+            s = rvt.vis.sky_view_factor(dem=zz.copy(), resolution=res, compute_svf=True, svf_n_dir=16, svf_r_max=max(2, round(10 / res)), svf_noise=0, ve_factor=1)["svf"]
+            out.append((ind, np.clip((s - 0.7) / 0.3, 0, 1)))
+        elif ind == "ld":
+            rmin, rmax = max(1, round(ANNEAU_LD_M[0] / res)), max(2, round(ANNEAU_LD_M[1] / res))
+            ld = rvt.vis.local_dominance(dem=zz.copy(), min_rad=rmin, max_rad=rmax, rad_inc=1, angular_res=15, observer_height=1.7, ve_factor=1)
+            out.append((ind, np.clip((ld - ETIREMENT_LD[0]) / (ETIREMENT_LD[1] - ETIREMENT_LD[0]), 0, 1)))
+        elif ind == "cvat":
+            out.append((ind, cvat(zz, res)))
+    return out
+
+
+def png(img01: np.ndarray, sortie: Path) -> tuple[int, int]:
+    im = Image.fromarray((np.nan_to_num(img01, nan=0.5) * 255).round().astype(np.uint8), mode="L")
+    if im.width > LARGEUR_PANNEAU:
+        im = im.resize((LARGEUR_PANNEAU, int(round(im.height * LARGEUR_PANNEAU / im.width))), Image.LANCZOS)
+    im.save(sortie, optimize=True)
+    return im.width, im.height
+
+
+def svg_geom(geom, emp: tuple, W: int, H: int) -> str:
+    minx, miny, maxx, maxy = emp
+    sx, sy = W / (maxx - minx), H / (maxy - miny)
+    px = lambda x, y: f"{(x - minx) * sx:.1f} {(maxy - y) * sy:.1f}"
+    parts = []
     for g in getattr(geom, "geoms", [geom]):
         if g.geom_type == "Polygon":
-            x, y = g.exterior.xy
-            ax.plot(x, y, color="#e34948", lw=1.2)
+            parts.append('<path d="M' + " L".join(px(x, y) for x, y in g.exterior.coords) + ' Z"/>')
         elif g.geom_type == "LineString":
-            x, y = g.xy
-            ax.plot(x, y, color="#e34948", lw=1.2)
+            parts.append('<path d="M' + " L".join(px(x, y) for x, y in g.coords) + '"/>')
         elif g.geom_type == "Point":
-            ax.plot(g.x, g.y, "o", mfc="none", mec="#e34948", ms=10, mew=1.5)
+            parts.append(f'<circle cx="{(g.x - minx) * sx:.1f}" cy="{(maxy - g.y) * sy:.1f}" r="{max(6, 5 * sx):.1f}"/>')
         else:
-            _tracer(ax, g)
+            parts.append(svg_geom(g, emp, W, H))
+    return "".join(parts)
 
 
-def vignette(z: np.ndarray, src: SourceMNT, emprise: tuple, geom, sortie: Path, titre: str) -> None:
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    minx, miny, maxx, maxy = emprise
-    if src.est_ld:
-        panneaux = [(np.clip(np.nan_to_num(z, nan=float(np.nanmean(z))) / 255.0, 0, 1), "LD livré")]
-    else:
-        panneaux = [(ombrage(z, src.res), "ombrage 315°/45°"), (relief_local(z, src.res), "relief local ±0,5 m (r = 10 m)")]
-    fig, axes = plt.subplots(1, len(panneaux), figsize=(4 * len(panneaux), 4.15), dpi=100, squeeze=False)
-    for ax, (img, nom) in zip(axes[0], panneaux):
-        ax.imshow(img, cmap="gray", vmin=0, vmax=1, extent=(minx, maxx, miny, maxy), interpolation="nearest")
-        _tracer(ax, geom)
-        ax.plot([minx + 10, minx + 60], [miny + 10, miny + 10], color="#111", lw=3)
-        ax.text(minx + 35, miny + 16, "50 m", ha="center", va="bottom", fontsize=8, color="#111")
-        ax.set_title(nom, fontsize=9)
-        ax.set_xticks([]); ax.set_yticks([])
-    fig.suptitle(titre, fontsize=9)
-    fig.tight_layout()
-    fig.savefig(sortie, dpi=100)
-    plt.close(fig)
-
-
-# ---------------------------------------------------------------- sélection
+# ---------------------------------------------------------------- sélection, références
 def choisir(g: gpd.GeoDataFrame, idx: list, n: int, fenetre_max: float) -> list:
     """N lignes à intervalles réguliers ; les entités plus larges que fenetre_max écartées sauf s'il n'y a qu'elles."""
     if not idx:
@@ -226,53 +281,68 @@ def references_auto(racine: str, entites: set[str], ref_zones: int) -> dict:
 
 # ---------------------------------------------------------------- page
 CSS = """body{margin:0;background:#f9f9f7;color:#0b0b0b;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;background:#fcfcfb;border-bottom:1px solid #e1e0d9;padding:8px 16px;z-index:3}
-header h1{font-size:16px;margin:0}header .m{color:#898781;font-size:12px}
+header{position:sticky;top:0;background:#fcfcfb;border-bottom:1px solid #e1e0d9;padding:8px 16px;z-index:3;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}header .m{color:#898781;font-size:12px}header label{font-size:12px;color:#52514e;white-space:nowrap}
 .toc{display:flex;flex-wrap:wrap;gap:4px 10px;padding:8px 16px;font-size:12px;background:#fcfcfb;border-bottom:1px solid #e1e0d9}
 .toc a{color:#2a78d6;text-decoration:none;white-space:nowrap}.toc a:hover{text-decoration:underline}
-main{padding:12px 16px;max-width:1700px;margin:0 auto}
+main{padding:12px 16px;max-width:2300px;margin:0 auto}
 section{margin:0 0 18px;background:#fcfcfb;border:1px solid #e1e0d9;border-radius:8px;padding:10px 14px}
 h2{font-size:16px;margin:0 0 6px}h2 .n{color:#52514e;font-weight:400;font-size:13px}
 h3{font-size:13px;margin:10px 0 4px;color:#52514e;text-transform:uppercase;letter-spacing:.04em}
 .prop{display:inline-block;background:#dfeafb;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:8px}
 .ref{display:inline-block;background:#dbf3ea;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-figure{margin:0;width:800px;max-width:100%}figure.ld{width:400px}figure img{width:100%;display:block;border:1px solid #e1e0d9;border-radius:4px}
-figure.refer img{border-color:#1baf7a}
-figcaption{font-size:12px;color:#52514e;padding:2px 0 0}figcaption b{color:#0b0b0b}
+.ex{margin:6px 0 10px}.ex .cap{font-size:12px;color:#52514e;margin:0 0 3px}.ex .cap b{color:#0b0b0b}
+.panels{display:flex;gap:6px;overflow-x:auto}
+.p{position:relative;flex:0 0 auto;width:300px}.p img{width:100%;display:block;border:1px solid #e1e0d9;border-radius:3px}
+.p.refer img{border-color:#1baf7a}.p svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.p .t{position:absolute;left:4px;top:3px;font-size:11px;background:rgba(252,252,251,.8);padding:0 4px;border-radius:3px;color:#0b0b0b}
+.ann path,.ann circle{fill:none;stroke:#e34948;stroke-width:1.5}
+body.sans-ann .ann{display:none}
 .vide{color:#898781;font-size:12px}
 @media(prefers-color-scheme:dark){body{background:#0d0d0d;color:#f0efec}header,.toc,section{background:#1a1a19;border-color:#2c2c2a}
-h2 .n,h3,figcaption{color:#c3c2b7}figcaption b{color:#f0efec}.prop{background:#16304f}.ref{background:#123a2c}}"""
+h2 .n,h3,.ex .cap,header label{color:#c3c2b7}.ex .cap b{color:#f0efec}.prop{background:#16304f}.ref{background:#123a2c}.p .t{background:rgba(26,26,25,.8);color:#f0efec}}"""
+
+JS = """const B=document.body;const ca=document.getElementById('ann');
+function maj(){B.classList.toggle('sans-ann',!ca.checked);document.querySelectorAll('input[data-i]').forEach(c=>{document.querySelectorAll('.p[data-i="'+c.dataset.i+'"]').forEach(p=>p.style.display=c.checked?'':'none')})}
+ca.addEventListener('change',maj);document.querySelectorAll('input[data-i]').forEach(c=>c.addEventListener('change',maj));
+document.addEventListener('keydown',e=>{if(e.key==='a'||e.key==='A'){ca.checked=!ca.checked;maj()}});"""
 
 
-def fig_html(e: dict, ref: bool = False) -> str:
-    cls = ("refer " if ref else "") + ("ld" if e.get("ld") else "")
-    cap = f'<b>{escape(e.get("zone", ""))} · ' if ref else "<b>"
-    cap += f'fid {e["fid"]}</b> · {escape(e["taille"])}' + "".join(f" · {escape(k)} : {escape(v)}" for k, v in e.get("legende", {}).items() if v)
-    return f'<figure class="{cls}"><img loading="lazy" src="{escape(e["img"])}" alt=""><figcaption>{cap}</figcaption></figure>'
+def ex_html(e: dict, ref: bool = False) -> str:
+    cap = (f'<b>{escape(e.get("zone", ""))} · ' if ref else "<b>") + f'fid {e["fid"]}</b> · {escape(e["taille"])}'
+    cap += "".join(f" · {escape(k)} : {escape(v)}" for k, v in e.get("legende", {}).items() if v)
+    W, H, bar = e["W"], e["H"], e["bar_px"]
+    pans = "".join(
+        f'<div class="p{" refer" if ref else ""}" data-i="{p["indice"]}"><img loading="lazy" src="{escape(p["img"])}" alt="">'
+        f'<svg class="ann" viewBox="0 0 {W} {H}">{e["svg"]}</svg>'
+        f'<svg class="sc" viewBox="0 0 {W} {H}"><rect x="6" y="{H - 10}" width="{bar:.0f}" height="4" fill="#111"/><text x="{6 + bar / 2:.0f}" y="{H - 14}" font-size="11" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="2" paint-order="stroke">50 m</text></svg>'
+        f'<span class="t">{escape(TITRES.get(p["indice"], p["indice"]))}</span></div>' for p in e["panneaux"])
+    return f'<div class="ex"><div class="cap">{cap}</div><div class="panels">{pans}</div></div>'
 
 
-def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict) -> None:
+def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict, indices: list[str]) -> None:
     toc = "".join(f'<a href="#{s["id"]}">{escape(s["valeur"])} <span style="color:#898781">{s["effectif"]}</span></a>' for s in sections)
     body = []
     for s in sections:
         prop = props.get(s["valeur"], "")
         ids = [p.strip() for p in prop.split("|") if p.strip()] if prop else []
         badge = f'<span class="prop">→ {escape(ids[0])}</span>' if ids else ""
-        figs = "".join(fig_html(e) for e in s["exemples"]) or '<p class="vide">aucun exemple lisible (hors MNT ?)</p>'
-        html = f'<section id="{s["id"]}"><h2>{escape(s["valeur"])} <span class="n">{s["effectif"]} entité(s)</span>{badge}</h2><div class="row">{figs}</div>'
+        exs = "".join(ex_html(e) for e in s["exemples"]) or '<p class="vide">aucun exemple lisible (hors MNT ?)</p>'
+        html = f'<section id="{s["id"]}"><h2>{escape(s["valeur"])} <span class="n">{s["effectif"]} entité(s)</span>{badge}</h2>{exs}'
         for ent in ids:
             if ent == "ignorer":
                 continue
             ex = refs.get(ent) or []
             html += f'<h3>référence : {escape(ent)}' + (f' <span class="ref">{", ".join(sorted({escape(e["zone"]) for e in ex}))}</span>' if ex else "") + "</h3>"
-            html += f'<div class="row">{"".join(fig_html(e, True) for e in ex)}</div>' if ex else '<p class="vide">aucune zone n\'a de couche de ce nom avec un MNT (nouvelle catégorie ?)</p>'
+            html += "".join(ex_html(e, True) for e in ex) if ex else '<p class="vide">aucune zone n\'a de couche de ce nom avec un MNT (nouvelle catégorie ?)</p>'
         body.append(html + "</section>")
+    cases = "".join(f'<label><input type="checkbox" data-i="{i}" checked> {escape(TITRES[i])}</label>' for i in indices if rvt is not None or i in ("ombrage", "relief"))
     html = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Galerie {escape(champ)} — {escape(Path(vecteur).name)}</title><style>{CSS}</style></head><body>'
-            f'<header><h1>Galerie de jugement — champ {escape(champ)}</h1><div class="m">{escape(vecteur)} · {len(sections)} valeurs · jusqu\'à {n} exemples par valeur · '
-            f'gauche : ombrage, droite : relief local ±0,5 m · contour rouge = entité · échelle 50 m · cadre vert = référence d\'une autre zone</div></header>'
-            f'<div class="toc">{toc}</div><main>{"".join(body)}</main></body></html>')
+            f'<header><h1>Galerie de jugement — champ {escape(champ)}</h1><div class="m">{escape(Path(vecteur).name)} · {len(sections)} valeurs · jusqu\'à {n} exemples par valeur · '
+            f'contour rouge = entité (touche A) · cadre vert = référence d\'une autre zone · échelle 50 m</div>'
+            f'<label><input type="checkbox" id="ann" checked> annotations</label>{cases}</header>'
+            f'<div class="toc">{toc}</div><main>{"".join(body)}</main><script>{JS}</script></body></html>')
     (out / "index.html").write_text(html, encoding="utf-8")
 
 
@@ -282,12 +352,13 @@ def main(argv=None) -> int:
     ap.add_argument("vecteur")
     ap.add_argument("--champ", required=True, help="champ dont chaque valeur distincte reçoit sa section")
     ap.add_argument("--mnt", required=True, help="dossier de dalles (nom _<X>_<Y>_, coin NW) ou raster/VRT")
-    ap.add_argument("--out", default=None, help="dossier de sortie (défaut audits/<nom>/galerie_<champ>/)")
+    ap.add_argument("--out", default=None, help="dossier de sortie (défaut audits/<nom du dossier>/galerie_<champ>/)")
     ap.add_argument("--n", type=int, default=3, help="exemples par valeur")
     ap.add_argument("--ref-n", type=int, default=2, help="exemples de référence par zone")
     ap.add_argument("--ref-zones", type=int, default=2, help="zones de référence par entité")
     ap.add_argument("--fenetre", type=float, default=300.0, help="côté minimal de la fenêtre (m)")
     ap.add_argument("--fenetre-max", type=float, default=1000.0, help="côté maximal ; entités plus larges écartées")
+    ap.add_argument("--indices", nargs="*", default=INDICES, choices=INDICES, help="planche, dans l'ordre standard")
     ap.add_argument("--couche", default=None)
     ap.add_argument("--legende", nargs="*", default=[], help="champs affichés en légende")
     ap.add_argument("--propositions", default=None, help="JSON {valeur: 'entite[|entite_ref ...]'}")
@@ -297,17 +368,20 @@ def main(argv=None) -> int:
     ap.add_argument("--paralleles", type=int, default=4)
     ap.add_argument("--ouvrir", action="store_true", help="ouvrir index.html dans le navigateur")
     a = ap.parse_args(argv)
+    if rvt is None and any(i in a.indices for i in ("svf", "ld", "cvat")):
+        print("ATTENTION : rvt introuvable (plugin rvt-qgis absent) : planche limitée à ombrage + relief local", flush=True)
+    indices = [i for i in INDICES if i in a.indices]
 
     g = gpd.read_file(a.vecteur, layer=a.couche) if a.couche else gpd.read_file(a.vecteur)
     if a.champ not in g.columns:
         raise SystemExit(f"champ {a.champ} absent ; champs : {list(g.columns)}")
     src = SourceMNT(a.mnt)
-    out = Path(a.out) if a.out else Path(__file__).resolve().parents[1] / "audits" / (normalize(Path(a.vecteur).stem) or "dataset") / f"galerie_{normalize(a.champ)}"
+    # défaut : à côté des sorties de `python -m audit` (nom normalisé du DOSSIER de la livraison, pas du fichier)
+    out = Path(a.out) if a.out else Path(__file__).resolve().parents[1] / "audits" / (normalize(Path(a.vecteur).resolve().parent.name) or "dataset") / f"galerie_{normalize(a.champ)}"
     (out / "img").mkdir(parents=True, exist_ok=True)
     props = json.load(open(a.propositions, encoding="utf-8")) if a.propositions else {}
     sel = exemples(g, a.champ, a.n, a.fenetre_max, a.valeurs)
 
-    # références : entités citées par les propositions des valeurs retenues
     entites = {p.strip() for val, _, _ in sel for p in (props.get(val) or "").split("|") if p.strip() and p.strip() != "ignorer"}
     refs_def = json.load(open(a.references, encoding="utf-8")) if a.references else {}
     if a.references_auto:
@@ -327,9 +401,9 @@ def main(argv=None) -> int:
             print(f"  référence {ent} / {r['zone']} : {len(gr)} entités lues, MNT {os.path.basename(r['mnt'])}", flush=True)
             for i, fid in enumerate(choisir(gr, list(gr.index), a.ref_n, a.fenetre_max)):
                 taches_ref.append((ent, r["zone"], i, gr, fid, sr))
-    print(f"{len(taches_ref)} vignettes de référence à rendre pour {len(entites)} entités", flush=True)
+    print(f"{len(taches_ref)} planches de référence à rendre pour {len(entites)} entités", flush=True)
 
-    def rendre(g_, src_, fid, nom, titre, legende):
+    def rendre(g_, src_, fid, base, legende):
         row = g_.loc[fid]
         geom = row.geometry
         b = geom.bounds
@@ -339,31 +413,35 @@ def main(argv=None) -> int:
         z = src_.lire(*emp)
         if z is None:
             return None
-        vignette(z, src_, emp, geom, out / "img" / nom, titre)
+        pans, W, H = [], 0, 0
+        for ind, img in planche(z, src_, indices):
+            W, H = png(img, out / "img" / f"{base}_{ind}.png")
+            pans.append({"indice": ind, "img": f"img/{base}_{ind}.png"})
         leg = {k: str(row[k]) for k in legende if k in row.index and str(row[k]) not in ("None", "nan")}
-        return {"fid": int(fid), "img": f"img/{nom}", "taille": f"{b[2] - b[0]:.0f} × {b[3] - b[1]:.0f} m", "legende": leg, "ld": src_.est_ld}
+        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "svg": svg_geom(geom, emp, W, H), "bar_px": 50.0 / cote * W,
+                "taille": f"{b[2] - b[0]:.0f} × {b[3] - b[1]:.0f} m", "legende": leg}
 
     taches = [(val, i, fid) for val, _, idx in sel for i, fid in enumerate(idx)]
-    print(f"{len(taches)} vignettes à rendre pour {len(sel)} valeurs", flush=True)
+    print(f"{len(taches)} planches à rendre pour {len(sel)} valeurs", flush=True)
     with ThreadPoolExecutor(max_workers=a.paralleles) as ex:
-        res = list(ex.map(lambda t: (t[0], rendre(g, src, t[2], f"{normalize(t[0])[:40] or 'vide'}_{t[1]}_{t[2]}.png", f"{t[0]} — fid {t[2]}", a.legende)), taches))
-        res_ref = list(ex.map(lambda t: (t[0], dict(zone=t[1], **(rendre(t[3], t[5], t[4], f"ref_{normalize(t[0])}_{normalize(t[1])}_{t[2]}_{t[4]}.png", f"référence {t[0]} — {t[1]} — fid {t[4]}", []) or {}))), taches_ref))
+        res = list(ex.map(lambda t: (t[0], rendre(g, src, t[2], f"{normalize(t[0])[:40] or 'vide'}_{t[1]}_{t[2]}", a.legende)), taches))
+        res_ref = list(ex.map(lambda t: (t[0], t[1], rendre(t[3], t[5], t[4], f"ref_{normalize(t[0])}_{normalize(t[1])}_{t[2]}_{t[4]}", [])), taches_ref))
     par_val = {}
     for val, e in res:
         par_val.setdefault(val, [])
         if e:
             par_val[val].append(e)
     refs = {}
-    for ent, e in res_ref:
-        if e.get("img"):
-            refs.setdefault(ent, []).append(e)
+    for ent, zone, e in res_ref:
+        if e:
+            refs.setdefault(ent, []).append(dict(zone=zone, **e))
     sections = [{"id": f"v-{k}-{normalize(val)[:50] or 'vide'}", "valeur": val, "effectif": eff, "exemples": par_val.get(val, [])}
                 for k, (val, eff, _) in enumerate(sel)]
-    page(out, a.vecteur, a.champ, sections, a.n, props, refs)
+    page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices)
     n_img = sum(len(s["exemples"]) for s in sections)
     n_ref = sum(len(v) for v in refs.values())
-    print(f"galerie : {out / 'index.html'}\n  {len(sections)} valeurs, {n_img} vignettes ({len(taches) - n_img} hors MNT), "
-          f"{n_ref} vignettes de référence pour {len(refs)} entités ({len(entites - set(refs))} sans référence)")
+    print(f"galerie : {out / 'index.html'}\n  {len(sections)} valeurs, {n_img} planches ({len(taches) - n_img} hors MNT), "
+          f"{n_ref} planches de référence pour {len(refs)} entités ({len(entites - set(refs))} sans référence) ; indices : {', '.join(TITRES[i] for i in indices if rvt or i in ('ombrage', 'relief'))}")
     if a.ouvrir:
         webbrowser.open((out / "index.html").as_uri())
     return 0
