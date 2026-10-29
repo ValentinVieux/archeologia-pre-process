@@ -89,6 +89,96 @@ aliases:
     source_dataset: 55_verdun
     context: "tranchees_et_boyaux.shp, champ 'layer' (5 662 polygones)"
     decided: "2026-09-09"
+  # 44 Loire-Atlantique — audit 2026-10-29 sur galerie de jugement (tools/galerie_audit.py), champ 'Type' (139 valeurs)
+  - { raw: "chemin", entity_id: chemin_creux, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "château", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "château fort", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "château non fortifié", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "château fortifié", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "château et jardin", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "château et enclos", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "château et aménagements", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "maison forte", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "édifice fortifié", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "fort", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "fortification", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "manoir et fortifications", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "oppidum", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "éléments défensif", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "voie et constructions défensives", entity_id: fortification, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "manoir", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "demeure", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "habitat", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "maison", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "logis", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "villa", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "hameau", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "occupation", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "habitat et chapelle", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "chapelle", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "prieuré", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "église", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "monastère", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "couvent", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "commanderie", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "temple", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "cimetière", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "cimetière église", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "stèle", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "pigeonnier", entity_id: batiment, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "ferriers", entity_id: ferrier, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "enceinte et production métallurgique", entity_id: enceinte, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "digue", entity_id: digue, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "moulin", entity_id: moulin, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "moulin à eau", entity_id: moulin, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "faisceau viaire", entity_id: voie, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "voie, tracé secondaire", entity_id: voie, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "réseau parcellaire et chemin", entity_id: voie, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "motte castrale", entity_id: motte, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "motte et tour", entity_id: motte, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "blockhaus", entity_id: amenagement_militaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "batterie", entity_id: amenagement_militaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "camp militaire", entity_id: amenagement_militaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "camps militaire", entity_id: amenagement_militaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "camps de prisonniers allemands", entity_id: amenagement_militaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "aménagements Militaire", entity_id: amenagement_militaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "poste t.s.f", entity_id: amenagement_militaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "trous de bombes", entity_id: cratere, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "carrière", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "carrière d'ardoise", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "carrière d'argile", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "carrière de meule", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "extraction ardoisière", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "extraction de phtanite", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "zone d'extraction", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "exploitation minière", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "puits de mine", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "terril", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "atelier de tailleur de pierre", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "bloc", entity_id: extraction, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "système d'enclos", entity_id: enclos, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "enclos quadrangulaire", entity_id: enclos, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "enclos ou jardin", entity_id: enclos, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "enclos ou bâtiment", entity_id: enclos, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "enclos ou fossé", entity_id: enclos, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "enclos et parcellaire", entity_id: enclos, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "système d'enclos et voie", entity_id: enclos, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "anomalie parcellaire", entity_id: parcellaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "réseau parcellaire", entity_id: parcellaire, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "fossés (réseau de)", entity_id: fosse, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "système de fossés", entity_id: fosse, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "talus et fossé", entity_id: talus_fosse, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "fossés et talus", entity_id: talus_fosse, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "talus semi circulaire", entity_id: talus, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "talus d'enceinte", entity_id: talus, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "anomalie circulaire", entity_id: circular_depression, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "anomalie topographique et fossés", entity_id: anomalie_topographique, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "terrasse", entity_id: anomalie_topographique, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "tombe à couloir", entity_id: dolmen, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "allée couverte", entity_id: dolmen, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "groupe de menhirs", entity_id: menhir, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+  - { raw: "four à chaux", entity_id: four, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
+
 ignored:
   # champ 'type' — fourre-tout et objets sans signature LiDAR
   - { raw: "dépôt", source_dataset: data_bretagne_1, decided: "2026-07-16" }
@@ -362,3 +452,133 @@ ignored:
   - { raw: "d6", source_dataset: 55_verdun, decided: "2026-09-09" }
   - { raw: "d7", source_dataset: 55_verdun, decided: "2026-09-09" }
   - { raw: "d8", source_dataset: 55_verdun, decided: "2026-09-09" }
+  # 44 Loire-Atlantique — audit 2026-10-29 : champ 'Type', libellés écartés (variantes composées, hydraulique hors digue/moulin, métallurgie hors ferriers, garenne, modernes)
+  - { raw: "chemins", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "réseau de chemin", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "chemin et gué", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "forge", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "productions métallurgique", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "verrerie", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "chaussée de moulin", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "aménagement hydraulique", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "gué", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "bassin", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "pont", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "canal de dérivation", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "aménagement de cours d'eau", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "aménagement lié à la navigation", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "passage à gué", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "cale", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "port", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "vivier", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "moulin et chaussée", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "pont et moulin", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "moulin à vent", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "fontaine", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "franchissement", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "pêcherie", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "aménagement d'eau", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "chaussée de moulin, passage à gué", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "garenne", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "voie ferrée", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "gare", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "hippodrome", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "théâtre", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "thermes", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  # 44 — champ 'Groupe' (regroupement redondant avec Type)
+  - { raw: "Viaire", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Anomalie", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Enclos / enceinte", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Production", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Hydraulique", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Fortifications", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Enclos - enceinte", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Militaire", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Divers", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Ferroviaire", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Fortification", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Hyraulique", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  # 44 — champ 'SUIVI_DIGIT' (campagne)
+  - { raw: "2025", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "2024", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Erratum", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  # 44 — champ 'Quality'
+  - { raw: "moyenne", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Moyenne", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "Mauvaise", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  # 44 — champ 'Doute'
+  - { raw: "Douteux", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  # 44 — nom de fichier / de couche
+  - { raw: "LiDAR_2024_2025_Digit_synthèse", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  - { raw: "lidar_2024_2025_digit_synthse", source_dataset: 44_loire_atlantique, decided: "2026-10-29" }
+  # data_dreux_verite_terrain — audit 2026-10-29 : VT_charbonnière_Dreux.gpkg : codes Patriarche, communes, lieux-dits, coordonnées, chrono, composites VESTIGES
+  - { raw: "#EMPTY", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "13334 / BASSET Célia / PRT / 3 / 2023 / Prospection thématique en forêts de Dreux, Châteauneuf-en-Thilmerais, Senonches / 28 /  /", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "photo-interprétation (2025)", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28001", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "ABONDANT", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Période récente", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28377", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "SOREL-MOUSSEL", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "fosse (S) ,charbonnière (I)", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "talus (S) ,fosse (S) ,charbonnière (I)", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "0646420", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "0646424", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "0646446", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "0646451", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "0646468", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "0646495", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "0646528", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28 001 0019", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28 001 0023", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28 001 0039", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28 001 0056", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28 007 0023", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28 377 0028", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28 377 0032", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "28007", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "581574.31", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "583021.21", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "583103.97", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "583443.52", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "585021.19", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "585269.08", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "586345.30", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "6855440.51", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "6857973.92", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "6858452.54", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "6858997.59", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "6859891.96", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "6859966.60", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "6861864.94", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "ANET", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Carrefour Atalante", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Carrefour de Bacchus", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Carrefour de la Garenne d¿Hédin", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Chêne Saint-Hubert", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Poteau des Louvières", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Route Angélique", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Route des princes", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "VT_charbonnière_Dreux", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "charbonnière (I) ,anomalie (S)", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "parcellaire (I) ,fossés (réseau de) (S) ,fosse (S) ,charbonnière (I)", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "talus (S) ,charbonnière (I)", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "vt_charbonnire_dreux", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  - { raw: "Epoque indéterminée", source_dataset: data_dreux_verite_terrain, decided: "2026-10-29" }
+  # data_foret_de_mormal — audit 2026-10-29 : prospection ONF 2024 : noms de couches, direction de photo
+  - { raw: "O", source_dataset: data_foret_de_mormal, decided: "2026-10-29" }
+  - { raw: "gestion_2024", source_dataset: data_foret_de_mormal, decided: "2026-10-29" }
+  - { raw: "mobilier_mormal_2024", source_dataset: data_foret_de_mormal, decided: "2026-10-29" }
+  - { raw: "photos_mormal_2024", source_dataset: data_foret_de_mormal, decided: "2026-10-29" }
+  - { raw: "zones_prospectees_2024", source_dataset: data_foret_de_mormal, decided: "2026-10-29" }
+  # data_ille_et_vilaine — audit 2026-10-29 : anomalie_mgautier.gpkg : communes, départements, nom de fichier
+  - { raw: "Finistère", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Ploudiry", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "anomalie_mgautier", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Cardroc", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Côtes-d'Armor", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Guitté", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Ille-et-Vilaine", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Plougastel-Daoulas", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Saint-Ségal", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  - { raw: "Scrignac", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }

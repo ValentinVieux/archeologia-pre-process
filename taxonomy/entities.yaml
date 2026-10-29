@@ -300,3 +300,32 @@ entities:
     status: candidate
     plugin_entity_id: null
     roboflow_classes: []
+  # Audit 44 Loire-Atlantique du 2026-10-29 (décisions utilisateur sur galerie de jugement) : 4 entités candidates
+  # château, château fort, maison forte, édifice fortifié, oppidum… (44) : emprise d'un site fortifié lisible au relief
+  - id: fortification
+    label_fr: Fortifications
+    morphology: zone
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # amas de scories (44), classe distincte ; forge/verrerie/productions métallurgiques ignorés
+  - id: ferrier
+    label_fr: Ferriers
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # digues (44) ; le reste du groupe Hydraulique est ignoré
+  - id: digue
+    label_fr: Digues
+    morphology: lineaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # moulin, moulin à eau (44) ; moulin à vent et chaussées de moulin ignorés
+  - id: moulin
+    label_fr: Moulins
+    morphology: zone
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
