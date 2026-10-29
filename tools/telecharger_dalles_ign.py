@@ -1,9 +1,16 @@
 """Télécharge des dalles MNT LiDAR HD IGN (GeoTIFF 1 km, 0,5 m) via la grille WFS.
 
-Méthode documentée (CLAUDE.md § Rasters externes) : la grille WFS
-`IGNF_MNT-LIDAR-HD:dalle` de data.geopf.fr fournit pour chaque dalle l'URL WMS
-GetMap GeoTIFF exacte (BBOX/2000x2000) — on télécharge CES URLs, jamais de
-découpe maison. Sélection des dalles : les cellules 1 km contenant au moins une
+Méthode documentée (CLAUDE.md § Rasters externes) : la grille WFS des dalles
+LiDAR HD de data.geopf.fr fournit pour chaque dalle l'URL WMS GetMap GeoTIFF exacte
+(BBOX/2000x2000) — on télécharge CES URLs, jamais de découpe maison.
+
+Changement d'API constaté le 2026-10-29 : la couche `IGNF_MNT-LIDAR-HD:dalle` a disparu
+du WFS. Les dalles sont désormais dans `IGNF_LIDAR-HD_METADONNEE:metadata` (une entité
+par dalle km, géométrie en EPSG:4326) : champ `url_mnt` (ex-`url`, même GetMap
+WMS-R 2000x2000 de la couche IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93),
+`coordonnees_nw` au premier niveau (ex-JSON `metadata`), nom de fichier = paramètre
+FILENAME= de l'URL (ex-`name_download`) ; le filtre bbox exige le suffixe court
+`EPSG:2154` (la forme `urn:ogc:def:crs:EPSG::2154` renvoie 0 entité). Sélection des dalles : les cellules 1 km contenant au moins une
 entité du GPKG fourni, plus un anneau de N voisines (--anneau, défaut 1).
 
 Reprise idempotente (dalle déjà téléchargée et lisible = sautée). Après chaque
@@ -29,7 +36,8 @@ import rasterio
 from rasterio.crs import CRS
 
 WFS = ("https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature"
-       "&typeName=IGNF_MNT-LIDAR-HD:dalle&outputFormat=application/json&count=1000")
+       "&typeName=IGNF_LIDAR-HD_METADONNEE:metadata&outputFormat=application/json&count=1000"
+       "&propertyName=coordonnees_nw,url_mnt&sortBy=coordonnees_nw")
 
 
 def cellules_cibles(gpkg: Path, couche: str | None, anneau: int) -> set[tuple[int, int]]:
@@ -52,22 +60,27 @@ def dalles_wfs(cibles: set[tuple[int, int]]) -> list[dict]:
     bbox = f"{min(xs) * 1000},{(min(ys)) * 1000},{(max(xs) + 1) * 1000},{(max(ys) + 1) * 1000}"
     feats, start = [], 0
     while True:
-        u = f"{WFS}&bbox={urllib.parse.quote(bbox + ',urn:ogc:def:crs:EPSG::2154')}&startIndex={start}"
+        u = f"{WFS}&bbox={urllib.parse.quote(bbox + ',EPSG:2154')}&startIndex={start}"
         with urllib.request.urlopen(u, timeout=120) as r:
             page = json.load(r)["features"]
         feats += page
         if len(page) < 1000:
             break
         start += 1000
-    retenues = []
+    retenues, sans_mnt = {}, 0
     for f in feats:
-        nw = f["properties"]["metadata"]
-        nw = json.loads(nw)["coordonnees_NW"] if isinstance(nw, str) else nw["coordonnees_NW"]
-        x, y = (int(v) for v in nw.split("-"))
-        if (x, y - 1) in cibles:  # coin NW -> cellule couverte = (x, y-1)
-            retenues.append({"nom": f["properties"]["name_download"], "url": f["properties"]["url"]})
-    print(f"grille WFS : {len(feats)} dalles publiées dans l'emprise, {len(retenues)} retenues")
-    return retenues
+        p = f["properties"]
+        x, y = (int(v) for v in p["coordonnees_nw"].split("-"))
+        if (x, y - 1) not in cibles:  # coin NW -> cellule couverte = (x, y-1)
+            continue
+        if not p.get("url_mnt"):  # nuage publié, MNT pas encore produit
+            sans_mnt += 1
+            continue
+        nom = urllib.parse.parse_qs(urllib.parse.urlsplit(p["url_mnt"]).query)["FILENAME"][0]
+        retenues[nom] = {"nom": nom, "url": p["url_mnt"]}
+    print(f"grille WFS : {len(feats)} dalles publiées dans l'emprise, {len(retenues)} retenues"
+          + (f", {sans_mnt} sans MNT publié" if sans_mnt else ""))
+    return list(retenues.values())
 
 
 def telecharger(d: dict, dossier: Path) -> str | None:
