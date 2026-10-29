@@ -366,6 +366,8 @@ def main(argv=None) -> int:
     ap.add_argument("--references", default=None, help="JSON {entite: [{vecteur, couche, mnt, zone}]}")
     ap.add_argument("--valeurs", nargs="*", default=None, help="ne traiter que ces valeurs")
     ap.add_argument("--paralleles", type=int, default=4)
+    ap.add_argument("--max-index", type=int, default=MAX_INDEX_OUVERTURE,
+                    help="rasters sans grille dans le nom indexés au plus (fenêtres MNT locales d'une galerie multi-pays : relever)")
     ap.add_argument("--ouvrir", action="store_true", help="ouvrir index.html dans le navigateur")
     a = ap.parse_args(argv)
     if rvt is None and any(i in a.indices for i in ("svf", "ld", "cvat")):
@@ -375,6 +377,7 @@ def main(argv=None) -> int:
     g = gpd.read_file(a.vecteur, layer=a.couche) if a.couche else gpd.read_file(a.vecteur)
     if a.champ not in g.columns:
         raise SystemExit(f"champ {a.champ} absent ; champs : {list(g.columns)}")
+    globals()["MAX_INDEX_OUVERTURE"] = a.max_index  # lu par SourceMNT (sources de référence comprises)
     src = SourceMNT(a.mnt)
     # défaut : à côté des sorties de `python -m audit` (nom normalisé du DOSSIER de la livraison, pas du fichier)
     out = Path(a.out) if a.out else Path(__file__).resolve().parents[1] / "audits" / (normalize(Path(a.vecteur).resolve().parent.name) or "dataset") / f"galerie_{normalize(a.champ)}"
