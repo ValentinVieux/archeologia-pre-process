@@ -35,7 +35,8 @@ def refuse(f, *a, **k) -> str:
 
 
 def test_registre() -> None:
-    attendus = {"fr", "gb-eng", "gb-wls", "gb-sct", "ie", "de-sh", "nl", "be-vl", "no", "dk", "se"}
+    attendus = {"fr", "gb-eng", "gb-wls", "gb-sct", "ie", "de-sh", "nl", "be-vl", "no", "dk", "se",
+                "it-toscana", "it-fvg", "it-sardegna", "it-piemonte", "it-bolzano"}
     assert attendus <= set(t.BACKENDS), set(t.BACKENDS) ^ attendus
     for code, b in t.BACKENDS.items():
         assert b["epsg"] and callable(b["sources"]) and b["licence"], code
@@ -124,6 +125,7 @@ def test_fenetres_synthetiques(tmp: Path) -> None:
                 assert (r.width, r.height) == (80, 80) and tuple(r.bounds) == emprise
                 assert r.profile["compress"] == "deflate"
                 assert r.read(1).max() == 53.0
+                assert r.tags()["SOURCES"] == "pleine.tif" and r.tags()["LICENCE"] == "test"
             l93 = tmp / "out_l93.tif"
             t.telecharger("_test", emprise, 27700, l93, l93=True, res=2.0)
             with rasterio.open(l93) as r:
@@ -135,6 +137,31 @@ def test_fenetres_synthetiques(tmp: Path) -> None:
             assert not sortie.exists()
     t.BACKENDS.pop("_test")
     assert not list(tmp.glob("_tmp_mnt_fenetre_*")), "temporaires non nettoyés"
+
+
+def test_points_italie() -> None:
+    """Échantillonnage GetFeatureInfo (Toscane) : toute dalle de 1,6 x 1,2 km qui coupe l'emprise est touchée."""
+    from shapely.geometry import Point, box
+    bbox = (1000.0, 2000.0, 1800.0, 2800.0)
+    pts = [Point(p) for p in t._points(bbox)]
+    assert len(pts) == 4  # 800 m : les 4 coins suffisent
+    for dx in range(-1590, 800, 37):
+        for dy in range(-1190, 800, 41):  # dalles qui coupent l'emprise, même d'un liseré
+            dalle = box(bbox[0] + dx, bbox[1] + dy, bbox[0] + dx + 1600, bbox[1] + dy + 1200)
+            assert any(dalle.contains(p) for p in pts), (dx, dy)
+    assert len(t._points((0, 0, 5000, 5000))) == 36
+
+
+def test_asc_sans_prj(tmp: Path) -> None:
+    """Grille ASCII sans .prj (Toscane, Frioul) -> GeoTIFF du cache, CRS et NoData estampillés."""
+    asc = tmp / "dalle.asc"
+    asc.write_text("\n".join(["ncols 3", "nrows 2", "xllcenter 1709600.5", "yllcenter 4712400.5", "cellsize 1",
+                              "NODATA_value -9999.000", "1 2 -9999", "4 5 6", ""]), encoding="ascii")
+    tif = tmp / "cache" / "dalle.tif"
+    t._asc_vers_tif(str(asc), tif, 3003)
+    with rasterio.open(tif) as r:
+        assert r.crs.to_epsg() == 3003 and r.nodata == t.NODATA and tuple(r.bounds) == (1709600, 4712400, 1709603, 4712402)
+        assert t.valides(r.read(1)).sum() == 5
 
 
 def test_reseau(tmp: Path) -> None:
@@ -156,6 +183,8 @@ def main() -> None:
         test_compte_exige()
         test_multipart(tmp)
         test_fenetres_synthetiques(tmp)
+        test_points_italie()
+        test_asc_sans_prj(tmp)
         if "--reseau" in sys.argv:
             test_reseau(tmp)
     print("OK — telecharger_mnt_fenetre" + (" (+ réseau)" if "--reseau" in sys.argv else " (hors réseau)"))

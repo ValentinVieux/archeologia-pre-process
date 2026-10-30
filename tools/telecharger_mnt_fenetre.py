@@ -1,4 +1,4 @@
-"""Extrait le MNT (terrain nu) d'une emprise depuis les services LiDAR OUVERTS de 12 pays.
+"""Extrait le MNT (terrain nu) d'une emprise depuis les services LiDAR OUVERTS (11 pays + 5 territoires italiens).
 
 But : vignettes de tumulus de plusieurs pays pour la galerie, puis secteurs
 d'entraînement. Une emprise (dans n'importe quel CRS) -> UN GeoTIFF float32 compressé,
@@ -29,6 +29,26 @@ Backends (--pays) et accès (vérifiés le 2026-10-29) :
   se     Lantmäteriet Markhöjdmodell 1 m, STAC stac-hojd collection dtm-cog : COG en
          Basic auth, compte Geotorget GRATUIT exigé, variables LANTMATERIET_USER et
          LANTMATERIET_PASSWORD ; EPSG:3006, CC BY 4.0
+  it-toscana  Regione Toscana, Geoscopio cartoteca « Lidar 1:2000 » (RT/MATTM 2004-2017, ~11 300
+         dalles 1,6 x 1,2 km, 1 m sauf 1 056 à 2 m ; lien lu par GetFeatureInfo), EPSG:3003,
+         CC BY 4.0 (dalles RT) / CC BY-SA 3.0 IT (dalles MATTM). Le LiDAR 2019-2021 (Italian
+         Remote Sensing, couche lidar2k_noRT) N'EST PAS ouvert : réservé aux organismes publics
+  it-fvg  IRDAT Friuli Venezia Giulia, DTM Protezione Civile 1 m (LiDAR 2006-2010), un zip par
+         élément CTRN 5K (index WFS GRIGLIEGEO:QU_5000), EPSG:6708, IODL 2.0 ; le 0,5 m
+         2017-2020 passe par le panier eagleFVG (validation e-mail) : non scriptable
+  it-sardegna  RAS, WCS DTM_CENTRI_SAR 1 m (côte 2008, centres urbains 2013, MATTM 2010 ;
+         couverture PARTIELLE, 0 = trou), EPSG:32632, CC BY 4.0
+  it-piemonte  Regione Piemonte, WCS 1.0 DTM ICE 2009-2011 (LiDAR) à 5 m seulement, EPSG:32632,
+         CC BY 4.0
+  it-bolzano  Provincia di Bolzano, WCS DTM 0,5 m (zones habitées), EPSG:25832, CC0
+Italie sans backend (2026-10-30) : LiDAR PST du MASE (WMS image ; appli de téléchargement en
+maintenance), Lombardia (sur demande), Veneto (WMS image, WCS désactivé), Liguria, Lazio,
+Umbria, Marche, Abruzzo, Molise, Campania, Puglia, Basilicata, Calabria (pas de LiDAR
+régional ouvert ; au mieux des MNT photogrammétriques 5-8 m), Emilia-Romagna (RER 2023-24 sans
+accès trouvé ; DTM fluvial 2023 0,5 m en WCS, licence non relue), Trento (LiDAR 0,5 m CC BY 4.0
+ouvert mais service « merge » asynchrone, non intégré), Sicilia (MDT 2 m en ImageServer,
+origine LiDAR et licence à confirmer).
+Chaque sortie porte les tags GDAL SOURCES (dalles/services lus) et LICENCE.
 
 Refus (exit 2, message) : emprise > --max-km2 (défaut 25), service qui exige un compte
 (variables absentes, HTTP 401/403), fenêtre vide ou partielle (part de pixels valides
@@ -53,9 +73,11 @@ import ssl
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -324,6 +346,90 @@ def _sh(bbox, res, tmp):
     return sources
 
 
+def _asc_vers_tif(asc_vsi: str, tif: Path, epsg: int) -> None:
+    """Grille ASCII (souvent sans .prj) -> GeoTIFF du cache, CRS estampillé, NoData normalisé."""
+    with rasterio.open(asc_vsi) as s:
+        a, tr = s.read(1).astype(np.float32), s.transform
+    a[~valides(a)] = NODATA
+    tif.parent.mkdir(parents=True, exist_ok=True)
+    _ecrire(tif.with_suffix(".part"), a, tr, epsg)
+    tif.with_suffix(".part").replace(tif)
+
+
+_TOSC = "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?map=wmscartoteca"
+
+
+def _points(bbox, pas: float = 1000.0):
+    """Coins (rentrés de 0,5 m) + grille au pas : touche toute dalle de côté > pas qui coupe bbox."""
+    xs = np.unique(np.r_[np.arange(bbox[0] + 0.5, bbox[2] - 0.5, pas), bbox[2] - 0.5])
+    ys = np.unique(np.r_[np.arange(bbox[1] + 0.5, bbox[3] - 0.5, pas), bbox[3] - 0.5])
+    return [(x, y) for x in xs for y in ys]
+
+
+def _toscana(bbox, res, tmp):
+    """Cartoteca Geoscopio « Lidar 1:2000 » : dalles 1,6 x 1,2 km (EPSG:3003, 1 m ou 2 m, 2004-2017).
+
+    Le nom de chaque zip porte son MD5 : le lien ne se lit que dans le GetFeatureInfo (pas dans le WFS).
+    Le propriétaire (Regione Toscana -> CC BY 4.0, MATTM -> CC BY-SA 3.0 IT) va dans le nom du cache."""
+    liens = {}
+    for x, y in _points(bbox):
+        html = _get(f"{_TOSC}&service=WMS&version=1.1.1&request=GetFeatureInfo&layers=rt_cartoteca.lidar2k"
+                    f"&query_layers=rt_cartoteca.lidar2k&styles=&srs=EPSG:3003&bbox={x - 1},{y - 1},{x + 1},{y + 1}"
+                    f"&width=3&height=3&x=1&y=1&info_format=text/html&feature_count=50")[0].decode("latin-1")
+        for bloc in html.split("Strato:")[1:]:
+            m = re.search(r"href=(https://\S+?/lidar/dtm/(\w+?)_[0-9A-Fa-f]{32}\.zip)>", bloc)
+            proprio = re.search(r"Proprieta'?\s*:\s*(?:<[^>]+>\s*)*([^<]+)", bloc)
+            if m:
+                liens[m[2]] = (m[1], re.sub(r"\W+", "_", proprio[1].strip()) if proprio else "inconnu")
+
+    def rang(nom):  # 1 m avant 2 m, puis le plus récent
+        r, an = re.search(r"_(\d)x\d_dtm_\d+_(\d{4})", nom).groups()
+        return int(r), -int(an)
+    sources = []
+    for nom in sorted(liens, key=rang):
+        url, proprio = liens[nom]
+        tif = CACHE / "it-toscana" / f"{nom}__{proprio}.tif"
+        if not tif.exists():
+            zp = tmp / f"{nom}.zip"
+            zp.write_bytes(_get(url)[0])
+            asc = next(n for n in zipfile.ZipFile(zp).namelist() if n.lower().endswith(".asc"))
+            _asc_vers_tif(f"/vsizip/{zp.as_posix()}/{asc}", tif, 3003)
+        if _intersecte(tif, bbox):
+            sources.append(str(tif))
+    return sources
+
+
+_FVG_QU = ("https://serviziogc.regione.fvg.it/geoserver/GRIGLIEGEO/wfs?service=WFS&version=1.1.0&request=GetFeature"
+           "&typeName=GRIGLIEGEO:QU_5000&outputFormat=application/json&srsName=EPSG:6708"
+           "&bbox={xmin},{ymin},{xmax},{ymax},EPSG:6708")
+
+
+def _fvg(bbox, res, tmp):
+    """IRDAT DTM Protezione Civile 1 m (LiDAR 2006-2010) : un zip par élément CTRN 5K (index WFS QU_5000),
+    4 quarts .asc sans .prj, grille Gauss-Boaga dont l'en-tête a été translaté en RDN2008/TM33."""
+    # ponytail: chaque quart a sa propre origine non entière ; merge les cale au pixel près (<= 0,5 m)
+    q = json.loads(_get(_FVG_QU.format(xmin=_n(bbox[0]), ymin=_n(bbox[1]), xmax=_n(bbox[2]), ymax=_n(bbox[3])))[0])
+    sources = []
+    for f in q["features"]:
+        code = f["properties"]["COD_ELEMENTO"]
+        dossier = CACHE / "it-fvg" / code
+        if not dossier.exists():
+            zp = tmp / f"{code}.zip"
+            try:
+                zp.write_bytes(_get("https://irdat.regione.fvg.it/cartogdownload/DTM_PCR/1M/6708/"
+                                    f"DTM01_PCR_{code}_RDN2008_TM33.zip")[0])
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                dossier.mkdir(parents=True)  # élément sans DTM 1 m publié : dossier vide = absent
+                continue
+            for n in zipfile.ZipFile(zp).namelist():
+                if n.lower().endswith(".asc"):
+                    _asc_vers_tif(f"/vsizip/{zp.as_posix()}/{n}", dossier / (Path(n).stem + ".tif"), 6708)
+        sources += [str(t) for t in sorted(dossier.glob("*.tif")) if _intersecte(t, bbox)]
+    return sources
+
+
 # ---------------------------------------------------------------- registre
 BACKENDS: dict[str, dict] = {
     "fr": dict(epsg=2154, res=0.5, off=0.25, licence="Licence Ouverte Etalab 2.0 (IGN)",
@@ -364,6 +470,26 @@ BACKENDS: dict[str, dict] = {
                sources=_dk),
     "se": dict(epsg=3006, res=1.0, off=0.0, licence="CC BY 4.0 (Lantmäteriet) — compte Geotorget gratuit",
                sources=_se),
+    "it-toscana": dict(epsg=3003, licence="CC BY 4.0 (dalles Regione Toscana) ou CC BY-SA 3.0 IT (dalles MATTM) : "
+                                          "propriétaire dans le nom de la dalle (tag SOURCES)", sources=_toscana),
+    "it-fvg": dict(epsg=6708, licence="IODL 2.0 (Regione Autonoma Friuli Venezia Giulia, IRDAT)", sources=_fvg),
+    "it-sardegna": dict(epsg=32632, res=1.0, off=0.0, licence="CC BY 4.0 (Regione Autonoma della Sardegna)",
+                        # ponytail: grille native à x+0,05 m, calée sur l'entier (5 cm) ; 0 = trou non tagué
+                        sources=_par_blocs(
+                            "https://webgis.regione.sardegna.it/geoserver/ows?service=WCS&version=2.0.1"
+                            "&request=GetCoverage&coverageId=dbu__DTM_CENTRI_SAR&format=image/tiff"
+                            "&subset=E({xmin},{xmax})&subset=N({ymin},{ymax})", nodata_source=0.0)),
+    "it-piemonte": dict(epsg=32632, res=5.0, off=0.0, licence="CC BY 4.0 (Regione Piemonte, ICE 2009-2011)",
+                        sources=_par_blocs(
+                            "https://geomap.reteunitaria.piemonte.it/ws/taims/rp-01/taimsdtmwcs/"
+                            "wcs_ice_2009_2011_dtm?service=WCS&version=1.0.0&request=GetCoverage&coverage=DTM"
+                            "&crs=EPSG:32632&bbox={xmin},{ymin},{xmax},{ymax}&width={w}&height={h}"
+                            "&format=image/tiff")),
+    "it-bolzano": dict(epsg=25832, res=0.5, off=0.25, licence="CC0 1.0 (Provincia autonoma di Bolzano)",
+                       sources=_par_blocs(
+                           "https://geoservices9.civis.bz.it/geoserver/ows?service=WCS&version=2.0.1"
+                           "&request=GetCoverage&coverageId=p_bz-Elevation__DigitalTerrainModel-0.5m"
+                           "&format=image/tiff&subset=E({xmin},{xmax})&subset=N({ymin},{ymax})")),
 }
 
 
@@ -456,6 +582,9 @@ def telecharger(pays: str, emprise, crs, sortie, l93: bool = False, res: float =
         reproject(a, dst, src_transform=tr, src_crs=src_crs, src_nodata=NODATA, dst_transform=dt,
                   dst_crs=CRS.from_epsg(2154), dst_nodata=NODATA, resampling=Resampling.bilinear)
         _ecrire(sortie, dst, dt, 2154)
+    with rasterio.open(sortie, "r+") as d:  # provenance : dalles/services lus + licence
+        ascii_ = lambda v: unicodedata.normalize("NFKD", v).encode("ascii", "ignore").decode()  # tag TIFF = ASCII
+        d.update_tags(SOURCES=ascii_(";".join(Path(x).name for x in sources)), LICENCE=ascii_(b["licence"]))
     with rasterio.open(sortie) as v:  # auto-contrôle : CRS et NoData estampillés
         assert v.crs is not None and v.crs.to_epsg() == (2154 if l93 else b["epsg"]), v.crs
         assert v.nodata == NODATA
