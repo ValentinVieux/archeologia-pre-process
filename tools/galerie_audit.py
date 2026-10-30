@@ -411,6 +411,9 @@ def main(argv=None) -> int:
         geom = row.geometry
         b = geom.bounds
         cote = max(a.fenetre, 1.3 * max(b[2] - b[0], b[3] - b[1]))
+        if cote > 3 * a.fenetre_max:  # ouvrage de plusieurs km (Danevirke…) : planche ingérable en mémoire, on saute
+            print(f"  fid {fid} : entité de {cote / 1.3:.0f} m > 3 × --fenetre-max, planche sautée", flush=True)
+            return None
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
         emp = (cx - cote / 2, cy - cote / 2, cx + cote / 2, cy + cote / 2)
         try:
