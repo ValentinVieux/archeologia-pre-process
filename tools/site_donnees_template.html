@@ -94,6 +94,8 @@
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 0; } dt { color: var(--ink-2); } dd { margin: 0; }
   code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--surface-2); padding: 0 4px; border-radius: 3px; }
   .hidden { display: none; }
+  .topscroll { overflow-x: scroll; overflow-y: hidden; height: 16px; margin-bottom: 2px; position: sticky; top: 0; z-index: 4; background: var(--page); }
+  .topscroll > div { height: 1px; }
   details.src { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; margin: 0 0 8px; }
   details.src > summary { cursor: pointer; padding: 10px 14px; list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
   details.src > summary::-webkit-details-marker { display: none; }
@@ -275,8 +277,10 @@ function vueTableau() {
 
 const MX = {sel: null, region: "", seulementDonnees: true};
 function vueMatrice() {
-  const zones = ZONES.filter(z => !MX.region || z.region === MX.region);
+  let zones = ZONES.filter(z => !MX.region || z.region === MX.region);
   const cells = {}; ENTITES.forEach(e => zones.forEach(z => cells[e.id + "|" + z.zone_id] = cellule(e, z)));
+  // case cochée : on masque aussi les colonnes vides (inventaires pas encore audités ni rattachés aux entités)
+  if (MX.seulementDonnees) zones = zones.filter(z => ENTITES.some(e => cells[e.id + "|" + z.zone_id].statut !== "aucune"));
   const lignes = ENTITES.filter(e => !MX.seulementDonnees || zones.some(z => cells[e.id + "|" + z.zone_id].statut !== "aucune"))
     .sort((a, b) => a.morphology.localeCompare(b.morphology) || a.label_fr.localeCompare(b.label_fr, "fr"));
   const regions = []; zones.forEach(z => { const r = regions[regions.length - 1]; if (r && r.r === z.region) r.n++; else regions.push({r: z.region, n: 1}); });
@@ -297,7 +301,7 @@ function vueMatrice() {
   return `<h2>Entités × zones</h2>
   <div class="filters">
     <label class="f">région <select id="mx-region"><option value="">toutes</option>${uniq(ZONES.map(z => z.region)).map(r => `<option${MX.region === r ? " selected" : ""}>${esc(r)}</option>`).join("")}</select></label>
-    <label class="f"><input type="checkbox" id="mx-donnees"${MX.seulementDonnees ? " checked" : ""}> seulement les entités avec des données</label>
+    <label class="f"><input type="checkbox" id="mx-donnees"${MX.seulementDonnees ? " checked" : ""}> seulement les entités et zones avec des données</label>
   </div>
   <div class="legend">${Object.entries(STATUT).map(([k, [s, l]]) => `<span><i class="cell c-${k}" style="width:12px;height:12px;line-height:12px;display:inline-block"></i>${s ? s + " " : ""}${l}</span>`).join("")}<span class="muted">chiffre = annotations dans le GPKG courant de la zone</span></div>
   <div class="wrap" style="padding:6px"><table class="mx"><thead>${head}</thead><tbody>${body}</tbody></table></div>
@@ -627,9 +631,25 @@ function render() {
   try { app.innerHTML = f(); } catch (e) { app.innerHTML = `<p class="ko">erreur de rendu : ${esc(e.message)}</p>`; console.error(e); }
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === (f === vueTableau && !vue ? "tableau" : vue)));
   filtrer();
+  barresHaut();
   const cible = vue === "veille" && param && document.getElementById("src-" + param);
   if (cible) cible.scrollIntoView(); else window.scrollTo({top: 0});
 }
+// barre de défilement horizontale dupliquée EN HAUT des tableaux plus larges que l'écran, synchronisée avec celle du bas
+function barresHaut() {
+  document.querySelectorAll(".wrap").forEach(w => {
+    const prev = w.previousElementSibling;
+    if (prev && prev.classList.contains("topscroll")) prev.remove();
+    if (w.scrollWidth <= w.clientWidth + 1) return;
+    const t = document.createElement("div"); t.className = "topscroll";
+    t.innerHTML = `<div style="width:${w.scrollWidth}px"></div>`;
+    w.before(t);
+    let verrou = false;
+    t.addEventListener("scroll", () => { if (verrou) { verrou = false; return; } verrou = true; w.scrollLeft = t.scrollLeft; });
+    w.addEventListener("scroll", () => { if (verrou) { verrou = false; return; } verrou = true; t.scrollLeft = w.scrollLeft; });
+  });
+}
+window.addEventListener("resize", barresHaut);
 function filtrer() {
   const q = norm(document.getElementById("q").value.trim());
   document.querySelectorAll("tr[data-s], details[data-s]").forEach(tr => tr.classList.toggle("hidden", !!q && !tr.dataset.s.includes(q)));
