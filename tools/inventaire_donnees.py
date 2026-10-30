@@ -733,7 +733,10 @@ def assembler(zinfo: dict, gp: dict, rs: dict, pl: dict, mt: dict, racines: dict
         if raw_vecteurs and not gpkg_entites: a_faire.append("livraison vecteur sans GPKG d'entités : /audit-dataset puis build_zone_gpkg")
         if raw_present and not raw_vecteurs and z["region"] != "irlande": a_faire.append("raw/ sans vecteurs livrés (MNT/indices seuls) : la livraison vecteur de l'archéologue n'a jamais été déposée")
         if gpkg_entites and not ds_by_zone.get(key): a_faire.append("GPKG d'entités sans dataset découpé : /prepare-zone-training")
-        if not raw_mnt and z["region"] != "irlande": a_faire.append("aucun MNT/indice dans raw/MNT : télécharger les dalles IGN + generer_ld")
+        if not raw_mnt and z["region"] != "irlande":
+            # ponytail: zone française = numéro de département en tête d'id ; sinon inventaire étranger ou national
+            a_faire.append("aucun MNT/indice dans raw/MNT : télécharger les dalles IGN + generer_ld" if z["zone_id"][:2].isdigit()
+                           else "inventaire sans MNT : MNT par secteur (tools/telecharger_mnt_fenetre.py) au moment de /prepare-zone-training")
         zones.append({"zone": key, "zone_id": z["zone_id"], "region": z["region"], "pays": "irlande" if z["region"] == "irlande" else "france",
                       "manifest": {k: man.get(k) for k in ("zone_id_manifest", "region_manifest", "departement", "organisme", "licence", "date_reception", "created", "roboflow_tags", "notes_total", "notes_typees", "notes_a_traiter", "notes_octets", "autres_cles", "contact_present", "lien_drive_source", "cles")},
                       "octets": z["octets"], "n_fichiers": z["n_fichiers"], "derniere_modif": bis["mtime_max"].get(key), "sous_dossiers_octets": z["sous_dossiers"], "sous_dossiers_n": z["sous_dossiers_n"],
