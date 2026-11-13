@@ -356,17 +356,60 @@ def analyser_zones(scan: dict, zones_root: str) -> dict:
             "desktop_ini": desktop_ini, "bak": bak, "index_html": index_html, "archives_roboflow": archives}
 
 
+def emprise_couche(chemin: str, couche: str, crs) -> dict | None:
+    """Emprise ROBUSTE d'une couche en degrés : {bbox [ouest, sud, est, nord], centre [lon, lat]} ou None.
+
+    Lue sur les emprises des entités (pyogrio.read_bounds, sans décoder les géométries) : bbox = centiles 1–99,
+    centre = médiane. L'emprise totale d'une couche ne convient pas : quelques points aberrants (coordonnées
+    nulles, outre-mer d'un inventaire national) suffisent à l'étendre à un hémisphère.
+    ponytail: relu à chaque inventaire (~5 min de plus sur le Drive, surtout les inventaires nationaux) ; si ça pèse,
+    mettre en cache par (chemin, taille, date) dans --cache.
+    """
+    try:
+        import numpy as np
+        import pyogrio
+        from pyproj import Transformer
+        b = pyogrio.read_bounds(chemin, layer=couche)[1]
+        b = b[:, np.isfinite(b).all(axis=0)]
+        if crs is None or not b.shape[1]:
+            return None
+        t = Transformer.from_crs(crs, 4326, always_xy=True)
+        w, s = t.transform(b[0], b[1]); e, n = t.transform(b[2], b[3])
+        ok = np.isfinite(w) & np.isfinite(s) & np.isfinite(e) & np.isfinite(n) & (np.abs(w) <= 180) & (np.abs(e) <= 180) & (np.abs(s) <= 90) & (np.abs(n) <= 90)
+        if not ok.any():
+            return None
+        w, s, e, n = w[ok], s[ok], e[ok], n[ok]
+        r = lambda v: round(float(v), 5)
+        return {"bbox": [r(np.percentile(w, 1)), r(np.percentile(s, 1)), r(np.percentile(e, 99)), r(np.percentile(n, 99))],
+                "centre": [r(np.median((w + e) / 2)), r(np.median((s + n) / 2))]}
+    except Exception:  # noqa: BLE001 - CRS inconnu de pyproj, couche sans géométrie, fichier illisible
+        return None
+
+
+def union_bbox(bbs: list) -> list | None:
+    bbs = [b for b in bbs if b]
+    return [min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs)] if bbs else None
+
+
 def lire_gpkgs(scan: dict, zones_root: str) -> dict:
-    """Couches des GPKG de training/vecteurs et raw/ (pyogrio) -> {rel: {octets, couches, dans_raw}}."""
+    """Couches des GPKG de training/vecteurs et raw/ (pyogrio) -> {rel: {octets, couches, dans_raw}}.
+
+    Les shapefiles de raw/ ne sont lus (entrée marquée `shp`) que pour les zones sans AUCUN GPKG : ils ne
+    servent qu'à situer la zone sur la carte du site.
+    """
     try:
         import pyogrio
     except ImportError:
         pyogrio = None
     out = {}
+    cle = lambda rel: "/".join(rel.split("/")[:2])
+    est_gpkg = lambda rel: rel.lower().endswith(".gpkg") and ("/training/vecteurs/" in rel or "/raw/" in rel)
+    avec_gpkg = {cle(rel) for rel, _, _ in scan["files"] if est_gpkg(rel)}
     for rel, size, _ in scan["files"]:
-        if not rel.lower().endswith(".gpkg") or not ("/training/vecteurs/" in rel or "/raw/" in rel):
+        shp = rel.lower().endswith(".shp") and "/raw/" in rel and cle(rel) not in avec_gpkg
+        if not (est_gpkg(rel) or shp):
             continue
-        p = f"{zones_root}/{rel}"; d = {"octets": size, "couches": {}, "dans_raw": "/raw/" in rel}
+        p = f"{zones_root}/{rel}"; d = {"octets": size, "couches": {}, "dans_raw": "/raw/" in rel, "shp": shp}
         if pyogrio is None:
             d["erreur"] = "pyogrio absent"; out[rel] = d; continue
         try:
@@ -376,6 +419,7 @@ def lire_gpkgs(scan: dict, zones_root: str) -> dict:
                     props = [str(f) for f in info.get("fields", [])]
                     d["couches"][str(lyr)] = {"n": int(info.get("features", -1)), "crs": str(info.get("crs"))[:30] if info.get("crs") else None, "geom": info.get("geometry_type"),
                                               "bounds": [round(float(b), 1) for b in info["total_bounds"]] if info.get("total_bounds") is not None else None, "champs": props[:40],
+                                              "emprise": emprise_couche(p, lyr, info.get("crs")) if int(info.get("features", 0)) > 0 else None,
                                               "decision_humaine": "decision_humaine" in props, "geom_origine": "geom_origine" in props}
                 except Exception as e:  # noqa: BLE001 - pyogrio lève des types variés
                     d["couches"][str(lyr)] = {"erreur": str(e)[:200]}
@@ -709,7 +753,19 @@ def assembler(zinfo: dict, gp: dict, rs: dict, pl: dict, mt: dict, racines: dict
                                 "role": "supprimees" if ln.endswith("_supprimees") else ("doublons" if ln.endswith("_doublons") else ("sam" if ln.endswith("_sam") else ("ignorer" if "ignorer" in ln else "entites")))})
             # canonique = <zone_id>_<quoi>_vN.gpkg (entités : <zone_id>_entites_l93_vN ; autres couches versionnées : <zone_id>_enclos_emprises_v1…)
             gpkgs.append({"fichier": os.path.basename(g_["chemin"]), "chemin": g_["chemin"], "octets": g_["octets"], "mtime": g_["mtime"], "couches": couches, "nommage_canonique": bool(re.match(rf"^{re.escape(z['zone_id'])}_[a-z0-9_]+_v\d+\.gpkg$", os.path.basename(g_["chemin"])))})
-        raw_gpkgs = [{"chemin": rel, "couches": {ln: c.get("n") for ln, c in d["couches"].items()}} for rel, d in gp.items() if d["dans_raw"] and rel.startswith(key + "/")]
+        raw_gpkgs = [{"chemin": rel, "couches": {ln: c.get("n") for ln, c in d["couches"].items()}} for rel, d in gp.items() if d["dans_raw"] and not d.get("shp") and rel.startswith(key + "/")]
+        # emprise (carte du site) : GPKG d'entités, sinon autres GPKG de training/vecteurs (emprises annexes : elles débordent parfois de la zone),
+        # sinon vecteurs livrés (GPKG, sinon shapefiles) — la première source qui situe
+        emprise = None
+        de_la_zone = [(rel, d) for rel, d in gp.items() if rel.startswith(key + "/")]
+        for source, fichiers in (("training/vecteurs", [x for x in de_la_zone if not x[1]["dans_raw"] and "_entites_" in x[0]]), ("training/vecteurs (hors GPKG d'entités)", [x for x in de_la_zone if not x[1]["dans_raw"]]), ("raw (GPKG livrés)", [x for x in de_la_zone if x[1]["dans_raw"] and not x[1].get("shp")]),
+                                 ("raw (shapefiles livrés)", [x for x in de_la_zone if x[1].get("shp")])):
+            situees = [(c, rel) for rel, d in fichiers for c in d["couches"].values() if c.get("emprise")]
+            if situees:
+                # marqueur = centre de la couche la plus fournie ; rectangle = union des couches
+                emprise = {"bbox": union_bbox([c["emprise"]["bbox"] for c, _ in situees]), "centre": max(situees, key=lambda x: x[0].get("n", 0))[0]["emprise"]["centre"],
+                           "source": source, "fichiers": sorted({os.path.basename(rel) for _, rel in situees})[:6]}
+                break
         ecarts = []
         for rel in z["hors_convention"]: ecarts.append(f"fichier hors convention à la racine de la zone : {rel.split('/')[-1]}")
         for k1 in raw1:
@@ -744,7 +800,7 @@ def assembler(zinfo: dict, gp: dict, rs: dict, pl: dict, mt: dict, racines: dict
                       "roboflow_legacy": [{"dataset": k1.split("/")[-1], **v} for k1, v in bis["upload_manifests"].items() if k1.startswith(key + "/")],
                       "datasets_dans_zone": sorted(bis["training_datasets"].get(key, {}).keys()), "datasets_decoupes": sorted(ds_by_zone.get(key, [])), "corpus": sorted(corpus_by_zone.get(key, [])),
                       "modeles_appris": sorted(mod_app.get(key, [])), "modeles_mesures": sorted(mod_mes.get(key, [])), "dans_zones_corpus_plugin": key in set(pl["zones_corpus"]["zones"]),
-                      "ecarts_convention": ecarts, "etapes": etapes, "a_faire": a_faire, "gpkg_courant": None})
+                      "ecarts_convention": ecarts, "etapes": etapes, "a_faire": a_faire, "gpkg_courant": None, "emprise": emprise})
         for e in ecarts: incoh("ZONE_CONVENTION", "faible" if "GPKG" in e or "manifest" in e else "moyenne", key, e, f"{ZONES}/{key}")
         if man.get("zone_id_manifest") != z["zone_id"] or man.get("region_manifest") != z["region"]: incoh("MANIFEST_ID", "élevée", key, "zone_id/region du manifest ≠ chemin du dossier", f"{ZONES}/{key}/manifest.yaml")
     # non utilisé
@@ -1069,7 +1125,7 @@ def chemins_codes(repo: str) -> dict:
 
 CLES_ATTENDUES = {
     "top": ["genere_le", "racines", "totaux", "v2_racine", "model_training", "plugin", "taxonomie", "zones", "datasets", "corpus", "runs", "modeles", "incoherences", "non_utilise", "v1", "chemins_codes_en_dur", "local_d", "genere_le_local"],
-    "zones": ["zone", "zone_id", "region", "pays", "manifest", "octets", "n_fichiers", "derniere_modif", "sous_dossiers_octets", "sous_dossiers_n", "raw", "gpkg_entites", "roboflow_legacy", "datasets_dans_zone", "datasets_decoupes", "corpus", "modeles_appris", "modeles_mesures", "dans_zones_corpus_plugin", "ecarts_convention", "etapes", "a_faire", "gpkg_courant"],
+    "zones": ["zone", "zone_id", "region", "pays", "manifest", "octets", "n_fichiers", "derniere_modif", "sous_dossiers_octets", "sous_dossiers_n", "raw", "gpkg_entites", "roboflow_legacy", "datasets_dans_zone", "datasets_decoupes", "corpus", "modeles_appris", "modeles_mesures", "dans_zones_corpus_plugin", "ecarts_convention", "etapes", "a_faire", "gpkg_courant", "emprise"],
     "datasets": ["nom", "zone", "famille", "genere_le", "classes", "couches_source", "couches_ignorees", "tuiles", "images_par_split", "annotations_par_split_classe", "annotations_total", "gsd_m", "tuile_px", "gpkg_source", "raster_source", "split_depuis", "config", "config_equivalent_drive_commente", "corpus", "emplacements_drive", "manifest_repo", "representation"],
     "corpus": ["nom", "genere_le", "outil_commit", "classes", "fusions", "datasets", "zones", "totaux", "manifest_repo", "drive", "runs_drive", "famille_drive"],
     "runs": ["chemin", "famille", "sous_famille", "nom", "octets", "n_fichiers", "mtime_min", "mtime_max", "poids", "package", "metrics_csv", "evals", "hors_convention", "fichiers_racine"],

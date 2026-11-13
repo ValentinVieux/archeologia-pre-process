@@ -100,6 +100,11 @@ def main() -> None:
         assert za["manifest"]["autres_cles"]["localisation"] == "01000 Bourg", za["manifest"]["autres_cles"]
         couches = {c["nom"]: c for g in za["gpkg_entites"] for c in g["couches"]}
         assert couches["four"]["n"] == 1 and couches["four"]["revue_humaine"] and couches["tas"]["n"] == 2, couches
+        # emprise (carte du site) : L93 (0,0)-(10,10) reprojeté en degrés, source = GPKG d'entités ; zone sans vecteur = non localisée
+        e = za["emprise"]; assert e["source"] == "training/vecteurs" and e["fichiers"] == ["01_zone_a_entites_l93_v1.gpkg"], e
+        assert abs(e["bbox"][0] + 1.3631) < 1e-3 and abs(e["bbox"][1] + 5.9839) < 1e-3 and e["bbox"][0] <= e["bbox"][2] and e["bbox"][1] <= e["bbox"][3], e
+        assert e["bbox"][0] <= e["centre"][0] <= e["bbox"][2] and e["bbox"][1] <= e["centre"][1] <= e["bbox"][3], e
+        assert next(z for z in inv["zones"] if z["zone"] == "region_b/02_zone_b")["emprise"] is None
         d = inv["datasets"][0]; assert d["zone"] == f["za"] and d["corpus"] == [f["corpus"]] and d["emplacements_drive"] == [f"model-training/_datasets/{f['ds']}"] and d["config_equivalent_drive_commente"] is True, d
         c = inv["corpus"][0]; assert c["runs_drive"] == ["fours/fours_1cl/runs/training/four_det_v1"] and c["drive"][0]["dossier"] == "corpus", c
         m = next(x for x in inv["modeles"] if x["nom"] == "four_det_v1")

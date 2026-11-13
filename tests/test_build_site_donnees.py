@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_site_donnees as bsd  # noqa: E402
 
 INV = ROOT / "docs" / "audit_donnees_2026-10-28" / "inventaire.json"
-VUES = ["tableau", "matrice", "zones", "zones/41_blois", "datasets", "corpus", "modeles", "non-utilise", "incoherences",
+VUES = ["tableau", "carte", "carte/41_blois", "matrice", "zones", "zones/41_blois", "datasets", "corpus", "modeles", "non-utilise", "incoherences",
         "veille", "veille/src_a"]
 
 
@@ -47,9 +47,13 @@ def veille_synthetique(tmp: Path) -> Path:
 
 def test_generation(tmp: Path) -> Path:
     out = tmp / "index.html"
-    r = bsd.generer(INV, out, veille_synthetique(tmp))
+    # l'inventaire gelé précède les emprises : on en pose une sur 41_blois (les autres zones restent « non localisées »)
+    inv = json.loads(INV.read_text(encoding="utf-8"))
+    next(z for z in inv["zones"] if z["zone_id"] == "41_blois")["emprise"] = {"bbox": [1.2, 47.51, 1.64, 47.67], "centre": [1.42, 47.59], "source": "training/vecteurs", "fichiers": ["x.gpkg"]}
+    (tmp / "inventaire.json").write_text(json.dumps(inv, ensure_ascii=False), encoding="utf-8")
+    r = bsd.generer(tmp / "inventaire.json", out, veille_synthetique(tmp))
     html = out.read_text(encoding="utf-8")
-    assert bsd.MARQUEUR not in html
+    assert bsd.MARQUEUR not in html and "__LEAFLET_" not in html, "marqueurs du gabarit non remplacés"
     assert r["zones"] == 24 and r["datasets"] == 73 and r["sources_externes"] == 2, r
     assert html.count("data:image/jpeg;base64,") == 1, "une image incrustée attendue (l'absente est ignorée)"
     m = re.search(r'<script id="inv" type="application/json">(.*?)</script>', html, re.DOTALL)
@@ -84,6 +88,17 @@ def test_navigateur(page_html: Path) -> None:
             pg.wait_for_timeout(150)
             texte = pg.inner_text("#app")
             assert len(texte) > 200, f"vue {vue} vide ({len(texte)} caractères)"
+        # carte : Leaflet incrusté, un marqueur par zone localisée, sélection par lien profond, clic sur la liste, filtre de palier
+        pg.goto(page_html.as_uri() + "#/carte/41_blois")
+        pg.wait_for_timeout(300)
+        assert pg.locator("#map.leaflet-container").count() == 1 and pg.locator(".mk.sel").count() == 1, "carte : marqueur sélectionné attendu"
+        assert "41_blois" in pg.inner_text("#carte-titre") and pg.locator("#carte-pan ol.chaine > li").count() == 6
+        pg.keyboard.press("Escape")
+        assert pg.locator("#carte-pan [data-carte-sel]").count() == 24, "carte : la liste montre toutes les zones, localisées ou non"
+        pg.click("[data-pal]:not([disabled])")
+        assert 0 < pg.locator("#carte-pan [data-carte-sel]").count() < 24, "carte : le filtre de palier réduit la liste"
+        pg.goto(page_html.as_uri() + "#/zones/41_blois")
+        assert pg.locator("ol.chaine > li").count() == 6 and pg.locator("a[href='#/carte/41_blois']").count() == 1
         pg.goto(page_html.as_uri() + "#/veille/src_a")
         pg.wait_for_timeout(150)
         assert pg.eval_on_selector("#src-src_a", "d => d.open"), "lien profond : la source ciblée doit être dépliée"

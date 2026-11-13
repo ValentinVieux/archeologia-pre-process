@@ -13,6 +13,8 @@
     --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s7: #6250d6;
     --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #1c5cab;
     --good: #0ca30c; --warn: #fab219; --serious: #ec835a; --crit: #d03b3b; --good-ink: #006300;
+    --p0: #f0efec; --p1: #cde2fb; --p2: #9ec5f4; --p3: #6da7ec; --p4: #3987e5; --p5: #1c5cab; --p6: #006300;
+    --p0-ink: #52514e; --p1-ink: #0b0b0b; --p2-ink: #0b0b0b; --p3-ink: #0b0b0b; --p4-ink: #0b0b0b; --p5-ink: #fff; --p6-ink: #fff;
     --good-bg: #e2f3e2; --warn-bg: #fdf1d3; --serious-bg: #fbe4da; --crit-bg: #f8d9d9; --s1-bg: #dfeafb; --s3-bg: #dbf3ea;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -23,6 +25,8 @@
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s7: #9085e9;
     --seq-1: #184f95; --seq-2: #1c5cab; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #86b6ef;
     --good-ink: #0ca30c;
+    --p0: #262625; --p1: #184f95; --p2: #1c5cab; --p3: #256abf; --p4: #3987e5; --p5: #86b6ef; --p6: #0ca30c;
+    --p0-ink: #c3c2b7; --p1-ink: #fff; --p2-ink: #fff; --p3-ink: #fff; --p4-ink: #0b0b0b; --p5-ink: #0b0b0b; --p6-ink: #0b0b0b;
     --good-bg: #163a16; --warn-bg: #3d3010; --serious-bg: #45261a; --crit-bg: #461c1c; --s1-bg: #16304f; --s3-bg: #123a2c;
   } }
   :root[data-theme="dark"] {
@@ -33,6 +37,8 @@
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s7: #9085e9;
     --seq-1: #184f95; --seq-2: #1c5cab; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #86b6ef;
     --good-ink: #0ca30c;
+    --p0: #262625; --p1: #184f95; --p2: #1c5cab; --p3: #256abf; --p4: #3987e5; --p5: #86b6ef; --p6: #0ca30c;
+    --p0-ink: #c3c2b7; --p1-ink: #fff; --p2-ink: #fff; --p3-ink: #fff; --p4-ink: #0b0b0b; --p5-ink: #0b0b0b; --p6-ink: #0b0b0b;
     --good-bg: #163a16; --warn-bg: #3d3010; --serious-bg: #45261a; --crit-bg: #461c1c; --s1-bg: #16304f; --s3-bg: #123a2c;
   }
   * { box-sizing: border-box; }
@@ -68,8 +74,6 @@
   .b-serious { background: var(--serious-bg); color: var(--ink); } .b-crit { background: var(--crit-bg); color: var(--crit); }
   .b-s1 { background: var(--s1-bg); color: var(--ink); } .b-s3 { background: var(--s3-bg); color: var(--ink); } .b-muted { background: var(--surface-2); color: var(--ink-2); }
   .chip { display: inline-block; padding: 0 6px; border: 1px solid var(--grid); border-radius: 4px; font-size: 12px; margin: 1px 2px 1px 0; background: var(--page); }
-  .dots { display: inline-flex; gap: 3px; } .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--axis); display: inline-block; }
-  .dots i.on { background: var(--good); border-color: var(--good); }
   .bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; background: transparent; min-width: 90px; }
   .bar i { display: block; height: 100%; } .bar .t { background: var(--s1); } .bar .v { background: var(--s2); } .bar .e { background: var(--s3); }
   .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 6px 0 10px; }
@@ -110,7 +114,72 @@
   #zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 20; cursor: zoom-out; padding: 16px; }
   #zoom.on { display: flex; } #zoom img { max-width: 100%; max-height: 100%; }
   footer { color: var(--muted); font-size: 12px; padding: 20px 16px; text-align: center; }
+  :focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* avancement : pastille de palier, frise en 6 phases, chaîne détaillée */
+  .pin { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 700; line-height: 1;
+    background: var(--p0); color: var(--p0-ink); border: 1px solid var(--axis); flex: none; font-variant-numeric: tabular-nums; }
+  .pin.inv { border-radius: 5px; }
+  .pin.p1 { background: var(--p1); color: var(--p1-ink); } .pin.p2 { background: var(--p2); color: var(--p2-ink); } .pin.p3 { background: var(--p3); color: var(--p3-ink); }
+  .pin.p4 { background: var(--p4); color: var(--p4-ink); } .pin.p5 { background: var(--p5); color: var(--p5-ink); } .pin.p6 { background: var(--p6); color: var(--p6-ink); }
+  .pin.p1, .pin.p2, .pin.p3, .pin.p4, .pin.p5, .pin.p6 { border-color: transparent; }
+  .pas { display: inline-flex; gap: 2px; vertical-align: middle; } .pas i { width: 16px; height: 8px; border-radius: 2px; border: 1px solid var(--axis); display: block; }
+  .pas i.fait { background: var(--s1); border-color: var(--s1); }
+  .pas i.partiel { border-color: var(--s1); background: repeating-linear-gradient(135deg, var(--s1) 0 2px, transparent 2px 4px); }
+  .avance { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  ol.chaine { list-style: none; margin: 0; padding: 0; }
+  ol.chaine > li { display: grid; grid-template-columns: 24px 1fr; gap: 0 10px; position: relative; padding-bottom: 12px; }
+  ol.chaine > li:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--grid); }
+  ol.chaine > li.fait:not(:last-child)::before { background: var(--s1); }
+  .etat { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 2px solid var(--axis); color: var(--muted); background: var(--surface); z-index: 1; }
+  li.fait > .etat { background: var(--s1); border-color: var(--s1); color: #fff; } li.partiel > .etat { border-color: var(--s1); color: var(--s1); }
+  .chaine .titre { font-weight: 600; line-height: 24px; } .chaine li.afaire .titre { color: var(--ink-2); font-weight: 500; }
+  .chaine ul { list-style: none; margin: 2px 0 0; padding: 0; font-size: 13px; } .chaine ul li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; padding: 1px 0; color: var(--ink-2); }
+  .chaine ul .oui { color: var(--good-ink); font-weight: 700; } .chaine ul .non { color: var(--crit); font-weight: 700; } .chaine ul .info { color: var(--muted); }
+  .suite { padding: 8px 10px; border-radius: 6px; background: var(--s1-bg); margin: 10px 0; font-size: 13px; } .suite b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); font-weight: 600; }
+  /* carte */
+  .paliers { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; align-items: center; }
+  .pal { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; min-height: 34px; border: 1px solid var(--axis); border-radius: 18px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+  .pal:hover { border-color: var(--ink-2); } .pal[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--surface-2); }
+  .pal .n { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 12px; } .pal[disabled] { opacity: .45; cursor: default; }
+  .carte-corps { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 12px; height: calc(100vh - 235px); min-height: 460px; }
+  .carte-map { position: relative; border: 1px solid var(--grid); border-radius: 8px; overflow: hidden; background: var(--surface-2); isolation: isolate; }
+  #map { position: absolute; inset: 0; background: var(--surface-2); font: inherit; }
+  .fonds { position: absolute; top: 10px; right: 10px; z-index: 800; display: flex; background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  .fonds button { border: 0; background: transparent; color: var(--ink-2); padding: 7px 11px; font: inherit; font-size: 12.5px; cursor: pointer; min-height: 32px; }
+  .fonds button + button { border-left: 1px solid var(--grid); } .fonds button[aria-checked="true"] { background: var(--ink); color: var(--page); font-weight: 600; }
+  .carte-msg { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 800; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 12px; font-size: 12.5px; box-shadow: 0 1px 4px rgba(0,0,0,.18); max-width: 90%; }
+  .carte-pan { border: 1px solid var(--grid); border-radius: 8px; background: var(--surface); overflow: auto; min-height: 0; }
+  .carte-pan .tete { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--grid); padding: 9px 12px; z-index: 2; display: flex; align-items: center; gap: 8px; }
+  .carte-pan .tete h3 { margin: 0; text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+  .carte-pan .corps { padding: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; min-height: 32px; border: 1px solid var(--axis); border-radius: 6px; background: var(--page); color: var(--ink); font: inherit; cursor: pointer; text-decoration: none; }
+  .btn:hover { border-color: var(--ink-2); text-decoration: none; } .btn.pri { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  ul.zl { list-style: none; margin: 0; padding: 0; } ul.zl .grp { padding: 10px 12px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  ul.zl button { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; width: 100%; text-align: left; padding: 8px 12px; border: 0; border-top: 1px solid var(--grid); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+  ul.zl button:hover, ul.zl button.survol { background: var(--surface-2); } ul.zl .nom { font-weight: 600; overflow-wrap: anywhere; } ul.zl .sous { grid-column: 2; color: var(--ink-2); font-size: 12px; }
+  ul.zl .sansloc { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .chemin { display: flex; gap: 6px; margin-top: 8px; } .chemin input { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--page); color: var(--ink-2); font: 12px ui-monospace, Consolas, monospace; }
+  .faits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 6px; } .faits div { background: var(--surface-2); border-radius: 6px; padding: 6px 8px; } .faits b { display: block; font-size: 16px; } .faits span { font-size: 11.5px; color: var(--ink-2); }
+  .leaflet-container { font: inherit; background: var(--surface-2); } .leaflet-container a { color: var(--s1); }
+  .leaflet-bar a, .leaflet-control-attribution, .leaflet-tooltip, .leaflet-control-scale-line { background: var(--surface); color: var(--ink); border-color: var(--axis); }
+  .leaflet-bar a:hover { background: var(--surface-2); color: var(--ink); } .leaflet-control-attribution { font-size: 10.5px; opacity: .9; }
+  .leaflet-tooltip { border: 1px solid var(--axis); box-shadow: 0 1px 4px rgba(0,0,0,.2); font-size: 12.5px; padding: 4px 8px; } .leaflet-tooltip::before { display: none; }
+  .mk { background: none; border: 0; } .mk .pin { width: 26px; height: 26px; font-size: 13px; box-shadow: 0 0 0 2px var(--surface), 0 1px 5px rgba(0,0,0,.45); border-color: transparent; cursor: pointer; transition: transform .12s; }
+  .amas { display: flex; align-items: center; justify-content: center; height: 26px; border-radius: 13px; background: var(--ink); color: var(--page); font-size: 12px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 0 0 2px var(--surface), 0 1px 5px rgba(0,0,0,.45); cursor: pointer; }
+  .mk:focus-visible .amas { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--s1); }
+  .mk.inv .pin { width: 22px; height: 22px; font-size: 11.5px; opacity: .92; }
+  .mk:hover .pin, .mk.survol .pin, .mk:focus-visible .pin { transform: scale(1.2); } .mk:focus-visible { outline: none; } .mk:focus-visible .pin { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--s1); }
+  .mk.sel .pin { transform: scale(1.3); box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--ink), 0 2px 8px rgba(0,0,0,.5); }
+  path.emp { stroke: var(--s1); stroke-width: 1.5; fill: var(--s1); fill-opacity: .10; } path.emp.sel { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .06; stroke-dasharray: 6 4; }
+  .sat path.emp { stroke: #fff; fill: #fff; } .sat path.emp.sel { stroke: #ffd84d; }
+  @media (max-width: 900px) { .carte-corps { grid-template-columns: 1fr; height: auto; } .carte-map { height: 58vh; min-height: 340px; } }
+  @media (max-width: 700px) { .paliers { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; } .pal { flex: none; } }
+  @media (prefers-reduced-motion: reduce) { .mk .pin { transition: none; } }
   @media (max-width: 700px) { header input { min-width: 0; width: 100%; } main { padding: 10px; } }
+__LEAFLET_CSS__
 </style>
 </head>
 <body>
@@ -124,6 +193,7 @@
 <main id="app"></main>
 <footer id="foot"></footer>
 <div id="zoom"><img alt=""></div>
+<script>__LEAFLET_JS__</script>
 <script id="inv" type="application/json">__INVENTAIRE_JSON__</script>
 <script>
 "use strict";
@@ -143,6 +213,7 @@ const uniq = a => [...new Set(a)];
 const sum = a => a.reduce((x, y) => x + (y || 0), 0);
 const L = (arr) => Array.isArray(arr) ? arr : [];
 const O = (obj) => obj && typeof obj === "object" ? obj : {};
+const L_ = window.L;  // Leaflet (incrusté par build_site_donnees) : `L` est ici l'assistant de liste ci-dessus
 const link = (href, txt, cls) => `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ""}>${esc(txt)}</a>`;
 const badge = (cls, txt, title) => `<span class="badge ${cls}"${title ? ` title="${esc(title)}"` : ""}>${esc(txt)}</span>`;
 const chips = (arr, lim = 12) => L(arr).slice(0, lim).map(x => `<span class="chip">${esc(x)}</span>`).join("") + (L(arr).length > lim ? `<span class="muted small"> +${L(arr).length - lim}</span>` : "");
@@ -167,6 +238,58 @@ const GRAV_CLS = {"élevée": "b-crit", "moyenne": "b-serious", "faible": "b-war
 const ETAPES = [["raw_livre", "livraison dans raw/"], ["raw_vecteurs", "vecteurs livrés"], ["raw_mnt_ou_indices", "MNT ou indices"],
   ["gpkg_entites", "GPKG d'entités"], ["gpkg_revu", "GPKG revu (decision_humaine)"], ["dataset_decoupe", "dataset découpé"],
   ["corpus", "dans un corpus"], ["modele_appris", "un modèle l'a apprise"], ["modele_installe_appris", "appris par un modèle installé"]];
+
+// Avancement lisible : 6 phases de la chaîne d'un modèle, chacune avec son étape principale (`cle`) et ses compléments (`sous`).
+const PHASES = [
+  {t: "Sources", long: "Sources déposées", cle: "raw_livre", sous: ["raw_vecteurs", "raw_mnt_ou_indices"], suite: "déposer la livraison dans raw/ (vecteurs, MNT, docs)"},
+  {t: "Vecteurs", long: "Vecteurs préparés", cle: "gpkg_entites", sous: ["gpkg_revu"], suite: "/audit-dataset puis GPKG d'entités dans training/vecteurs/"},
+  {t: "Dataset", long: "Dataset découpé", cle: "dataset_decoupe", sous: [], suite: "/prepare-zone-training : découpe en tuiles + split spatial"},
+  {t: "Corpus", long: "Dans un corpus", cle: "corpus", sous: [], suite: "/corpus-entrainement : assembler la zone dans un corpus"},
+  {t: "Modèle", long: "Modèle entraîné", cle: "modele_appris", sous: [], suite: "/entrainement-modele : entraîner et évaluer"},
+  {t: "Installé", long: "Modèle installé", cle: "modele_installe_appris", sous: [], suite: "/archeologia:installer-modele-plugin"}];
+const ETATS = {fait: "fait", partiel: "partiel", afaire: "à faire"};
+const palier = z => PHASES.reduce((p, ph, i) => O(z.etapes)[ph.cle] ? i + 1 : p, 0);
+const palierNom = n => n ? PHASES[n - 1].long : "Rien de déposé";
+const etatPhase = (z, ph) => !O(z.etapes)[ph.cle] ? "afaire" : ph.sous.every(k => O(z.etapes)[k]) ? "fait" : "partiel";
+const estInventaire = z => Object.keys(O(O(z.raw).niveau1)).some(k => k.includes("provenance.yaml"));
+const typeZone = z => estInventaire(z) ? "inventaire ouvert" : "zone d'annotation";
+const suite = z => { const n = palier(z); return n < PHASES.length ? PHASES[n].suite : null; };
+const pin = z => { const n = palier(z); return `<span class="pin p${n}${estInventaire(z) ? " inv" : ""}" aria-hidden="true">${n}</span>`; };
+function frise(z) {
+  const n = palier(z);
+  return `<span class="avance"><span class="pas" role="img" aria-label="avancement ${n} sur ${PHASES.length} : ${esc(palierNom(n))}">${PHASES.map(ph => `<i class="${etatPhase(z, ph)}" title="${esc(ph.long)} : ${ETATS[etatPhase(z, ph)]}"></i>`).join("")}</span><span class="small">${n}/${PHASES.length} · ${esc(palierNom(n))}</span></span>`;
+}
+// preuves concrètes de chaque phase : ce qui existe réellement sur le Drive, dossier par dossier
+function preuves(z) {
+  const e = O(z.etapes), niv = O(O(z.raw).niveau1), so = O(z.sous_dossiers_octets), sn = O(z.sous_dossiers_n), g = gpkgCourant(z);
+  const noms = (a, lim = 3) => L(a).slice(0, lim).join(", ") + (L(a).length > lim ? ` +${L(a).length - lim}` : "");
+  const inst = L(z.modeles_appris).filter(m => O(MO[m]).installe_plugin);
+  const docs = "docs" in niv;
+  return [
+    [[!!e.raw_livre, "raw/ déposé", e.raw_livre ? `${fmt(sn.raw)} fichiers · ${gio(so.raw)}` : "dossier vide ou absent"],
+     [!!e.raw_vecteurs, "vecteurs livrés (raw/)", e.raw_vecteurs ? "" : "aucun .shp ni .gpkg livré"],
+     [!!e.raw_mnt_ou_indices, "MNT ou indices (raw/MNT/)", e.raw_mnt_ou_indices ? `${fmt(sn["raw/MNT"])} fichiers · ${gio(so["raw/MNT"])}` : "à télécharger ou générer"],
+     [docs ? true : null, "documentation (raw/docs/)", docs ? `${fmt(O(niv.docs).n)} fichiers` : "aucune (facultatif)"]],
+    [[!!e.gpkg_entites, "training/vecteurs/ : GPKG d'entités", g ? `${g.fichier} · ${couchesEntites(z).length} couches · ${fmt(annotationsZone(z))} annotations` : "dossier ou GPKG absent"],
+     [!!e.gpkg_revu, "revue humaine des annotations", e.gpkg_revu ? "champ decision_humaine présent" : "pas de champ decision_humaine"]],
+    [[!!e.dataset_decoupe, "tuiles 648 px + split spatial", noms(z.datasets_decoupes) || "aucun dataset"]],
+    [[!!e.corpus, "corpus d'entraînement", noms(z.corpus) || "dans aucun corpus"]],
+    [[!!e.modele_appris, "appris par un modèle", noms(z.modeles_appris) || "aucun modèle"]],
+    [[!!e.modele_installe_appris, "modèle en service dans le plugin QGIS", noms(inst) || "aucun modèle installé"]]];
+}
+function chaineHtml(z) {
+  const pr = preuves(z);
+  return `<ol class="chaine">${PHASES.map((ph, i) => { const et = etatPhase(z, ph);
+    return `<li class="${et}"><span class="etat" aria-hidden="true">${et === "fait" ? "✓" : i + 1}</span><div><div class="titre">${esc(ph.long)} <span class="sr">— ${ETATS[et]}</span>${et === "partiel" ? ' <span class="badge b-warn">partiel</span>' : ""}</div>
+      <ul>${pr[i].map(([ok, l, d]) => `<li><span class="${ok === true ? "oui" : ok === null ? "info" : "non"}" aria-hidden="true">${ok === true ? "✓" : ok === null ? "·" : "✗"}</span><span><span class="sr">${ok === true ? "oui : " : ok === null ? "" : "non : "}</span>${esc(l)}${d ? ` <span class="muted">— ${esc(d)}</span>` : ""}</span></li>`).join("")}</ul></div></li>`; }).join("")}</ol>`;
+}
+function suiteHtml(z) {
+  const s = suite(z), af = L(z.a_faire);
+  return `<div class="suite"><b>Prochaine étape</b>${s ? esc(s) : "chaîne complète : la zone est apprise par un modèle installé"}</div>
+    ${af.length ? `<ul class="small" style="margin:0 0 4px;padding-left:18px">${af.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}`;
+}
+const cheminZone = z => (String(O(D.racines).v2 || O(D.racines).zones || "") + "/" + z.zone).replace(/\//g, "\\");
+const cheminHtml = (z, id) => `<div class="chemin"><label class="sr" for="${id}">chemin du dossier sur le Drive</label><input id="${id}" readonly value="${esc(cheminZone(z))}"><button class="btn" data-copie="${id}">Copier</button></div>`;
 
 function gpkgCourant(z) {
   const nom = typeof z.gpkg_courant === "string" ? z.gpkg_courant : O(z.gpkg_courant).fichier;
@@ -226,7 +349,7 @@ document.addEventListener("click", ev => {
 });
 
 // ---------------------------------------------------------------- vues
-const VUES = [["tableau", "Tableau de bord"], ["matrice", "Entités × zones"], ["zones", "Zones"], ["datasets", "Datasets"],
+const VUES = [["tableau", "Tableau de bord"], ["carte", "Carte"], ["matrice", "Entités × zones"], ["zones", "Zones"], ["datasets", "Datasets"],
   ["corpus", "Corpus"], ["modeles", "Modèles"], ["non-utilise", "Non utilisé"], ["incoherences", "Incohérences"],
   ...(D.veille ? [["veille", "Sources externes"]] : [])];
 
@@ -333,13 +456,13 @@ document.addEventListener("change", ev => {
   if (ev.target.id === "in-code") { INF.code = ev.target.value; render(); }
 });
 
-function dots(z) { return `<span class="dots">${ETAPES.map(([k, t]) => `<i class="${O(z.etapes)[k] ? "on" : ""}" title="${esc(t)} : ${O(z.etapes)[k] ? "oui" : "non"}"></i>`).join("")}</span>`; }
 function aTraiter(z) { const n = O(O(z.manifest).notes_typees); const t = (n.TODO || 0) + (n.ARBITRAGE || 0) + (n.ATTENTION || 0); return t; }
 function vueZones() {
   const cols = [
     {t: "zone", k: "zone_id", f: z => link("#/zones/" + z.zone_id, z.zone_id, "nowrap"), s: z => z.zone_id + " " + z.zone},
     {t: "région", k: "region"},
-    {t: "chaîne", k: "chaine", v: z => ETAPES.filter(([k]) => O(z.etapes)[k]).length, f: z => dots(z), num: true},
+    {t: "avancement", k: "chaine", v: z => palier(z) * 10 + ETAPES.filter(([k]) => O(z.etapes)[k]).length, f: z => frise(z), s: z => palierNom(palier(z)) + " " + typeZone(z)},
+    {t: "prochaine étape", k: "suite", v: z => suite(z) || "", f: z => `<span class="small">${esc(suite(z) || "—")}</span>`, cls: "nowrap"},
     {t: "GPKG courant", k: "gpkg", v: z => (gpkgCourant(z) || {}).fichier || "", f: z => `<span class="mono">${esc((gpkgCourant(z) || {}).fichier || "—")}</span>`},
     {t: "annotations", k: "annot", v: annotationsZone, f: z => fmt(annotationsZone(z)), num: true},
     {t: "entités", k: "ent", v: z => couchesEntites(z).length, num: true},
@@ -352,7 +475,7 @@ function vueZones() {
     {t: "écarts", k: "eca", v: z => L(z.ecarts_convention).length, num: true},
   ];
   return `<h2>Zones <span class="muted small">(${ZONES.length})</span></h2>
-  <div class="legend"><span>chaîne : ${ETAPES.map(e => e[1]).join(" → ")}</span></div>
+  <div class="legend"><span>avancement : ${PHASES.map((p, i) => `${i + 1} ${esc(p.long)}`).join(" → ")}</span><span><span class="pas"><i class="fait"></i></span> fait · <span class="pas"><i class="partiel"></i></span> partiel · <span class="pas"><i></i></span> à faire</span>${link("#/carte", "voir sur la carte →")}</div>
   ${table("zones", cols, ZONES, {tri: "zone_id"})}`;
 }
 function vueZone(id) {
@@ -365,9 +488,12 @@ function vueZone(id) {
   const consomme = {}; dsz.forEach(d => L(d.couches_source).forEach(c => (consomme[c] = consomme[c] || []).push(d.nom)));
   const notes = L(m.notes_a_traiter);
   return `<h2>${esc(z.zone_id)} <span class="muted">${esc(z.region)}${z.pays && !/^(fr|france)$/i.test(z.pays) && norm(z.pays) !== norm(z.region) ? " · " + esc(z.pays) : ""}</span></h2>
+  <div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Avancement — ${frise(z)}</h3>
+    <div class="grid2"><div>${chaineHtml(z)}</div><div>${suiteHtml(z)}
+      <div class="actions">${z.emprise ? `<a class="btn pri" href="#/carte/${esc(z.zone_id)}">Voir sur la carte</a>` : `<span class="muted small">non localisée : aucun vecteur lisible</span>`}</div>
+      ${cheminHtml(z, "chemin-z")}</div></div></div>
   <div class="grid2">
     <div class="card"><h3>Identité</h3><dl>
-      <dt>chaîne</dt><dd>${dots(z)} <span class="small muted">${ETAPES.filter(([k]) => O(z.etapes)[k]).length}/${ETAPES.length}</span></dd>
       <dt>organisme</dt><dd>${esc(m.organisme || "—")}</dd><dt>licence</dt><dd>${esc(m.licence || "—")}</dd>
       <dt>créée</dt><dd>${esc(date(m.created))} · modifiée ${esc(date(z.derniere_modif))}</dd>
       ${ak.surface_km2 ? `<dt>surface</dt><dd>${fmt(ak.surface_km2)} km²</dd>` : ""}
@@ -624,12 +750,168 @@ document.addEventListener("click", ev => {
 });
 
 // ---------------------------------------------------------------- routage, recherche, thème
+// ---------------------------------------------------------------- carte
+const CARTE = {map: null, sel: null, paliers: new Set(), type: "", fond: "plan", vue: null, mk: {}, rect: {}, tuiles: [], grp: null};
+const sombre = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+const FONDS = {plan: "Plan", satellite: "Satellite", relief: "Relief LiDAR"};
+const IGN = c => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${c}&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
+function tuilesFond(f) {
+  // fonds servis sans clé ni en-tête Referer : indispensable pour un fichier ouvert en file:// (CARTO et d'autres le refusent)
+  const esri = (c, o) => L_.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/${c}/MapServer/tile/{z}/{y}/{x}`, {maxZoom: 18, ...o});
+  const plan = sombre() ? [esri("Canvas/World_Dark_Gray_Base", {maxNativeZoom: 16, attribution: "fond © Esri, HERE, Garmin, © OpenStreetMap"}), esri("Canvas/World_Dark_Gray_Reference", {maxNativeZoom: 16})]
+    : [esri("World_Topo_Map", {maxNativeZoom: 18, attribution: "fond © Esri, HERE, Garmin, © OpenStreetMap"})];
+  if (f === "satellite") return [esri("World_Imagery", {maxNativeZoom: 17, attribution: "imagerie © Esri, Maxar, Earthstar Geographics"})];
+  if (f === "relief") return [plan[0], L_.tileLayer(IGN("IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW"), {maxZoom: 18, minZoom: 6, attribution: "ombrage LiDAR HD © IGN (France)"})];
+  return plan;
+}
+const centre = z => { const b = z.emprise.bbox, c = z.emprise.centre; return c ? [c[1], c[0]] : [(b[1] + b[3]) / 2, (b[0] + b[2]) / 2]; };
+const limites = z => { const b = z.emprise.bbox; return [[b[1], b[0]], [b[3], b[2]]]; };
+function tailleKm(z) {
+  const b = z.emprise.bbox, dx = (b[2] - b[0]) * 111.32 * Math.cos((b[1] + b[3]) / 2 * Math.PI / 180), dy = (b[3] - b[1]) * 110.57;
+  const f = v => v >= 10 ? Math.round(v).toLocaleString("fr-FR") : v.toLocaleString("fr-FR", {maximumFractionDigits: 1});
+  return `${f(dx)} × ${f(dy)} km`;
+}
+function zonesCarte() {
+  const q = norm(document.getElementById("q").value.trim());
+  return ZONES.filter(z => (!CARTE.paliers.size || CARTE.paliers.has(palier(z))) && (!CARTE.type || typeZone(z) === CARTE.type)
+    && (!q || norm([z.zone_id, z.zone, z.region, palierNom(palier(z)), typeZone(z), couchesEntites(z).map(c => c.nom).join(" ")].join(" ")).includes(q)));
+}
+function paliersHtml() {
+  const base = ZONES.filter(z => !CARTE.type || typeZone(z) === CARTE.type), n = i => base.filter(z => palier(z) === i).length;
+  return [0, 1, 2, 3, 4, 5, 6].map(i => `<button class="pal" data-pal="${i}" aria-pressed="${CARTE.paliers.has(i)}"${n(i) ? "" : " disabled"} title="${n(i)} zone${n(i) > 1 ? "s" : ""} au palier « ${esc(palierNom(i))} » — cliquer pour filtrer"><span class="pin p${i}" aria-hidden="true">${i}</span>${esc(palierNom(i))}<span class="n">${n(i)}</span></button>`).join("")
+    + (CARTE.paliers.size ? `<button class="btn" data-pal="tous">Tout afficher</button>` : "");
+}
+function vueCarte() {
+  return `<h2>Carte des zones <span class="muted small" id="carte-compte" aria-live="polite"></span></h2>
+  <div class="paliers" id="carte-paliers" role="group" aria-label="Filtrer par palier d'avancement">${paliersHtml()}</div>
+  <div class="filters">
+    <label class="f">type <select id="carte-type"><option value="">zones d'annotation et inventaires</option><option${CARTE.type === "zone d'annotation" ? " selected" : ""}>zone d'annotation</option><option${CARTE.type === "inventaire ouvert" ? " selected" : ""}>inventaire ouvert</option></select></label>
+    <span class="legend" style="margin:0"><span><span class="pin p3" aria-hidden="true">3</span> zone d'annotation</span><span><span class="pin p1 inv" aria-hidden="true">1</span> inventaire ouvert (pays ou région entière)</span><span class="muted">chiffre = palier atteint sur 6</span></span>
+  </div>
+  <div class="carte-corps">
+    <div class="carte-map"><div id="map" role="region" aria-label="Carte des zones, un marqueur par zone"></div>
+      <div class="fonds" role="radiogroup" aria-label="Fond de carte">${Object.entries(FONDS).map(([k, l]) => `<button role="radio" data-fond="${k}" aria-checked="${CARTE.fond === k}"${k === "relief" ? ' title="Ombrage du MNT LiDAR HD de l&#39;IGN : visible en zoomant sur la France"' : ""}>${l}</button>`).join("")}</div>
+      <div class="carte-msg hidden" id="carte-msg" role="status"></div></div>
+    <aside class="carte-pan" id="carte-pan" aria-label="Zones affichées"></aside>
+  </div>`;
+}
+function ficheCarte(z) {
+  const ent = couchesEntites(z);
+  return `<div class="tete"><button class="btn" data-carte-fermer aria-label="Revenir à la liste des zones" title="Revenir à la liste (Échap)">←</button>${pin(z)}<h3 id="carte-titre" tabindex="-1">${esc(z.zone_id)}</h3></div>
+  <div class="corps">
+    <div class="small muted">${esc(z.region.replace(/_/g, " "))} · ${esc(typeZone(z))}${z.emprise ? ` · emprise ${tailleKm(z)}` : " · non localisée"} · modifiée le ${esc(date(z.derniere_modif))}</div>
+    <div style="margin-top:8px">${frise(z)}</div>
+    ${suiteHtml(z)}
+    ${chaineHtml(z)}
+    <div class="faits"><div><b>${kfmt(annotationsZone(z)) || 0}</b><span>annotations</span></div><div><b>${ent.length}</b><span>couches d'entités</span></div><div><b>${gio(z.octets)}</b><span>sur le Drive</span></div></div>
+    ${ent.length ? `<div class="small">${chips(ent.map(c => `${c.nom} ${kfmt(c.n)}`), 10)}</div>` : ""}
+    <div class="actions"><a class="btn pri" href="#/zones/${esc(z.zone_id)}">Fiche complète</a>${z.emprise ? `<button class="btn" data-carte-zoom>Recentrer</button>` : ""}</div>
+    ${cheminHtml(z, "chemin-c")}
+    ${z.emprise ? `<p class="small muted" style="margin-bottom:0">position d'après ${esc(z.emprise.source)} : ${esc(L(z.emprise.fichiers).join(", "))}</p>` : ""}
+  </div>`;
+}
+function listeCarte(zs) {
+  const ligne = z => `<li><button data-carte-sel="${esc(z.zone_id)}">${pin(z)}<span class="nom">${esc(z.zone_id)}${z.emprise ? "" : ' <span class="sansloc">· non localisée</span>'}</span><span class="sous">${frise(z)}</span><span class="sous">${esc(suite(z) ? "→ " + suite(z) : "chaîne complète")}</span></button></li>`;
+  let out = "", reg = null;
+  zs.forEach(z => { if (z.region !== reg) { reg = z.region; out += `<li class="grp">${esc(reg.replace(/_/g, " "))}</li>`; } out += ligne(z); });
+  return `<ul class="zl">${out || '<li class="grp">aucune zone ne correspond aux filtres</li>'}</ul>`;
+}
+// Marqueurs : les zones qui se recouvriraient à l'écran sont réunies en une pastille « n zones » (clic = zoom sur le groupe).
+function majMarqueurs() {
+  if (!CARTE.map) return;
+  const zs = zonesCarte(), vis = new Set(zs.map(z => z.zone_id)), sel = CARTE.sel && zone(CARTE.sel), zoom = CARTE.map.getZoom(), groupes = [];
+  ZONES.filter(z => CARTE.mk[z.zone_id] && vis.has(z.zone_id) && !(sel && sel.zone_id === z.zone_id)).forEach(z => {
+    const pt = CARTE.map.project(centre(z), zoom), g = zoom < 11 && groupes.find(g => Math.abs(g.pt.x - pt.x) < 62 && Math.abs(g.pt.y - pt.y) < 30);
+    g ? g.zs.push(z) : groupes.push({pt, zs: [z]}); });
+  const seuls = new Set(groupes.filter(g => g.zs.length === 1).map(g => g.zs[0].zone_id));
+  ZONES.forEach(z => { const m = CARTE.mk[z.zone_id], r = CARTE.rect[z.zone_id]; if (!m) return;
+    const estSel = !!sel && sel.zone_id === z.zone_id, on = vis.has(z.zone_id) || estSel;
+    (estSel || seuls.has(z.zone_id)) ? m.addTo(CARTE.map) : m.remove();
+    (on && (!estInventaire(z) || estSel)) ? r.addTo(CARTE.map) : r.remove();   // l'emprise d'un inventaire couvre un pays : montrée seulement s'il est sélectionné
+    m.getElement()?.classList.toggle("sel", estSel); r.getElement()?.classList.toggle("sel", estSel);
+    m.setZIndexOffset(estSel ? 5000 : estInventaire(z) ? 0 : 1000 + palier(z)); });
+  CARTE.grp.clearLayers();
+  groupes.filter(g => g.zs.length > 1).forEach(g => { const pts = g.zs.map(centre), n = g.zs.length;
+    const noms = g.zs.slice(0, 8).map(z => `${palier(z)}/6 · ${esc(z.zone_id)}`).join("<br>") + (n > 8 ? `<br>+${n - 8}` : "");
+    L_.marker([sum(pts.map(c => c[0])) / n, sum(pts.map(c => c[1])) / n], {icon: L_.divIcon({className: "mk", html: `<span class="amas">${n} zones</span>`, iconSize: [64, 26]}), alt: `${n} zones regroupées : zoomer`, keyboard: true, zIndexOffset: 2000})
+      .bindTooltip(noms, {direction: "top", offset: [0, -12]}).on("click", () => CARTE.map.fitBounds(pts, {padding: [90, 90], maxZoom: 12})).addTo(CARTE.grp); });
+  return zs;
+}
+function majCarte(recadrer) {
+  if (!CARTE.map) return;
+  const zs = zonesCarte(), sel = CARTE.sel && zone(CARTE.sel), pan = document.getElementById("carte-pan"), sans = zs.filter(z => !z.emprise).length;
+  document.getElementById("carte-compte").textContent = `(${zs.length} / ${ZONES.length}${sans ? `, dont ${sans} non localisée${sans > 1 ? "s" : ""}` : ""})`;
+  document.getElementById("carte-paliers").innerHTML = paliersHtml();
+  pan.innerHTML = sel ? ficheCarte(sel) : `<div class="tete"><h3>${zs.length} zone${zs.length > 1 ? "s" : ""}</h3><span class="muted small">cliquer une zone ou un marqueur</span></div>${listeCarte(zs)}`;
+  pan.scrollTop = 0;
+  if (recadrer) { const b = zs.filter(z => z.emprise).map(centre); if (b.length) CARTE.map.fitBounds(b, {padding: [50, 50], maxZoom: 9, animate: false}); }
+  majMarqueurs();
+}
+function selCarte(id, opts = {}) {
+  const z = id && zone(id); CARTE.sel = z ? z.zone_id : null;
+  history.replaceState(null, "", "#/carte" + (z ? "/" + z.zone_id : ""));
+  majCarte();
+  if (z && z.emprise && opts.zoom !== false) CARTE.map.fitBounds(limites(z), {padding: [60, 60], maxZoom: 13, animate: !matchMedia("(prefers-reduced-motion: reduce)").matches});
+  if (opts.focus) (z ? document.getElementById("carte-titre") : document.querySelector(`[data-carte-sel="${opts.retour || ""}"]`))?.focus();
+}
+function fondCarte(f) {
+  CARTE.fond = f; CARTE.tuiles.forEach(t => t.remove());
+  const msg = document.getElementById("carte-msg"); let erreurs = 0, ok = 0;
+  CARTE.tuiles = tuilesFond(f).map((t, i) => t.setZIndex(i + 1).on("tileerror", () => { if (!ok && ++erreurs === 4) { msg.textContent = "Fond de carte indisponible (hors ligne ?) : les zones restent placées, la liste fonctionne."; msg.classList.remove("hidden"); } })
+    .on("tileload", () => { ok++; msg.classList.add("hidden"); }).addTo(CARTE.map));
+  document.querySelectorAll("[data-fond]").forEach(b => b.setAttribute("aria-checked", b.dataset.fond === f));
+  CARTE.map.getContainer().classList.toggle("sat", f === "satellite");
+}
+function fermerCarte() { if (!CARTE.map) return; CARTE.vue = {c: CARTE.map.getCenter(), z: CARTE.map.getZoom()}; const m = CARTE.map; if (m._animatingZoom) m.once("zoomend", () => m.remove()); else m.remove();  // Leaflet 1.9.4 (figé) : retirer la carte en plein zoom animé lève une erreur en fin de transition
+  CARTE.map = null; CARTE.mk = {}; CARTE.rect = {}; CARTE.tuiles = []; }
+function ouvrirCarte(param) {
+  CARTE.map = L_.map("map", {worldCopyJump: true, minZoom: 2, maxZoom: 18, zoomSnap: 0.5});
+  CARTE.map.attributionControl.setPrefix(false);
+  L_.control.scale({imperial: false}).addTo(CARTE.map);
+  CARTE.grp = L_.layerGroup().addTo(CARTE.map);
+  CARTE.map.on("zoomend", majMarqueurs);
+  ZONES.filter(z => z.emprise).forEach(z => { const n = palier(z), inv = estInventaire(z);
+    const m = L_.marker(centre(z), {icon: L_.divIcon({className: "mk" + (inv ? " inv" : ""), html: pin(z), iconSize: inv ? [22, 22] : [26, 26]}), alt: `${z.zone_id}, ${typeZone(z)}, palier ${n} sur 6 : ${palierNom(n)}`, keyboard: true, riseOnHover: true});
+    m.bindTooltip(`<b>${esc(z.zone_id)}</b><br>${n}/6 · ${esc(palierNom(n))}`, {direction: "top", offset: [0, -12]});
+    m.on("click", () => selCarte(z.zone_id, {focus: true}));
+    m.on("mouseover", () => document.querySelector(`[data-carte-sel="${z.zone_id}"]`)?.classList.add("survol")).on("mouseout", () => document.querySelector(`[data-carte-sel="${z.zone_id}"]`)?.classList.remove("survol"));
+    CARTE.mk[z.zone_id] = m; CARTE.rect[z.zone_id] = L_.rectangle(limites(z), {className: "emp", interactive: false}); });
+  fondCarte(CARTE.fond);
+  CARTE.sel = param && zone(param) ? zone(param).zone_id : null;
+  const sel = CARTE.sel && zone(CARTE.sel);
+  if (sel && sel.emprise) { CARTE.map.fitBounds(limites(sel), {padding: [60, 60], maxZoom: 13, animate: false}); majCarte(); }
+  else if (CARTE.vue) { CARTE.map.setView(CARTE.vue.c, CARTE.vue.z, {animate: false}); majCarte(); }
+  else { CARTE.map.setView([50, 5], 4, {animate: false}); majCarte(true); }
+}
+document.addEventListener("click", ev => {
+  const cp = ev.target.closest("[data-copie]");
+  if (cp) { const i = document.getElementById(cp.dataset.copie); i.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => { cp.textContent = "Copié ✓"; }, () => { cp.textContent = "Ctrl+C"; });
+    setTimeout(() => { cp.textContent = "Copier"; }, 1800); return; }
+  if (!CARTE.map) return;
+  const s = ev.target.closest("[data-carte-sel]"), p = ev.target.closest("[data-pal]"), f = ev.target.closest("[data-fond]");
+  if (s) selCarte(s.dataset.carteSel, {focus: true});
+  else if (ev.target.closest("[data-carte-fermer]")) selCarte(null, {focus: true, retour: CARTE.sel});
+  else if (ev.target.closest("[data-carte-zoom]")) selCarte(CARTE.sel);
+  else if (f) fondCarte(f.dataset.fond);
+  else if (p && !p.disabled) { const v = p.dataset.pal; if (v === "tous") CARTE.paliers.clear(); else { const i = +v; CARTE.paliers.has(i) ? CARTE.paliers.delete(i) : CARTE.paliers.add(i); }
+    majCarte(true); document.querySelector(`[data-pal="${v}"]`)?.focus(); }
+});
+document.addEventListener("change", ev => { if (ev.target.id === "carte-type") { CARTE.type = ev.target.value; majCarte(true); } });
+document.addEventListener("mouseover", ev => { if (!CARTE.map) return; const s = ev.target.closest("[data-carte-sel]"); document.querySelectorAll(".mk.survol").forEach(e => e.classList.remove("survol")); if (s && CARTE.mk[s.dataset.carteSel]) CARTE.mk[s.dataset.carteSel].getElement()?.classList.add("survol"); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && CARTE.map && CARTE.sel && !ev.target.closest("input, select")) selCarte(null, {focus: true, retour: CARTE.sel}); });
+
 function render() {
   const h = location.hash.replace(/^#\/?/, ""), [vue, ...rest] = h.split("/"), param = rest.join("/");
   const app = document.getElementById("app");
-  const f = {tableau: vueTableau, matrice: vueMatrice, zones: () => param ? vueZone(param) : vueZones(), datasets: vueDatasets, corpus: vueCorpus, modeles: vueModeles, "non-utilise": vueNonUtilise, incoherences: vueIncoherences, veille: () => vueVeille(param)}[vue] || vueTableau;
+  if (vue === "carte" && CARTE.map && document.getElementById("map")) { selCarte(param || null); return; }
+  fermerCarte();
+  const f = {tableau: vueTableau, carte: vueCarte, matrice: vueMatrice, zones: () => param ? vueZone(param) : vueZones(), datasets: vueDatasets, corpus: vueCorpus, modeles: vueModeles, "non-utilise": vueNonUtilise, incoherences: vueIncoherences, veille: () => vueVeille(param)}[vue] || vueTableau;
   try { app.innerHTML = f(); } catch (e) { app.innerHTML = `<p class="ko">erreur de rendu : ${esc(e.message)}</p>`; console.error(e); }
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === (f === vueTableau && !vue ? "tableau" : vue)));
+  if (vue === "carte" && document.getElementById("map")) {
+    if (L_) ouvrirCarte(param); else document.getElementById("carte-pan").innerHTML = '<p class="muted" style="padding:12px">Bibliothèque de carte absente de ce fichier : régénérer le site.</p>';
+  }
   filtrer();
   barresHaut();
   const cible = vue === "veille" && param && document.getElementById("src-" + param);
@@ -658,10 +940,12 @@ document.getElementById("nav").innerHTML = VUES.map(([v, l]) => `<a href="#/${v}
 document.getElementById("meta").textContent = `inventaire du ${date(D.genere_le)} · ${ZONES.length} zones · ${DATASETS.length} datasets · ${INSTALLES.length} modèles installés`;
 document.getElementById("foot").innerHTML = `Site généré le ${esc(String(O(D.site).genere_le || "").replace("T", " "))} depuis <code>${esc(O(D.site).inventaire || "inventaire.json")}</code> (collecté le ${esc(date(D.genere_le))}). Régénérer : <code>tools\\inventaire_donnees.py</code> puis <code>tools\\build_site_donnees.py</code>. Aucune donnée personnelle.`;
 document.getElementById("q").addEventListener("input", filtrer);
+document.getElementById("q").addEventListener("input", () => majCarte(true));   // la recherche filtre aussi la carte et la recadre
 document.getElementById("theme").addEventListener("click", () => {
   const r = document.documentElement, cur = r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   r.dataset.theme = cur === "dark" ? "light" : "dark";
   try { localStorage.setItem("theme", r.dataset.theme); } catch (e) { /* stockage indisponible */ }
+  if (CARTE.map) fondCarte(CARTE.fond);   // le plan suit le thème
 });
 try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* idem */ }
 window.addEventListener("hashchange", render);

@@ -7,6 +7,9 @@ Usage :
 Le site = gabarit `tools/site_donnees_template.html` + JSON incrusté (ouvrable en file:// depuis le
 Drive). Il ne lit RIEN d'autre : toute évolution des données passe par `tools/inventaire_donnees.py`
 (collecte) puis ce générateur (rendu). Défaut de sortie : `index.html` à côté de l'inventaire.
+La vue « Carte » (un marqueur par zone à son `emprise`, coloré selon le palier d'avancement) embarque
+Leaflet (`tools/vendor/leaflet-1.9.4/`) ; seuls ses fonds de carte demandent une connexion (CARTO, Esri,
+ombrage LiDAR HD de l'IGN) — hors ligne, les marqueurs et la liste restent utilisables.
 Seule exception : la vue « Sources externes » lit la veille de données ouvertes commitée
 (`docs/veille_donnees_<date>/sources.json`, la plus récente par défaut, `--veille` pour une autre) ;
 ses images sont réduites et incrustées en data URI (le site reste un seul fichier).
@@ -25,6 +28,7 @@ from pathlib import Path
 TEMPLATE = Path(__file__).with_name("site_donnees_template.html")
 MARQUEUR = "__INVENTAIRE_JSON__"
 VEILLES = sorted(Path(__file__).resolve().parents[1].glob("docs/veille_donnees_*/sources.json"))
+LEAFLET = Path(__file__).with_name("vendor") / "leaflet-1.9.4"  # carte de la vue « Carte », incrustée dans le site (BSD-2, cf. LICENSE)
 IMAGE_PX = 720  # ponytail: largeur max des vignettes incrustées ; relever si la lecture l'exige
 
 
@@ -69,8 +73,13 @@ def generer(inventaire: Path, sortie: Path, veille: Path | None = None) -> dict:
     assert gabarit.count(MARQUEUR) == 1, "gabarit : marqueur __INVENTAIRE_JSON__ attendu une fois"
     # `</` dans une chaîne JSON fermerait le <script> : on l'échappe (JSON reste valide)
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    js = (LEAFLET / "leaflet.js").read_text(encoding="utf-8"); css = (LEAFLET / "leaflet.css").read_text(encoding="utf-8")
+    assert "</script" not in js.lower() and "</style" not in css.lower(), "Leaflet : balise fermante dans la bibliothèque incrustée"
+    for marqueur, contenu in (("__LEAFLET_CSS__", css), ("__LEAFLET_JS__", js), (MARQUEUR, blob)):  # le JSON en dernier : il peut contenir n'importe quel texte
+        assert gabarit.count(marqueur) == 1, f"gabarit : marqueur {marqueur} attendu une fois"
+        gabarit = gabarit.replace(marqueur, contenu)
     sortie.parent.mkdir(parents=True, exist_ok=True)
-    sortie.write_text(gabarit.replace(MARQUEUR, blob), encoding="utf-8")
+    sortie.write_text(gabarit, encoding="utf-8")
     return {"zones": len(data.get("zones", [])), "datasets": len(data.get("datasets", [])),
             "corpus": len(data.get("corpus", [])), "modeles": len(data.get("modeles", [])),
             "sources_externes": len(data.get("veille", {}).get("sources", [])), "octets": sortie.stat().st_size}
