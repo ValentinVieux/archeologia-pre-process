@@ -7,12 +7,16 @@ fermeture morphologique a d croissant. Etages de sortie (banc de perforation sur
 anneaux fermes, IoU 0,998 a ponts <= 10 %) : part_ponts <= 10 % = auto ; 10-30 % =
 a_verifier ; sinon / infermable / aire hors bornes = a_arbitrer (humain).
 
-Usage : python toolsermer_lignes_emprises.py <lignes.gpkg> <sortie.gpkg>
+CRS : celui de la 1re couche, PROJETÉ en mètres exigé (L93 en France, CRS natif
+à l'étranger, règle 2026-11-16) ; les autres couches y sont reprojetées.
+
+Usage : python tools/fermer_lignes_emprises.py <lignes.gpkg> <sortie.gpkg>
         [--couches enclos enceinte] [--aire-min 50] [--aire-max 25000]
 """
 import collections
 import glob
 import sys
+from pathlib import Path
 
 import geopandas as gpd
 from shapely import make_valid
@@ -20,6 +24,8 @@ from shapely.geometry import Polygon
 from shapely.ops import polygonize, unary_union
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from slice_zone import exiger_crs_metrique  # noqa: E402
 
 
 def polygones_de(geom):
@@ -140,9 +146,11 @@ def main():
     a = ap.parse_args()
 
     autos, a_verifier, arbitrage = [], [], []
-    multi_cellules = 0
+    multi_cellules, crs = 0, None
     for couche in a.couches:
-        g = gpd.read_file(a.gpkg, layer=couche).to_crs(2154)
+        g = gpd.read_file(a.gpkg, layer=couche)
+        crs = crs or exiger_crs_metrique(g.crs, f"{a.gpkg}:{couche}")
+        g = g.to_crs(crs)
         for i, r in g.iterrows():
             if r.geometry is None or r.geometry.is_empty:
                 continue
@@ -171,9 +179,9 @@ def main():
                 arbitrage.append({"couche": couche, "fid_source": i,
                                   "raison": f"ponts {part_ponts:.0%} du perimetre",
                                   "longueur_m": round(r.geometry.length), "geometry": r.geometry})
-    gpd.GeoDataFrame(autos, crs=2154).to_file(a.sortie, layer="emprises_fermees_auto", driver="GPKG")
-    gpd.GeoDataFrame(a_verifier, crs=2154).to_file(a.sortie, layer="fermees_a_verifier", driver="GPKG")
-    gpd.GeoDataFrame(arbitrage, crs=2154).to_file(a.sortie, layer="a_arbitrer", driver="GPKG")
+    for couche, lignes in (("emprises_fermees_auto", autos), ("fermees_a_verifier", a_verifier), ("a_arbitrer", arbitrage)):
+        if lignes:  # étage vide = couche absente (GeoDataFrame([]) sans géométrie plantait)
+            gpd.GeoDataFrame(lignes, crs=crs).to_file(a.sortie, layer=couche, driver="GPKG")
     print(f"AUTO (ponts <= 10 %) : {len(autos)} | A VERIFIER (10-30 %) : {len(a_verifier)} "
           f"| ARBITRAGE : {len(arbitrage)} | multi-cellules unifiees : {multi_cellules}")
     print(f"raisons arbitrage : {dict(collections.Counter(x['raison'].split(' ')[0] for x in arbitrage))}")

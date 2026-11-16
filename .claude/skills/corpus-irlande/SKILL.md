@@ -38,7 +38,14 @@ nouveau secteur (objectif dans le tracker).
   livre des GeoTIFF sans CRS, estampillés ITM d'office) ; garde-fous intégrés aux outils.
 
 ## Étape 2 — Mosaïque unique + vérification
-- `mosaique_mnt` vers `dalles\mnt_<secteur>_mosaique\` — **verdict CONFORME obligatoire**
+- **CRS (règle 2026-11-16)** : un NOUVEAU secteur reste en **ITM EPSG:2157 natif** de bout
+  en bout (mosaïque, LD, points recalés, propositions, `_annotations_vN.gpkg`, découpe) —
+  plus de L93 (déforme de +8,8 m/km et tourne de 8° à Sligo ; la reprojection lisse le
+  micro-relief) ; pas de `telecharger_dalles_gsi --epsg2154`. **Exception historique** : les
+  9 secteurs `irlande/ie_*` déjà déposés (GPKG en EPSG:2154, corpus enclos_ie / enclos_fr /
+  graduel, splits gelés) restent en L93 et ne se refont pas ; un corpus peut mélanger les
+  deux (seul le GSD doit être homogène). Étendre un secteur historique = rester dans SON CRS.
+- `mosaique_mnt --crs 2157` vers `dalles\mnt_<secteur>_mosaique\` — **verdict CONFORME obligatoire**
   avant de donner la main. **JAMAIS de reprojection dalle par dalle, jamais de mosaïque
   géante** : les secteurs épars sont déjà découpés en sous-groupes ≤ 60 dalles au tracker.
 

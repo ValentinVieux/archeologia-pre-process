@@ -6,8 +6,11 @@ des seuils, règle 2026-08-31). Sorties dans <out> :
 
   detections.json  — détections en coordonnées PIXEL par tuile (consommé par
                      tools/review_detections, l'app locale de revue humaine)
-  detections.gpkg  — mêmes détections géoréférencées EPSG:2154 (couche `detections`,
-                     géométrie = contour du masque prédit, ou bbox en détection)
+  detections.gpkg  — mêmes détections géoréférencées dans le CRS de chaque dataset
+                     (`grille.crs` du manifest : L93 en France, CRS natif projeté à
+                     l'étranger, règle 2026-11-16) ; couche `detections` si le corpus n'a
+                     qu'un CRS, sinon une couche `detections_<EPSG>` par CRS (une couche
+                     GPKG n'a qu'un CRS) ; géométrie = contour du masque prédit, ou bbox
   resume.json      — provenance (poids, seuils, plancher) + comptes par split/classe
 
 Géoréférencement : nom de tuile <dataset>_rRRRR_cCCCC.png + grille du manifest
@@ -29,6 +32,9 @@ from datetime import datetime
 
 import numpy as np
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from slice_zone import exiger_crs_metrique  # noqa: E402
 
 RE_TUILE = re.compile(r"_r(\d+)_c(\d+)\.png$")
 
@@ -77,15 +83,32 @@ def grille_dataset(dossier_manifests, dataset, cache={}):
         with open(chemin, encoding="utf-8") as f:
             man = yaml.safe_load(f)
         g = man["grille"]
+        crs = exiger_crs_metrique(g["crs"], f"manifest {chemin}")
         cache[dataset] = (g["origine"][0], g["origine"][1],
-                         g["gsd_m_px"][0], g["gsd_m_px"][1], g["tuile_px"])
+                         g["gsd_m_px"][0], g["gsd_m_px"][1], g["tuile_px"], crs.to_string())
     return cache[dataset]
 
 
-def px_vers_l93(pts, grille, row, col):
-    ox, oy, gx, gy, tuile = grille
+def px_vers_terrain(pts, grille, row, col):
+    ox, oy, gx, gy, tuile, _ = grille
     x0, y0 = ox + col * tuile * gx, oy - row * tuile * gy
     return [(x0 + x * gx, y0 - y * gy) for x, y in pts]
+
+
+def ecrire_gpkg(lignes, chemin):
+    """Une couche par CRS : `detections` si un seul, `detections_<EPSG>` sinon -> noms des couches."""
+    import geopandas as gpd
+    from shapely.geometry import Polygon
+    par_crs = {}
+    for l in lignes:
+        par_crs.setdefault(l["crs"], []).append(l)
+    couches = []
+    for crs, ls in sorted(par_crs.items()):
+        nom = "detections" if len(par_crs) == 1 else "detections_" + crs.split(":")[-1]
+        gpd.GeoDataFrame([{k: v for k, v in l.items() if k not in ("coords", "crs")} for l in ls],
+                         geometry=[Polygon(l["coords"]) for l in ls], crs=crs).to_file(chemin, layer=nom)
+        couches.append(nom)
+    return couches
 
 
 def main():
@@ -183,8 +206,8 @@ def main():
                                         "gt_apparie", "iou_gt")},
                                     "split": split, "zone": info.get("zone", ""),
                                     "dataset": info.get("dataset", ds_defaut),
-                                    "tuile": info["file_name"],
-                                    "coords": px_vers_l93(poly, grille, row, col)})
+                                    "tuile": info["file_name"], "crs": grille[5],
+                                    "coords": px_vers_terrain(poly, grille, row, col)})
                 compte["detections"] += 1
                 compte["retenues"] += det["retenu"]
             if dets:
@@ -209,12 +232,7 @@ def main():
     with open(os.path.join(args.out, "detections.json"), "w", encoding="utf-8") as f:
         json.dump({"_meta": meta, "tuiles": tuiles}, f, ensure_ascii=False)
 
-    import geopandas as gpd
-    from shapely.geometry import Polygon
-    gdf = gpd.GeoDataFrame(
-        [{k: v for k, v in l.items() if k != "coords"} for l in lignes_gpkg],
-        geometry=[Polygon(l["coords"]) for l in lignes_gpkg], crs="EPSG:2154")
-    gdf.to_file(os.path.join(args.out, "detections.gpkg"), layer="detections")
+    ecrire_gpkg(lignes_gpkg, os.path.join(args.out, "detections.gpkg"))
 
     par = {}
     for l in lignes_gpkg:

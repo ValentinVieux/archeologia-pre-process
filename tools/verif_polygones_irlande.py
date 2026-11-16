@@ -2,7 +2,8 @@
 
 Vérifie un GPKG produit par proposer_polygones_irlande.py contre sa couche de
 points d'entrée : compte (une proposition par point, ni plus ni moins), CRS
-EPSG:2154, géométries valides SANS TROU (post-traitement acté), chaque point à
+PROJETÉ en mètres (secteurs historiques en EPSG:2154, nouveaux secteurs en ITM EPSG:2157 natif,
+règle 2026-11-16), géométries valides SANS TROU (post-traitement acté), chaque point à
 l'intérieur (ou à moins de 5 m) de son polygone, champs requis présents, aires
 dans le gabarit [50 m², 20 000 m²]. Ne modifie RIEN. Verdict final : CONFORME
 ou liste des écarts.
@@ -30,9 +31,10 @@ def main():
     pts = gpd.read_file(a.points, layer=a.couche_points)
     props = gpd.read_file(a.propositions, layer="propositions")
 
-    if props.crs is None or props.crs.to_epsg() != 2154:
-        ecarts.append(f"CRS = {props.crs}, attendu EPSG:2154")
-    if pts.crs != props.crs:
+    if props.crs is None or not props.crs.is_projected or any(
+            ax.unit_name not in ("metre", "meter") for ax in props.crs.axis_info):
+        ecarts.append(f"CRS = {props.crs}, attendu un CRS projeté en mètres (2154 historique, 2157 ITM)")
+    elif pts.crs != props.crs:
         pts = pts.to_crs(props.crs)
 
     manquants = CHAMPS - set(props.columns)
@@ -76,7 +78,7 @@ def main():
             print("  -", e)
         sys.exit(1)
     print(f"vérification propositions : CONFORME — {len(props)} polygones, "
-          f"{int(props.a_verifier.sum())} drapeaux a_verifier, CRS 2154, zéro trou")
+          f"{int(props.a_verifier.sum())} drapeaux a_verifier, CRS {props.crs.to_string()}, zéro trou")
 
 
 if __name__ == "__main__":

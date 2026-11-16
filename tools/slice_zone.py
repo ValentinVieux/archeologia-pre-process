@@ -305,6 +305,17 @@ def chemin_sur_drive(chemin):
     return len(morceaux) >= 2 and morceaux[1] == "g$"
 
 
+def exiger_crs_metrique(crs, nom):
+    """Règle 2026-11-16 : L93 en France, système PROJETÉ officiel du pays ailleurs, jamais de
+    degrés. Refuse (sys.exit) un CRS absent, géographique ou non métrique ; rend le pyproj.CRS."""
+    from pyproj import CRS as PCRS
+    c = PCRS.from_user_input(crs) if crs is not None else None
+    if c is None or not c.is_projected or any(ax.unit_name not in ("metre", "meter") for ax in c.axis_info):
+        sys.exit(f"{nom} : CRS {c.name if c else None} refusé — un CRS PROJETÉ en mètres est exigé "
+                 "(L93 en France, grille nationale à l'étranger, jamais de degrés)")
+    return c
+
+
 def _refuser_drive(chemin, nom):
     if chemin_sur_drive(chemin):
         sys.exit(f"{nom} est sur G: — staging local d'abord (règle Drive, cf. CLAUDE.md)")
@@ -386,6 +397,7 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
             if not cfg["assign_crs"]:
                 sys.exit("raster sans CRS : renseigner assign_crs dans la config")
             crs_raster = CRS.from_user_input(cfg["assign_crs"])
+        exiger_crs_metrique(crs_raster, f"raster {cfg['raster']}")  # buffer_m et blocs de 2 km en mètres
         if src.dtypes[0] != "uint8":
             sys.exit(f"raster {src.dtypes[0]} : un indice 8 bits (Byte) est attendu — "
                      "les MNT bruts ne sont pas des images d'entraînement")

@@ -35,6 +35,14 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
   refusent G:), **sur D:, jamais sur C:** (plus de place, règle 2026-10-26 ; `datasets\` est
   une jonction vers `D:\training-models\datasets`, cf. CLAUDE.md) ; vérifier le nom réel du
   VRT (souvent `tif\index*.vrt`).
+- **CRS (règle 2026-11-16, CLAUDE.md § Entraînement « CRS des données »)** : France =
+  EPSG:2154 ; zone étrangère = le CRS PROJETÉ métrique natif du pays (ITM 2157, BNG 27700,
+  UTM national…) pour le MNT, le LD, le GPKG d'entités (`crs:` de `vecteurs_<zone>.yaml`) et
+  la découpe — **jamais de reprojection en L93** (`mosaique_mnt --crs <natif>`, pas de
+  `--l93` / `--epsg2154`), jamais de degrés (slice_zone refuse). Ce qui doit être homogène
+  dans le corpus, c'est le GSD au sol, pas le CRS. Nommage du GPKG : `_entites_l93` en
+  France ; à l'étranger, suffixe du CRS natif (ex. `<zone>_entites_itm_v1.gpkg`).
+  Exception historique : les 9 zones `irlande/ie_*` existantes restent en L93 (splits gelés).
 - **Contrôle d'alignement OBLIGATOIRE du raster** (leçon 2026-09-06) : tout LD livré en
   images (payload Roboflow, dalles JPEG/TIF d'un archéologue) ou régénéré passe
   `tools\verif_alignement_ld.py <reference> <raster>` contre une référence indépendante

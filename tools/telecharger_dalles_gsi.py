@@ -158,8 +158,9 @@ def main():
     ap.add_argument("--liste", action="store_true", help="lister les dalles de la couche et sortir")
     ap.add_argument("--out", default=None, help="dossier de sortie (défaut : dalles/<couche>/)")
     ap.add_argument("--epsg2154", action="store_true",
-                    help="produire aussi une copie Lambert-93 dans <out>/epsg2154/ (canevas et corpus français ; "
-                         "inutile pour le plugin, qui accepte l'EPSG:2157 natif depuis le 2026-10-31)")
+                    help="produire aussi une copie Lambert-93 dans <out>/epsg2154/ — EXISTANT seulement (secteurs "
+                         "irlandais historiques en L93) : un NOUVEAU secteur reste en ITM EPSG:2157 natif "
+                         "(règle 2026-11-16) ; inutile pour le plugin, qui accepte l'EPSG:2157 depuis le 2026-10-31")
     ap.add_argument("--index", default=INDEX)
     a = ap.parse_args()
 

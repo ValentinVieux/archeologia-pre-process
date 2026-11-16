@@ -95,7 +95,9 @@ chablis) ; ranger dans `raw/docs/` de la zone, pas dans le repo.
 
 ## Dépôt (au « c'est bon » de l'utilisateur)
 
-1. Staging local `<zone>_entites_l93_v3.gpkg`, EPSG:2154 : couches revues avec
+1. Staging local `<zone>_entites_l93_v3.gpkg`, EPSG:2154 en France (zone étrangère : CRS
+   projeté natif de la revue, suffixe du CRS dans le nom — `deposer_revue_zone` sort dans le
+   CRS de la 1re couche revue, règle 2026-11-16) : couches revues avec
    `decision_humaine` ∈ {inchangé, modifié, ajouté} (par `uid` contre la v2, bbox
    contre bbox ; ajouts `revue:<fid>`) et `geom_origine` ; supprimés dans
    `<classe>_supprimees` (jamais dans une couche d'entraînement) ; `<classe>_sam`

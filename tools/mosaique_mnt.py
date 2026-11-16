@@ -1,4 +1,8 @@
-"""Mosaïque un dossier de dalles MNT téléchargées en UN GeoTIFF EPSG:2154 (passe unique).
+"""Mosaïque un dossier de dalles MNT téléchargées en UN GeoTIFF (passe unique), EPSG:2154 par défaut.
+
+CRS (règle 2026-11-16) : L93 (défaut) pour la France et l'existant ; pour une NOUVELLE zone
+étrangère, `--crs` = le CRS projeté natif des dalles (ex. 2157 ITM, 27700 BNG) — on ne
+reprojette plus en L93 hors de France. CRS géographique (degrés) refusé.
 
 Pourquoi : reprojeter les dalles une par une avec une emprise commune (batch QGIS,
 veille Irlande 2026-08) donne N rasters portant chacun le canevas union de la zone
@@ -6,7 +10,7 @@ veille Irlande 2026-08) donne N rasters portant chacun le canevas union de la zo
 unique gdalwarp -tap produit une seule mosaïque sur grille propre, sans joints.
 Ne JAMAIS reprojeter dalle par dalle : toujours passer par ce script.
 
-Usage : python tools\\mosaique_mnt.py <dossier_dalles> <sortie.tif> [--tr 1.0]
+Usage : python tools\\mosaique_mnt.py <dossier_dalles> <sortie.tif> [--tr 1.0] [--crs 2154]
 
 La sortie va dans un dossier ne contenant QUE la mosaïque (c'est lui qu'on pointe
 en mode « MNT existant » du plugin). Le NoData doit être tagué dans les dalles
@@ -29,17 +33,23 @@ def main() -> None:
     p.add_argument("dossier", type=Path, help="dossier des dalles téléchargées (.tif/.asc)")
     p.add_argument("sortie", type=Path, help="GeoTIFF mosaïque à produire")
     p.add_argument("--tr", type=float, default=1.0, help="résolution cible en m (défaut 1)")
+    p.add_argument("--crs", type=int, default=2154,
+                   help="code EPSG de la sortie, projeté métrique (défaut 2154 = France ; zone étrangère : "
+                        "son CRS natif, ex. 2157)")
     p.add_argument("--mono", action="store_true",
                    help="warp mono-thread : gdalwarp -multi corrompt son tas (0xC0000374) "
                         "sur les gros lots (mesuré 3x sur 411 dalles, 2026-09-03) — plus "
                         "lent mais stable ; à utiliser au-delà de ~300 dalles")
     a = p.parse_args()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from slice_zone import exiger_crs_metrique
+    exiger_crs_metrique(a.crs, "--crs")
 
     dalles = sorted(a.dossier.glob("*.tif")) + sorted(a.dossier.glob("*.asc"))
     if not dalles:
         sys.exit(f"aucune dalle .tif/.asc dans {a.dossier}")
     # une dalle sans CRS ferait "reprojeter" gdalwarp sans transformation (mosaïque
-    # étiquetée 2154 avec des coordonnées natives fausses, Kerry 2026-08-06) et un
+    # étiquetée L93 avec des coordonnées natives fausses, Kerry 2026-08-06) et un
     # CRS sans code EPSG (LOCAL_CS Galway 2026-08-07) fait échouer gdalwarp : refus net.
     import rasterio
     def _crs_ko(d):
@@ -57,7 +67,7 @@ def main() -> None:
     optfile = a.sortie.with_suffix(".sources.txt")
     optfile.write_text("\n".join(f'"{d}"' for d in dalles), encoding="utf-8")
     subprocess.run(
-        [gdal_exe("gdalwarp"), "-overwrite", "-t_srs", "EPSG:2154",
+        [gdal_exe("gdalwarp"), "-overwrite", "-t_srs", f"EPSG:{a.crs}",
          "-tr", str(a.tr), str(a.tr), "-tap", "-r", "bilinear",
          *([] if a.mono else ["-multi", "-wo", "NUM_THREADS=ALL_CPUS"]),
          "-co", "COMPRESS=DEFLATE", "-co", "TILED=YES", "-co", "BIGTIFF=IF_SAFER",
@@ -72,11 +82,12 @@ def main() -> None:
         check=True, capture_output=True, text=True).stdout)
     gt = info["geoTransform"]
     assert abs(gt[1] - a.tr) < 1e-9 and abs(gt[5] + a.tr) < 1e-9, f"résolution {gt[1]}"
-    assert '"EPSG",2154' in info["coordinateSystem"]["wkt"].replace(" ", ""), "CRS != 2154"
+    with rasterio.open(a.sortie) as r:
+        assert r.crs is not None and r.crs.to_epsg() == a.crs, f"CRS {r.crs} != EPSG:{a.crs}"
     nodata = info["bands"][0].get("noDataValue")
     assert nodata is not None, "NoData absent de la sortie (taguer les sources ?)"
     print(f"CONFORME — {info['size'][0]}x{info['size'][1]} px, {a.tr} m/px, "
-          f"EPSG:2154, NoData {nodata}")
+          f"EPSG:{a.crs}, NoData {nodata}")
 
 
 if __name__ == "__main__":

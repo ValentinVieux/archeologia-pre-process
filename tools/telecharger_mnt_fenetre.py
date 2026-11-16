@@ -4,7 +4,9 @@ But : vignettes de tumulus de plusieurs pays pour la galerie, puis secteurs
 d'entraînement. Une emprise (dans n'importe quel CRS) -> UN GeoTIFF float32 compressé,
 NoData estampillé, CRS estampillé (jamais absent), dans le CRS NATIF du service et sur
 sa grille native (emprise élargie au pixel entier) ; `--l93` reprojette en EPSG:2154 à
-`--res` m en une seule passe bilinéaire (grille alignée, comme tools/mosaique_mnt.py).
+`--res` m en une seule passe bilinéaire (grille alignée, comme tools/mosaique_mnt.py) —
+France et existant seulement : une NOUVELLE zone étrangère reste dans le CRS natif (règle
+2026-11-16 ; L93 déforme hors de France et le rééchantillonnage lisse le micro-relief).
 
 Backends (--pays) et accès (vérifiés le 2026-10-29) :
   fr     IGN MNT LiDAR HD 0,5 m, WMS-R GetMap image/geotiff (couche
@@ -600,7 +602,8 @@ def main(argv=None) -> int:
     p.add_argument("--pays", required=True, choices=sorted(BACKENDS), help="backend (cf. liste ci-dessus)")
     p.add_argument("--emprise", required=True, nargs=4, type=float, metavar=("XMIN", "YMIN", "XMAX", "YMAX"))
     p.add_argument("--crs", required=True, help="CRS de l'emprise (code EPSG : 4326, 2154, EPSG:27700...)")
-    p.add_argument("--l93", action="store_true", help="reprojeter en EPSG:2154 (bilinéaire, une passe)")
+    p.add_argument("--l93", action="store_true", help="reprojeter en EPSG:2154 (bilinéaire, une passe) — France et existant "
+                   "seulement : une NOUVELLE zone étrangère reste dans son CRS natif (règle 2026-11-16)")
     p.add_argument("--res", type=float, default=1.0, help="résolution de la sortie --l93 en m (défaut 1)")
     p.add_argument("--max-km2", type=float, default=25.0, help="refus au-delà (défaut 25 km²)")
     p.add_argument("--min-valide", type=float, default=0.99,

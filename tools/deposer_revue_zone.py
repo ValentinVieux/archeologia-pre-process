@@ -11,8 +11,9 @@ référence non retrouvées vont dans `<c>_supprimees` (motif `supprime_qgis`), 
 éventuelle couche `<c>_doublons` de la revue (motif `doublon`) — jamais dans une couche d'entraînement.
 Les fid du livrable sont réattribués 1..N : les couches --sam sont recopiées avec `fid_source`
 REMAPPÉ sur ces nouveaux fid (polygones sans boîte écartés et comptés). --copier <gpkg>:<couche>
-recopie une couche d'un autre GPKG. Schémas préservés (un entier à NULL reste entier), sortie
-EPSG:2154, refus d'écraser, refus de G:, couches de la revue non reprises listées.
+recopie une couche d'un autre GPKG. Schémas préservés (un entier à NULL reste entier), sortie dans le
+CRS de la 1re couche revue (projeté métrique exigé : L93 en France, grille nationale à l'étranger,
+règle 2026-11-16 ; les autres couches y sont reprojetées), refus d'écraser, refus de G:, couches de la revue non reprises listées.
 
     .venv/Scripts/python.exe tools/deposer_revue_zone.py <gpkg_revue> <sortie_v3.gpkg>
         --couches c1 c2=ref2 [--reference <gpkg_v2>] [--sam c1_sam] [--copier <gpkg>:<couche> ...]
@@ -27,9 +28,8 @@ import pyogrio
 from shapely.geometry import box
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from slice_zone import _refuser_drive  # noqa: E402
+from slice_zone import _refuser_drive, exiger_crs_metrique  # noqa: E402
 
-EPSG = 2154
 TOL = 0.01  # m, égalité de bounds
 IOU_MIN = 0.5
 
@@ -52,13 +52,13 @@ def parser_couche(spec, couches_ref, reference_donnee):
     return c, (c if c in couches_ref else None)
 
 
-def lire(gpkg, couche, nom, fid_as_index=False):
-    """Couche en EPSG:2154, entiers à NULL recastés (pyogrio les lit en float64)."""
+def lire(gpkg, couche, nom, crs, fid_as_index=False):
+    """Couche dans `crs`, entiers à NULL recastés (pyogrio les lit en float64)."""
     g = pyogrio.read_dataframe(gpkg, layer=couche, fid_as_index=fid_as_index)
     if g.crs is None:
         sys.exit(f"{nom} : CRS absent")
-    if g.crs.to_epsg() != EPSG:
-        g = g.to_crs(EPSG)
+    if g.crs != crs:
+        g = g.to_crs(crs)
     info = pyogrio.read_info(gpkg, layer=couche)
     for col, dt in zip(info["fields"], info["dtypes"]):
         dt = str(dt)
@@ -166,10 +166,11 @@ def main():
         if spec.rpartition(":")[2] in couches_revue:
             sys.exit(f"{spec} : la couche existe aussi dans la revue — la passer en --couches, pas en --copier")
 
+    crs = exiger_crs_metrique(pyogrio.read_info(a.gpkg_revue, layer=couches[0][0])["crs"], f"{couches[0][0]} (revue)")
     bilan, remaps, reprises = [], {}, set()
     for c, cr in couches:
-        revue = lire(a.gpkg_revue, c, f"{c} (revue)", fid_as_index=True)
-        ref = lire(a.reference, cr, f"{cr} (référence)", fid_as_index=True) if cr else None
+        revue = lire(a.gpkg_revue, c, f"{c} (revue)", crs, fid_as_index=True)
+        ref = lire(a.reference, cr, f"{cr} (référence)", crs, fid_as_index=True) if cr else None
         decision, uid, origine, supprimes = apparier(revue, ref)
         remaps[c] = {f: i + 1 for i, f in enumerate(revue.index)}  # fid revue -> fid livrable (couche neuve)
         sortie = revue.reset_index(drop=True)
@@ -182,7 +183,7 @@ def main():
         ligne = f"{c}: {len(sortie)} (inchangé {n['inchangé']}, modifié {n['modifié']}, ajouté {n['ajouté']})" + (f" [référence {cr}]" if cr else " [sans référence]")
         morceaux, d = [], None
         if f"{c}_doublons" in couches_revue:
-            d = lire(a.gpkg_revue, f"{c}_doublons", f"{c}_doublons")
+            d = lire(a.gpkg_revue, f"{c}_doublons", f"{c}_doublons", crs)
             d["decision_humaine"], d["motif"] = "supprimé", "doublon"
             reprises.add(f"{c}_doublons")
             if ref is not None and "uid" in d.columns and "uid" in ref.columns:
@@ -196,7 +197,7 @@ def main():
         if d is not None:
             morceaux.append(d)
         if morceaux:
-            s = gpd.GeoDataFrame(pd.concat(morceaux, ignore_index=True), crs=f"EPSG:{EPSG}")
+            s = gpd.GeoDataFrame(pd.concat(morceaux, ignore_index=True), crs=crs)
             s.to_file(out, layer=f"{c}_supprimees", driver="GPKG")
             ligne += f" ; {len(s)} -> {c}_supprimees ({', '.join(f'{v} {k}' for k, v in s['motif'].value_counts().items())})"
         bilan.append(ligne)
@@ -204,7 +205,7 @@ def main():
         base = c[:-4] if c.endswith("_sam") else c
         if base not in remaps:
             sys.exit(f"{c} : sa couche de boîtes {base} doit être dans --couches")
-        g = lire(a.gpkg_revue, c, c)
+        g = lire(a.gpkg_revue, c, c, crs)
         cible = [None if vide(f) else remaps[base].get(int(f)) for f in g["fid_source"]]
         garde = [t is not None for t in cible]
         ecartes = [None if vide(f) else int(f) for f, k in zip(g["fid_source"], garde) if not k]
@@ -216,10 +217,10 @@ def main():
                      + (f" ; {len(ecartes)} polygones ÉCARTÉS sans boîte (fid_source revue {ecartes[:10]})" if ecartes else ""))
     for spec in a.copier:
         gp, _, c = spec.rpartition(":")
-        g = lire(gp, c, spec)
+        g = lire(gp, c, spec, crs)
         g.to_file(out, layer=c, driver="GPKG")
         bilan.append(f"{c}: {len(g)} recopiée de {gp} (schéma préservé)")
-    print(f"écrit {out} (EPSG:{EPSG})")
+    print(f"écrit {out} ({crs.to_string()})")
     for b in bilan:
         print("  " + b)
     oubliees = sorted(couches_revue - reprises)

@@ -142,6 +142,20 @@ def main():
         code, log = run(VERIF, *args(revue2, out2), "--marge", "3")
         assert code == 1 and "mal remappés" in log, log
         assert run(PROD, *args(revue2, out2))[0] != 0  # refus d'écraser
+
+        # CRS natif étranger (règle 2026-11-16) : revue + référence en ITM -> livrable en ITM, CONFORME ; 4326 refusé
+        for epsg, ok in ((2157, True), (4326, False)):
+            rv, rf, o = tmp / f"rv{epsg}.gpkg", tmp / f"rf{epsg}.gpkg", tmp / f"o{epsg}.gpkg"
+            x, y, w = (600000, 700000, 20.0) if ok else (-8.4, 54.2, 0.0002)
+            gpd.GeoDataFrame(geometry=[b(x, y, w, w)], crs=f"EPSG:{epsg}").to_file(rf, layer="enc", driver="GPKG")
+            gpd.GeoDataFrame(geometry=[b(x, y, w, w), b(x + 10 * w, y, w, w)], crs=f"EPSG:{epsg}").to_file(rv, layer="enc", driver="GPKG")
+            code, log = run(PROD, rv, o, "--couches", "enc", "--reference", rf)
+            if not ok:
+                assert code != 0 and "PROJETÉ" in log and not o.exists(), log
+                continue
+            assert code == 0 and pyogrio.read_info(o, layer="enc")["crs"] == "EPSG:2157", log
+            code, log = run(VERIF, rv, o, "--couches", "enc", "--reference", rf)
+            assert code == 0 and "CONFORME" in log, log
         print("OK test_deposer_revue_zone")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

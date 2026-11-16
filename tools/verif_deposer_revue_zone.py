@@ -1,6 +1,7 @@
 """Contrôleur indépendant (SANS GPU) de tools/deposer_revue_zone.py — mêmes arguments, plus --marge.
 
-Recalcule depuis les FICHIERS : couches présentes = attendues, EPSG:2154 partout ; chaque couche
+Recalcule depuis les FICHIERS : couches présentes = attendues, partout le CRS de la 1re couche revue, PROJETÉ
+en mètres (règle 2026-11-16 : L93 en France, grille nationale à l'étranger) ; chaque couche
 revue = mêmes géométries que la revue DANS LE MÊME ORDRE (fid livrable i = i-ème entité de la revue),
 schéma attributaire de la revue préservé (+ uid/decision_humaine/geom_origine) ; `decision_humaine`
 valide, `uid` non vide et unique ; `geom_origine` présente ssi inchangé/modifié et ÉGALE à une
@@ -46,9 +47,14 @@ def iou_boites(a, b):
     return ba.intersection(bb).area / u if u else 0.0
 
 
+CRS_ATTENDU = None  # fixé dans main() : CRS de la 1re couche revue
+
+
 def crs_ok(df, nom, pb):
-    if df.crs is None or df.crs.to_epsg() != 2154:
-        pb.append(f"{nom} : CRS {df.crs} ≠ EPSG:2154")
+    if df.crs is None or df.crs != CRS_ATTENDU:
+        pb.append(f"{nom} : CRS {df.crs} ≠ revue {CRS_ATTENDU}")
+    elif not df.crs.is_projected or any(ax.unit_name not in ("metre", "meter") for ax in df.crs.axis_info):
+        pb.append(f"{nom} : CRS {df.crs.name} non projeté en mètres")
 
 
 def schema(gpkg, couche):
@@ -73,6 +79,7 @@ def main():
     ap.add_argument("--copier", nargs="*", default=[], metavar="GPKG:COUCHE")
     ap.add_argument("--marge", type=float, default=0.0, help="marge (m par côté) du producteur SAM, tolérance de tenue dans la boîte")
     a = ap.parse_args()
+    global CRS_ATTENDU
     pb = []
     presentes = {n for n, _ in pyogrio.list_layers(a.sortie)}
     couches_revue = {n for n, _ in pyogrio.list_layers(a.gpkg_revue)}
@@ -83,6 +90,7 @@ def main():
         if faux:
             pb.append(f"{s} : couche de référence introuvable dans {sorted(couches_ref)}")
         couches.append((c, cr))
+    CRS_ATTENDU = pyogrio.read_dataframe(a.gpkg_revue, layer=couches[0][0], max_features=1).crs
     attendues = {c for c, _ in couches} | set(a.sam) | {s.rpartition(":")[2] for s in a.copier}
     remaps = {}
 
