@@ -778,7 +778,7 @@ def assembler(zinfo: dict, gp: dict, rs: dict, pl: dict, mt: dict, racines: dict
         canon = [g_ for g_ in gpkgs if g_["nommage_canonique"] and "_entites_" in g_["fichier"]]
         if len(canon) > 1: ecarts.append("plusieurs versions canoniques de GPKG d'entités sans indication de la version courante : " + ", ".join(g_["fichier"] for g_ in canon))
         if [g_ for g_ in gpkgs if not g_["nommage_canonique"]]: ecarts.append("GPKG hors nommage <zone>_entites_l93_vN : " + ", ".join(g_["fichier"] for g_ in gpkgs if not g_["nommage_canonique"]))
-        if not man.get("roboflow_tags"): ecarts.append("manifest sans roboflow.tags")
+        # ponytail: plus de contrôle roboflow.tags — Roboflow retiré de la chaîne (décision 2026-11-16), les tags restent lus pour mémoire
         raw_present = bool(raw1); raw_vecteurs = any(any(e in (".shp", ".gpkg") for e in v["ext"]) for v in raw1.values()); raw_mnt = any("MNT" in k1 for k1 in raw1)
         gpkg_entites = any(g_["nommage_canonique"] or g_["couches"] for g_ in gpkgs)
         etapes = {"raw_livre": raw_present, "raw_vecteurs": raw_vecteurs, "raw_mnt_ou_indices": raw_mnt, "gpkg_entites": gpkg_entites, "gpkg_revu": any(c.get("revue_humaine") for g_ in gpkgs for c in g_["couches"]),
