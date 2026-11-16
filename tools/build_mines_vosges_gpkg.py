@@ -35,6 +35,11 @@ TABLES = {  # couche -> (fichier livré, feuille)
     "installations_surface": ("Données_InstallationsSurface.xls", "Feuil1"),  # Feuil3 = liste de colonnes
 }
 EMPRISE = (6.3, 47.4, 8.4, 49.2)  # lon/lat min-max, Vosges + Alsace
+# Corrections SUPPOSÉES de lignes écartées, à juger par l'utilisateur : couche `hypotheses` à part, la ligne
+# reste écartée de sa couche tant qu'il n'a pas tranché. (couche, n° de ligne Excel) -> (Y_Moyen_M supposé, motif)
+HYPOTHESES = {
+    ("sous_sites", 6): (2381339.12, "Y livré 2181339.12 (Suisse) : faute de frappe supposée 2181 -> 2381"),
+}
 VERS_L93 = {e: Transformer.from_crs(e, 2154, always_xy=True) for e in (27571, 27572)}
 VERS_WGS = {e: Transformer.from_crs(e, 4326, always_xy=True) for e in (27571, 27572)}
 
@@ -95,10 +100,18 @@ def main() -> None:
     a = ap.parse_args()
     if a.sortie.exists():
         sys.exit(f"refus : {a.sortie} existe déjà")
-    ecartees = []
+    ecartees, hypos = [], []
     with tempfile.TemporaryDirectory() as t:
         for couche, (fichier, feuille) in TABLES.items():
             df = lire(a.raw / fichier, feuille, Path(t))
+            for (c, ligne), (y_suppose, motif) in HYPOTHESES.items():
+                if c == couche:
+                    h = df.loc[[ligne - 2]].copy()
+                    h["Y_Moyen_M"] = str(y_suppose)
+                    gh, eh, _ = convertir(h, couche)
+                    assert len(gh) == 1 and not eh, f"hypothèse {c} ligne {ligne} toujours hors emprise"
+                    gh["ligne"], gh["hypothese"] = ligne, motif
+                    hypos.append(gh)
             g, ecart, sans = convertir(df, couche)
             assert len(g) + len(ecart) + sans == len(df), "comptes incohérents"
             g.to_file(a.sortie, layer=couche, driver="GPKG")
@@ -107,6 +120,9 @@ def main() -> None:
             print(f"{couche:22s} {len(df):5d} lignes : {len(g)} points {par}, {len(ecart)} écartées, {sans} sans coordonnées")
     pd.DataFrame(ecartees, columns=["table", "ligne", "motif", "X_Moyen_M", "Y_Moyen_M"]).pipe(
         lambda d: gpd.GeoDataFrame(d, geometry=[None] * len(d), crs="EPSG:2154")).to_file(a.sortie, layer="ecartees", driver="GPKG")
+    if hypos:
+        gpd.GeoDataFrame(pd.concat(hypos, ignore_index=True), crs="EPSG:2154").to_file(a.sortie, layer="hypotheses", driver="GPKG")
+        print(f"hypotheses             {len(hypos)} point(s) à juger (corrections supposées, hors des couches)")
     for e in ecartees:
         print(f"  écartée : {e['table']} ligne {e['ligne']} — {e['motif']} (X={e['X_Moyen_M']}, Y={e['Y_Moyen_M']})")
     print(f"écrit {a.sortie}")
