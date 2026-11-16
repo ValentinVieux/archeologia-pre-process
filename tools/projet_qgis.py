@@ -1,0 +1,103 @@
+"""Écrit un projet QGIS (.qgs) prêt à ouvrir pour un jugement humain (règle utilisateur 2026-11-16 : toujours
+un projet .qgs, les dalles regroupées en UNE couche).
+
+Usage (Python de QGIS, PAS le venv) :
+    "C:\\Program Files\\QGIS 4.0.3\\bin\\python-qgis.bat" tools\\projet_qgis.py <sortie.qgs>
+        [--dalles <nom>=<dossier|glob> ...]        # dalles raster -> UN VRT (gdalbuildvrt) à côté du projet
+        [--raster <nom>=<fichier> ...]             # raster/VRT déjà fait
+        [--vecteur <nom>=<gpkg>:<couche>[@<champ étiquette>] ...]   # contour rouge sans remplissage, étiquette
+        [--ligne <nom>=<gpkg>:<couche> ...]         # trait jaune épais (limites, axes)
+
+Ordre d'affichage : vecteurs au-dessus, rasters en dessous (le premier --dalles/--raster en haut des rasters).
+Chemins enregistrés RELATIFS au projet. Refus si le .qgs existe. Le VRT est vérifié : nb de sources =
+nb de dalles (gdalbuildvrt saute en silence les dalles incompatibles, cf. CLAUDE.md § Rasters externes).
+"""
+import argparse
+import glob
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from qgis.core import (QgsApplication, QgsFillSymbol, QgsLineSymbol, QgsPalLayerSettings, QgsProject,
+                       QgsRasterLayer, QgsSingleSymbolRenderer, QgsVectorLayer, QgsVectorLayerSimpleLabeling)
+
+
+def paire(s: str):
+    nom, _, val = s.partition("=")
+    if not val:
+        sys.exit(f"attendu nom=valeur : {s}")
+    return nom, val
+
+
+def vrt(nom: str, motif: str, dossier: Path) -> Path:
+    p = Path(motif)
+    fichiers = sorted(glob.glob(str(p / "*.tif"))) if p.is_dir() else sorted(glob.glob(motif))
+    if not fichiers:
+        sys.exit(f"aucune dalle pour {nom} : {motif}")
+    liste = dossier / f"{nom}_dalles.txt"
+    liste.write_text("\n".join(fichiers), encoding="utf-8")
+    sortie = dossier / f"{nom}.vrt"
+    exe = shutil.which("gdalbuildvrt") or r"C:\OSGeo4W\bin\gdalbuildvrt.exe"
+    r = subprocess.run([exe, "-overwrite", "-input_file_list", str(liste), str(sortie)], capture_output=True, text=True)
+    if r.returncode or "Skipping" in r.stdout + r.stderr:
+        sys.exit(f"gdalbuildvrt {nom} : {r.stdout}{r.stderr}")
+    n = sortie.read_text(encoding="utf-8").count("<SourceFilename")
+    assert n == len(fichiers), f"VRT {nom} : {n} sources pour {len(fichiers)} dalles"
+    liste.unlink()
+    print(f"{nom}.vrt : {n} dalles")
+    return sortie
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("sortie", type=Path)
+    ap.add_argument("--dalles", action="append", default=[])
+    ap.add_argument("--raster", action="append", default=[])
+    ap.add_argument("--vecteur", action="append", default=[])
+    ap.add_argument("--ligne", action="append", default=[])
+    a = ap.parse_args()
+    if a.sortie.exists():
+        sys.exit(f"refus : {a.sortie} existe")
+    a.sortie.parent.mkdir(parents=True, exist_ok=True)
+
+    qgs = QgsApplication([], False); qgs.initQgis()
+    pr = QgsProject.instance()
+    pr.setCrs(__import__("qgis.core", fromlist=["QgsCoordinateReferenceSystem"]).QgsCoordinateReferenceSystem("EPSG:2154"))
+    rasters = [(n, vrt(n, m, a.sortie.parent)) for n, m in map(paire, a.dalles)] + [(n, Path(f)) for n, f in map(paire, a.raster)]
+    couches = []
+    for nom, val in map(paire, a.vecteur):
+        src, _, etiq = val.partition("@")
+        gpkg, _, couche = src.rpartition(":")
+        v = QgsVectorLayer(f"{gpkg}|layername={couche}", nom, "ogr")
+        assert v.isValid(), f"couche invalide : {src}"
+        v.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple(
+            {"color": "0,0,0,0", "outline_color": "230,30,30", "outline_width": "0.6"})))
+        if etiq:
+            s = QgsPalLayerSettings(); s.fieldName = etiq; s.isExpression = not v.fields().names().count(etiq)
+            v.setLabeling(QgsVectorLayerSimpleLabeling(s)); v.setLabelsEnabled(True)
+        couches.append(v)
+    for nom, val in map(paire, a.ligne):
+        gpkg, _, couche = val.rpartition(":")
+        v = QgsVectorLayer(f"{gpkg}|layername={couche}", nom, "ogr")
+        assert v.isValid(), f"couche invalide : {val}"
+        v.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"line_color": "255,210,0", "line_width": "0.8"})))
+        couches.append(v)
+    for nom, f in reversed(rasters):
+        r = QgsRasterLayer(str(f), nom)
+        assert r.isValid(), f"raster invalide : {f}"
+        couches.insert(0, r)
+    # chaque ajout passe AU-DESSUS des précédents : rasters d'abord (en bas), vecteurs ensuite (en haut)
+    for c in couches:
+        pr.addMapLayer(c)
+    ordre = [n.name() for n in pr.layerTreeRoot().findLayers()]
+    assert ordre[-1] == couches[0].name() and ordre[0] == couches[-1].name(), f"ordre inattendu : {ordre}"
+    pr.setFilePathStorage = None
+    pr.writeEntry("Paths", "/Absolute", False)  # chemins relatifs au projet
+    assert pr.write(str(a.sortie)), "écriture du projet impossible"
+    print(f"projet : {a.sortie} ({len(couches)} couches)")
+    qgs.exitQgis()
+
+
+if __name__ == "__main__":
+    main()
