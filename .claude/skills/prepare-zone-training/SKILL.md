@@ -112,9 +112,9 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
 
 ## Étape 6 — Dépôt et comptabilité
 - Dépôt vers `model-training/_datasets/<dataset>/` — UN seul emplacement pour tous les
-  datasets découpés (convention 2026-10-28 ; les 5 `lineaires_*_ld_648_v2` encore dans
-  `zones/<zone>/training/datasets/` et les 14 dans `<famille>/<sous>/_datasets/` y
-  seront regroupés par décision utilisateur, jamais en créer de nouveaux ailleurs)
+  datasets découpés (convention 2026-10-28 ; les 19 datasets anciennement rangés en zone
+  ou en famille y ont été regroupés le 2026-11-16, 73 datasets au total, contrôle fichier
+  par fichier — jamais en créer ailleurs)
   (**robocopy /E** — jamais /MIR : il SUPPRIME côté destination, interdit § Stockage
   Drive ; comparer comptes + SHA1 du split_manifest). Copier le split_manifest dans
   `manifests/split/<dataset>.yaml` (versionné, règle 2026-08-31). Toute ligne `raster:`/
