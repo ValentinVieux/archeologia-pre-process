@@ -8,7 +8,7 @@
 dataset: lineaires_rambouillet_ld_648_v2
 zone: ile_de_france/78_rambouillet
 raster: <copie locale>\index.vrt
-gpkg: <copie locale>\78_rambouillet_entites_l93_final.gpkg
+gpkg: <copie locale>\78_rambouillet_entites_l93_final.gpkg  # = Drive <zone>/training/vecteurs/78_rambouillet_entites_l93_v4.gpkg (couches linéaires identiques à l'ancienne v2, supprimée le 2026-11-16)
 couches:
   parcellaire:
     classe: parcellaire
