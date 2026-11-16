@@ -851,7 +851,7 @@ function carteBloc(compact) {
   <div class="paliers" id="carte-paliers" role="group" aria-label="Filtrer par palier d'avancement">${paliersHtml()}</div>
   <div class="filters">
     <label class="f">type <select id="carte-type"><option value="">zones d'annotation et inventaires</option><option${CARTE.type === "zone d'annotation" ? " selected" : ""}>zone d'annotation</option><option${CARTE.type === "inventaire ouvert" ? " selected" : ""}>inventaire ouvert</option></select></label>
-    <span class="legend" style="margin:0"><span><span class="pin p3" aria-hidden="true">3</span> zone d'annotation</span><span><span class="pin p1 inv" aria-hidden="true">1</span> inventaire ouvert (pays ou région entière)</span><span class="muted">chiffre = palier atteint sur 6 · « n zones » = groupe, à la couleur de sa zone la moins avancée</span></span>
+    <span class="legend" style="margin:0"><span><span class="pin p3" aria-hidden="true"></span> rond = zone d'annotation</span><span><span class="pin p3 inv" aria-hidden="true"></span> carré = inventaire ouvert (pays ou région entière)</span><span class="muted">chiffre sur un marqueur = son palier (boutons ci-dessus) · « n zones » = groupe, à la couleur de sa zone la moins avancée</span></span>
   </div>
   <div class="carte-corps${compact ? " compact" : ""}">
     <div class="carte-map"><div id="map" role="region" aria-label="Carte des zones, un marqueur par zone"></div>
