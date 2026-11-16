@@ -116,6 +116,9 @@ Laisser l'utilisateur accepter ou ajuster avant d'écrire quoi que ce soit.
   `raw/docs/`, `raw/archives/` pour le zip d'origine — puis régénérer
   `tools\inventaire_donnees.py --verif` et `tools\build_site_donnees.py`. Rien ne reste
   dans `_inbox/` sans une note qui dit pourquoi.
+- **Notion d'équipe** (règle 2026-11-16) : invoquer `/archeologia:notion` — la ligne de la
+  zone dans « Zones d'étude » (Données dispo en mots simples, lien drive, une note si la
+  livraison pose problème) ; montrer avant, écrire après accord, relire après.
 - Si la zone est destinée à l'entraînement : proposer d'enchaîner sur
   `/prepare-zone-training`.
 
