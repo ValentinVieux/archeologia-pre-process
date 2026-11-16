@@ -27,6 +27,7 @@ les noms bruts sur la taxonomie, avec validation humaine de chaque décision.
 .venv\Scripts\python.exe tools\milieu_worldcover.py <entree.gpkg> <sortie.gpkg> [--couche C] [--tampon 30] [--seuil-foret 50]  # milieu de chaque entité (foret/ouvert/bati/eau) d'après ESA WorldCover 2021 10 m (CC BY 4.0, dalles 3° en cache D:\training-models\_cache_worldcover) : wc_arbre_pct dans un tampon, pour comparer une classe selon son environnement (galerie par strate pays × milieu)
 .venv\Scripts\python.exe tools\build_haye_gpkg.py [--out <dossier>]  # reconstruit le GPKG de 54_foret_de_haye
 .venv\Scripts\python.exe tools\build_fontainebleau_gpkg.py <source> [--out <dossier>]  # reconstruit le GPKG de 77_fontainebleau (Digit_*.shp)
+.venv\Scripts\python.exe tools\build_mines_vosges_gpkg.py <raw> <sortie.gpkg>  # inventaire minier 67_68 (3 .xls, ogr2ogr XLS) -> points EPSG:2154 ; Lambert I carto / II étendu détecté ligne par ligne d'après Y (en-tête X(L2E) faux), lignes écartées dans la couche `ecartees`
 .venv\Scripts\python.exe tools\slice_zone.py <config.yaml> [--out <dossier>] [--seed N] [--split-depuis <split_manifest.yaml>]  # tuiles 648px + split spatial (cf. configs\) ; --split-depuis = reprendre l'affectation blocs->split d'un manifest antérieur (jamais re-tirer un split)
 .venv\Scripts\python.exe tools\build_zone_gpkg.py configs\vecteurs_<zone>.yaml <source> [--out <dossier>]  # GPKG entités depuis livraison auditée
 .venv\Scripts\python.exe tools\verif_zone_gpkg.py configs\vecteurs_<zone>.yaml <source> <gpkg>  # boucle de vérification du GPKG
