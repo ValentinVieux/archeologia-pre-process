@@ -1,7 +1,8 @@
 ---
 name: dispatch-roboflow
 description: >
-  Ranger des exports Roboflow (zips COCO) dans data/zones sur le Drive :
+  Ranger d'ANCIENS exports Roboflow (zips COCO, 2025-07) dans data/zones sur le Drive
+  (Roboflow est retiré de la chaîne d'entraînement depuis 2026-11-16) :
   attribution des images à leur zone, split des COCO, tags zone+région,
   manifestes, régénération de l'index. Utiliser quand l'utilisateur dit
   « dispatch les datasets », « range les exports roboflow », « j'ai téléchargé
@@ -66,9 +67,6 @@ les desktop.ini générés par Drive for Desktop).
 `.venv\Scripts\python.exe tools\inventaire_donnees.py --verif` (CONFORME exigé) puis
 `.venv\Scripts\python.exe tools\build_site_donnees.py "<racine zones>\inventaire.json"`,
 puis ouvrir `index.html`. Le site doit TOUJOURS refléter l'état courant du dossier.
-
-Si une zone a été créée ou a reçu de nouvelles données : `/archeologia:notion` (ligne de la zone
-dans « Zones d'étude » — montrer avant, écrire après accord, relire après).
 
 ## Étape 7 — Récapituler
 Tableau : dataset | zone | images | annotations | méthode d'attribution ;

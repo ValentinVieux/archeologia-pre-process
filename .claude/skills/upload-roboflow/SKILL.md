@@ -1,7 +1,9 @@
 ---
 name: upload-roboflow
 description: >
-  Uploader un dataset découpé (slice_zone) vers Roboflow avec split IMPOSÉ :
+  HORS CHAÎNE depuis 2026-11-16 (Roboflow n'alimente plus l'entraînement : ne pas le proposer
+  après une découpe ; seulement sur demande explicite). Uploader un dataset découpé (slice_zone)
+  vers Roboflow avec split IMPOSÉ :
   lot de test d'abord, validation humaine des masques, puis upload complet
   vérifié par l'API. Utiliser quand l'utilisateur dit « upload le dataset »,
   « envoie sur roboflow », « lance le lot de test », « upload le reste des

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Préprocessing des données d'entraînement des modèles CV RF-DETR (données sur Roboflow,
+Préprocessing des données d'entraînement des modèles CV RF-DETR (données et corpus sur le Drive,
 modèles consommés par le plugin QGIS `archeologia-pipeline`). Des archéologues de toute
 la France envoient des datasets vecteur hétérogènes ; ce repo les audite et uniformise
 les nommages vers une taxonomie maîtresse.
@@ -173,9 +173,8 @@ affiché dans le journal de fin de run et le rapport de traitement du plugin.
 - Chaîne par zone : audit (`/audit-dataset`) → GPKG entités (`build_zone_gpkg` +
   `configs/vecteurs_<zone>.yaml`) → découpe (`slice_zone` + `configs/lineaires_<zone>_*.yaml`)
   → **boucle de vérification** (`verif_zone_gpkg`, `verif_dataset`) → carte de contrôle
-  validée par l'utilisateur → dépôt Drive → lot de TEST Roboflow (10 img) → inspection
-  humaine des masques → upload complet vérifié. Skills : `/prepare-zone-training`,
-  `/upload-roboflow` ; assemblage multi-zones : `/corpus-entrainement`
+  validée par l'utilisateur → dépôt Drive → assemblage dans un corpus COCO déposé sur le
+  Drive. Skills : `/prepare-zone-training` puis `/corpus-entrainement`
   (build_corpus + verif_corpus + dépôt — le chaînon qui manquait au corpus graduel).
 - **CRS des données** (règle utilisateur 2026-11-16) : France = Lambert 93 (EPSG:2154) ;
   zone étrangère = le système PROJETÉ métrique officiel du pays (ITM EPSG:2157, BNG
@@ -384,7 +383,12 @@ affiché dans le journal de fin de run et le rapport de traitement du plugin.
   Seuils a_revoir surchargeables par zone (`seuils_statut:`, justifiés par mesure). GPKG
   final v2 déposé avec `geom_origine` + `decision_humaine` ; **pas de re-upload Roboflow
   avant que toutes les zones soient recalées** (remplacement groupé, re-slice 7 m d'abord).
-- Roboflow : la **source de vérité est locale** (split_manifest + upload_manifest) ; la
+- **Roboflow est retiré de la chaîne d'entraînement** (constat et décision utilisateur
+  2026-11-16 : plus aucun upload depuis 2026-07, aucune famille active ne l'utilise, les
+  corpus COCO du Drive alimentent directement le notebook Colab). `/dispatch-roboflow`,
+  `/upload-roboflow`, `upload_roboflow_split.py` et `purge_roboflow_zone.py` restent pour
+  les ANCIENS exports et envois (2025-07) ; on ne les propose plus après une découpe.
+  Pour mémoire : la **source de vérité est locale** (split_manifest + upload_manifest) ; la
   plateforme est un miroir de contrôle qualité. Ses pièges connus (dédup corbeille,
   batch_name→file Annotate, annotation null = VOC vide, champ `labels` toujours vide,
   search plafonné à 250 à l'ordre instable, compteur de classes en cache) sont parés dans
@@ -519,7 +523,7 @@ Audit du workflow + consolidation (2026-08-31) : `docs/audit_workflow_2026-08.ht
 - Interdits absolus : supprimer/déplacer sans décision humaine explicite ; éditer un
   fichier en place sur G: (copie locale puis re-dépôt) ; écrire dans `_backup_data_regions_2025`.
 - Écritures massives vers G: : toujours staging local puis `robocopy /E /MT:16`.
-- Workflows : `/dispatch-roboflow` (ranger des exports), `/audit-dataset` (auditer
+- Workflows : `/dispatch-roboflow` (ranger d'anciens exports Roboflow), `/audit-dataset` (auditer
   une livraison vecteur).
 - Arbitrages pendants : aucun. Dept 44 : digitalisation **livrée le 2026-09-09** (après
   relance du 2026-07-16), déposée dans `zones/pays_de_la_loire/44_loire_atlantique/raw/`

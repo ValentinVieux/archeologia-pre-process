@@ -15,7 +15,7 @@ sorties:
   - "configs/vecteurs_<zone>.yaml + configs/<famille>_<zone_id>_ld648_v1.yaml (commitées)"
   - "training/vecteurs/<zone>_entites_l93.gpkg + training/datasets/<dataset>/ (Drive)"
   - "manifests/split/<dataset>.yaml (copie versionnée du split_manifest)"
-suivant: [upload-roboflow, corpus-entrainement]
+suivant: [corpus-entrainement]
 ---
 
 # Préparer une zone pour l'entraînement (GPKG → découpe → vérification → dépôt)
@@ -125,8 +125,8 @@ mémoire persistante documente les pièges déjà rencontrés (données et plate
 
 ## Étape 7 — Récapitulatif
 - Tableau : tuiles/splits/classes/négatifs, chemins, commits proposés (config +
-  éventuels outils). Proposer d'enchaîner sur `/upload-roboflow`, ou sur
-  `/corpus-entrainement` si le dataset rejoint un corpus multi-zones.
+  éventuels outils). Proposer d'enchaîner sur `/corpus-entrainement`
+  (Roboflow est retiré de la chaîne depuis 2026-11-16 : pas d'upload).
 
 ## Garde-fous
 - Boucle de vérification NON NÉGOCIABLE : aucune livraison avant verdict conforme.
