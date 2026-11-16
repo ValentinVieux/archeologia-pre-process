@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from qgis.core import (QgsApplication, QgsFillSymbol, QgsLineSymbol, QgsPalLayerSettings, QgsProject,
+from qgis.core import (Qgis, QgsApplication, QgsFillSymbol, QgsLineSymbol, QgsMarkerSymbol, QgsPalLayerSettings, QgsProject,
                        QgsRasterLayer, QgsSingleSymbolRenderer, QgsVectorLayer, QgsVectorLayerSimpleLabeling)
 
 
@@ -71,8 +71,16 @@ def main() -> None:
         gpkg, _, couche = src.rpartition(":")
         v = QgsVectorLayer(f"{gpkg}|layername={couche}", nom, "ogr")
         assert v.isValid(), f"couche invalide : {src}"
-        v.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple(
-            {"color": "0,0,0,0", "outline_color": "230,30,30", "outline_width": "0.6"})))
+        # style selon la géométrie (un symbole de polygone n'affiche RIEN sur des points : vu au rendu 2026-11-16)
+        g = v.geometryType()
+        if g == Qgis.GeometryType.Point:
+            sym = QgsMarkerSymbol.createSimple({"name": "circle", "color": "0,0,0,0", "outline_color": "230,30,30",
+                                                "outline_width": "0.5", "size": "3"})
+        elif g == Qgis.GeometryType.Line:
+            sym = QgsLineSymbol.createSimple({"line_color": "230,30,30", "line_width": "0.6"})
+        else:
+            sym = QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": "230,30,30", "outline_width": "0.6"})
+        v.setRenderer(QgsSingleSymbolRenderer(sym))
         if etiq:
             s = QgsPalLayerSettings(); s.fieldName = etiq; s.isExpression = not v.fields().names().count(etiq)
             v.setLabeling(QgsVectorLayerSimpleLabeling(s)); v.setLabelsEnabled(True)
