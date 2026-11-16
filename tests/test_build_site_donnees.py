@@ -97,6 +97,13 @@ def test_navigateur(page_html: Path) -> None:
         assert pg.locator("#carte-pan [data-carte-sel]").count() == 24, "carte : la liste montre toutes les zones, localisées ou non"
         pg.click("[data-pal]:not([disabled])")
         assert 0 < pg.locator("#carte-pan [data-carte-sel]").count() < 24, "carte : le filtre de palier réduit la liste"
+        # le tableau de bord porte la même carte, et y garde sa sélection dans son propre lien
+        pg.goto("about:blank")  # page neuve : le filtre de palier posé plus haut ne doit pas suivre
+        pg.goto(page_html.as_uri() + "#/tableau")
+        pg.wait_for_timeout(300)
+        assert pg.locator("#map.leaflet-container").count() == 1 and pg.locator(".kpi").count() >= 5, "tableau de bord : carte + chiffres clés attendus"
+        pg.click('[data-carte-sel="41_blois"]')
+        assert pg.evaluate("location.hash") == "#/tableau/41_blois" and pg.locator(".mk.sel").count() == 1
         pg.goto(page_html.as_uri() + "#/zones/41_blois")
         assert pg.locator("ol.chaine > li").count() == 6 and pg.locator("a[href='#/carte/41_blois']").count() == 1
         pg.goto(page_html.as_uri() + "#/veille/src_a")
