@@ -2,7 +2,7 @@
 un projet .qgs, les dalles regroupées en UNE couche).
 
 Usage (Python de QGIS, PAS le venv) :
-    "C:\\Program Files\\QGIS 4.0.3\\bin\\python-qgis.bat" tools\\projet_qgis.py <sortie.qgs>
+    C:\\OSGeo4W\\bin\\python-qgis.bat tools\\projet_qgis.py <sortie.qgs>
         [--dalles <nom>=<dossier|glob> ...]        # dalles raster -> UN VRT (gdalbuildvrt) à côté du projet
         [--raster <nom>=<fichier> ...]             # raster/VRT déjà fait
         [--vecteur <nom>=<gpkg>:<couche>[@<champ étiquette>][#<champ catégorie>] ...]
