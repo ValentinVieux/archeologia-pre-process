@@ -5,7 +5,9 @@ Usage (Python de QGIS, PAS le venv) :
     "C:\\Program Files\\QGIS 4.0.3\\bin\\python-qgis.bat" tools\\projet_qgis.py <sortie.qgs>
         [--dalles <nom>=<dossier|glob> ...]        # dalles raster -> UN VRT (gdalbuildvrt) à côté du projet
         [--raster <nom>=<fichier> ...]             # raster/VRT déjà fait
-        [--vecteur <nom>=<gpkg>:<couche>[@<champ étiquette>] ...]   # contour rouge sans remplissage, étiquette
+        [--vecteur <nom>=<gpkg>:<couche>[@<champ étiquette>][#<champ catégorie>] ...]
+              # points = petit point plein à liseré blanc (choix utilisateur 2026-11-16, pas de cercles creux),
+              # lignes/polygones = contour rouge ; #champ = une couleur par valeur (légende par catégorie)
         [--ligne <nom>=<gpkg>:<couche> ...]         # trait jaune épais (limites, axes)
 
 Ordre d'affichage : vecteurs au-dessus, rasters en dessous (le premier --dalles/--raster en haut des rasters).
@@ -19,8 +21,23 @@ import subprocess
 import sys
 from pathlib import Path
 
-from qgis.core import (Qgis, QgsApplication, QgsFillSymbol, QgsLineSymbol, QgsMarkerSymbol, QgsPalLayerSettings, QgsProject,
-                       QgsRasterLayer, QgsSingleSymbolRenderer, QgsVectorLayer, QgsVectorLayerSimpleLabeling)
+from qgis.core import (Qgis, QgsApplication, QgsCategorizedSymbolRenderer, QgsFillSymbol, QgsLineSymbol,
+                       QgsMarkerSymbol, QgsPalLayerSettings, QgsProject, QgsRasterLayer, QgsRendererCategory,
+                       QgsSingleSymbolRenderer, QgsVectorLayer, QgsVectorLayerSimpleLabeling)
+
+# palette des catégories : valeurs connues d'abord, puis couleurs distinctes dans l'ordre
+PALETTE = {"halde": "240,140,30", "pinge": "40,110,220", "entree_galerie": "150,60,190", "tranchee_verhau": "40,160,70",
+           "puits": "120,70,30", "autre": "150,150,150"}
+SUITE = ["230,30,30", "0,170,170", "220,200,0", "200,60,130", "90,90,220", "120,180,40", "255,120,120", "60,60,60"]
+
+
+def symbole(geom, couleur):
+    if geom == Qgis.GeometryType.Point:
+        return QgsMarkerSymbol.createSimple({"name": "circle", "color": couleur, "outline_color": "255,255,255",
+                                             "outline_width": "0.25", "size": "2.2"})
+    if geom == Qgis.GeometryType.Line:
+        return QgsLineSymbol.createSimple({"line_color": couleur, "line_width": "0.6"})
+    return QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": couleur, "outline_width": "0.6"})
 
 
 def paire(s: str):
@@ -67,20 +84,23 @@ def main() -> None:
     rasters = [(n, vrt(n, m, a.sortie.parent)) for n, m in map(paire, a.dalles)] + [(n, Path(f)) for n, f in map(paire, a.raster)]
     couches = []
     for nom, val in map(paire, a.vecteur):
+        val, _, categorie = val.partition("#")
         src, _, etiq = val.partition("@")
         gpkg, _, couche = src.rpartition(":")
         v = QgsVectorLayer(f"{gpkg}|layername={couche}", nom, "ogr")
         assert v.isValid(), f"couche invalide : {src}"
         # style selon la géométrie (un symbole de polygone n'affiche RIEN sur des points : vu au rendu 2026-11-16)
         g = v.geometryType()
-        if g == Qgis.GeometryType.Point:
-            sym = QgsMarkerSymbol.createSimple({"name": "circle", "color": "0,0,0,0", "outline_color": "230,30,30",
-                                                "outline_width": "0.5", "size": "3"})
-        elif g == Qgis.GeometryType.Line:
-            sym = QgsLineSymbol.createSimple({"line_color": "230,30,30", "line_width": "0.6"})
+        if categorie:
+            assert categorie in v.fields().names(), f"champ de catégorie absent : {categorie}"
+            valeurs = sorted({str(x) for x in v.uniqueValues(v.fields().indexOf(categorie))})
+            autres = iter(SUITE)
+            cats = [QgsRendererCategory(val_, symbole(g, PALETTE.get(val_) or next(autres, "60,60,60")),
+                                        f"{val_} ({sum(1 for f in v.getFeatures() if str(f[categorie]) == val_)})")
+                    for val_ in valeurs]
+            v.setRenderer(QgsCategorizedSymbolRenderer(categorie, cats))
         else:
-            sym = QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": "230,30,30", "outline_width": "0.6"})
-        v.setRenderer(QgsSingleSymbolRenderer(sym))
+            v.setRenderer(QgsSingleSymbolRenderer(symbole(g, "230,30,30")))
         if etiq:
             s = QgsPalLayerSettings(); s.fieldName = etiq; s.isExpression = not v.fields().names().count(etiq)
             v.setLabeling(QgsVectorLayerSimpleLabeling(s)); v.setLabelsEnabled(True)
