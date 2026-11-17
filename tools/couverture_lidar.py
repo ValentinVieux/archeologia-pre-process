@@ -38,6 +38,7 @@ WFS = ("https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeatu
        "&typeName=IGNF_LIDAR-HD_METADONNEE:metadata&outputFormat=application/json&count=1000"
        "&propertyName=coordonnees_nw,url_npl&sortBy=coordonnees_nw")
 PDAL = shutil.which("pdal") or r"C:\OSGeo4W\bin\pdal.exe"
+MARGE_CELLULES = 2  # rayon du disque de 5 cellules
 
 
 def modules_plugin(src: Path):
@@ -94,18 +95,32 @@ def couverture_dalle(arg):
         return None
     dens = sortie.with_suffix(".densite.tif")
     lim = " || ".join(f"Classification == {c}" for c in CLASSES)
-    pipe = [str(laz), {"type": "filters.expression", "expression": lim},
+    # nuages voisins présents dans le même dossier : leurs points sur 2 m de marge (rayon du disque), comme le plugin
+    # qui calcule sur un LAZ fusionné avec recouvrement — sans eux, la bordure de 2 cellules diffère (93-98 %)
+    v = {(dx, dy): laz.parent / laz.name.replace(f"_{x:04d}_{y:04d}_", f"_{x + dx:04d}_{y + dy:04d}_")
+         for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx, dy) != (0, 0)}
+    entrees = [str(laz)] + [str(f) for f in v.values() if f.exists()]
+    # marge seulement du côté où un voisin existe ; sinon disque tronqué au bord, comme le plugin sans voisin
+    M = MARGE_CELLULES
+    mg, md = M * v[(-1, 0)].exists(), M * v[(1, 0)].exists()
+    mb, mh = M * v[(0, -1)].exists(), M * v[(0, 1)].exists()
+    pipe = entrees + [{"type": "filters.merge"} if len(entrees) > 1 else None,
+            {"type": "filters.crop", "bounds": f"([{x * 1000 - mg},{x * 1000 + 1000 + md}],[{y * 1000 - 1000 - mb},{y * 1000 + mh}])"},
+            {"type": "filters.expression", "expression": lim},
             {"type": "writers.gdal", "filename": str(dens), "output_type": "count", "resolution": 1.0,
-             "origin_x": x * 1000, "origin_y": y * 1000 - 1000, "width": 1000, "height": 1000,  # grille EXACTE de la dalle km (« bounds » en donne 1 001 cellules)
+             "origin_x": x * 1000 - mg, "origin_y": y * 1000 - 1000 - mb, "width": 1000 + mg + md, "height": 1000 + mb + mh,  # grille EXACTE de la dalle km + marge (« bounds » en donne une cellule de trop)
+             "binmode": True,  # points DANS la cellule (pdal:density) ; sans, chaque point compte dans un rayon de 1,4 m
              "data_type": "uint16",
              "gdalopts": "COMPRESS=DEFLATE", "nodata": 0}]
+    pipe = [e for e in pipe if e is not None]
     r = subprocess.run([PDAL, "pipeline", "--stdin"], input=json.dumps(pipe), capture_output=True, text=True)
     if r.returncode or not dens.exists():
         return f"{laz.name} : PDAL {r.stderr.strip()[-200:]}"
     with rasterio.open(dens) as d:
         a = d.read(1)
-        prof = d.profile | {"dtype": "uint8", "nodata": cm.COVERAGE_NODATA, "crs": "EPSG:2154", "compress": "deflate"}
-    pct = cm.compute_coverage_percent(a.astype("float32"), density_nodata=None)
+        prof = d.profile | {"dtype": "uint8", "nodata": cm.COVERAGE_NODATA, "crs": "EPSG:2154", "compress": "deflate",
+                            "width": 1000, "height": 1000, "transform": from_origin(x * 1000, y * 1000, 1.0, 1.0)}
+    pct = cm.compute_coverage_percent(a.astype("float32"), density_nodata=None)[mh:mh + 1000, mg:mg + 1000]  # ligne 0 = nord
     tmp = sortie.with_suffix(".part.tif")
     with rasterio.open(tmp, "w", **prof) as o:
         o.write(pct, 1)
