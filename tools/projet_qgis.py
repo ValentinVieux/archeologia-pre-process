@@ -28,7 +28,7 @@ from qgis.core import (Qgis, QgsApplication, QgsCategorizedSymbolRenderer, QgsFi
 # palette des catégories : valeurs connues d'abord, puis couleurs distinctes dans l'ordre
 PALETTE = {"halde": "240,140,30", "pinge": "40,110,220", "entree_galerie": "150,60,190", "tranchee_verhau": "40,160,70",
            "puits": "120,70,30", "autre": "150,150,150"}
-SUITE = ["230,30,30", "0,170,170", "220,200,0", "200,60,130", "90,90,220", "120,180,40", "255,120,120", "60,60,60"]
+SUITE = ["255,220,0", "0,190,200", "200,60,130", "90,90,220", "120,180,40", "255,120,120", "60,60,60"]  # jamais le rouge : réservé aux couches simples
 
 
 def symbole(geom, couleur):
