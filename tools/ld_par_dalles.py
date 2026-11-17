@@ -7,6 +7,10 @@ résolution, étirement fixe, NoData 255) : c'est son _tuile_ld qui calcule.
 
 Usage :
     .venv\\Scripts\\python.exe tools\\ld_par_dalles.py <dossier_dalles_mnt> <dossier_sortie> [--procs 6] [--marge-m 20]
+        [--indice ld|ombrage|relief|svf|cvat]
+--indice (2026-11-17, défaut ld) : les autres indices des galeries de jugement, mêmes recettes que
+galerie_audit.planche (ombrage 315°/45°, relief local MNT - moyenne 10 m ±0,5 m, SVF r 10 m 0,7-1, VAT combiné) ;
+sorties <indice>_<dalle>.tif + <indice>.vrt, 8 bits 0-254 (NoData 255) ; marge portée à 30 m pour svf/cvat (rayon 20 m).
 Sorties : <sortie>/ld_<dalle>.tif (même grille que la dalle), <sortie>/ld.vrt, <sortie>/journal.txt
 (OK / MEDIANE_HORS_PLAGE avec la médiane : le relief pentu éclaircit le LD, mesuré 2026-11-16 sur les Vosges —
 ce n'est PAS un défaut du fichier ; ECHEC = fichier retiré).
@@ -26,8 +30,24 @@ from generer_ld import ANNEAU_M, NODATA_OUT, _tuile_ld  # noqa: E402
 from mosaique_mnt import gdal_exe  # noqa: E402
 
 
+def indice_01(nom, z, res):
+    """Image [0,1] d'un indice des galeries (recettes de galerie_audit, importées à la demande : rvt est lourd)."""
+    import galerie_audit as ga
+    if nom == "ombrage":
+        return ga.ombrage(z, res)
+    if nom == "relief":
+        return ga.relief_local(z, res)
+    if nom == "svf":
+        sv = ga.rvt.vis.sky_view_factor(dem=z.copy(), resolution=res, compute_svf=True, svf_n_dir=16,
+                                        svf_r_max=max(2, round(10 / res)), svf_noise=0, ve_factor=1)["svf"]
+        return np.clip((sv - 0.7) / 0.3, 0, 1)
+    if nom == "cvat":
+        return ga.cvat(z, res)
+    raise ValueError(f"indice inconnu : {nom}")
+
+
 def une_dalle(args):
-    vrt, dalle, sortie, marge_m = args
+    vrt, dalle, sortie, marge_m, indice = args
     try:
         with rasterio.open(dalle) as d:
             b, res, prof = d.bounds, abs(d.res[0]), d.profile
@@ -43,7 +63,14 @@ def une_dalle(args):
                 t.write(bloc, 1)
         with rasterio.open(tmp) as t:
             h, wd = t.height, t.width
-            _, _, _, _, ld = _tuile_ld((str(tmp), 0, 0, wd, h, 0, 0, h, wd, rmin, rmax, t.nodata))
+            if indice == "ld":
+                _, _, _, _, ld = _tuile_ld((str(tmp), 0, 0, wd, h, 0, 0, h, wd, rmin, rmax, t.nodata))
+            else:
+                z = t.read(1).astype("float64")
+                bad = ~np.isfinite(z) | (z < -1000) | ((z == t.nodata) if t.nodata is not None else False)
+                z[bad] = np.nanmean(z[~bad]) if (~bad).any() else 0.0
+                ld = np.round(indice_01(indice, z.astype("float32"), res) * 254)
+                ld[bad] = NODATA_OUT
             # rognage à l'emprise exacte de la dalle
             fen = from_bounds(*b, t.transform).round_offsets().round_lengths()
             r0, c0 = int(fen.row_off), int(fen.col_off)
@@ -57,6 +84,8 @@ def une_dalle(args):
         tmp_out.replace(sortie)  # écriture atomique : une dalle présente est une dalle complète
         val = ld[ld != NODATA_OUT]
         med = float(np.median(val)) if val.size else float("nan")
+        if indice != "ld":
+            return f"OK {indice} {dalle.name} {med:.0f}"
         return f"{'OK' if 80 <= med <= 120 else 'MEDIANE_HORS_PLAGE'} {dalle.name} {med:.0f}"
     except Exception as e:  # noqa: BLE001
         for f in (sortie, sortie.with_suffix(".part.tif"), sortie.with_suffix(".mnt_marge.tif")):
@@ -70,6 +99,7 @@ def main() -> None:
     ap.add_argument("sortie", type=Path)
     ap.add_argument("--procs", type=int, default=6)
     ap.add_argument("--marge-m", type=float, default=20.0, help="marge lue chez les voisines (≥ rayon max 10 m)")
+    ap.add_argument("--indice", default="ld", choices=["ld", "ombrage", "relief", "svf", "cvat"])
     a = ap.parse_args()
     a.sortie.mkdir(parents=True, exist_ok=True)
     for f in a.sortie.glob("*.part.tif"):
@@ -86,7 +116,9 @@ def main() -> None:
                        capture_output=True, text=True)
     if r.returncode or "Skipping" in r.stdout + r.stderr:
         sys.exit(f"VRT MNT : {r.stdout}{r.stderr}")
-    a_faire = [(str(vrt), d, a.sortie / f"ld_{d.name}", a.marge_m) for d in dalles if not (a.sortie / f"ld_{d.name}").exists()]
+    marge = max(a.marge_m, 30.0) if a.indice in ("svf", "cvat") else a.marge_m
+    a_faire = [(str(vrt), d, a.sortie / f"{a.indice}_{d.name}", marge, a.indice) for d in dalles
+               if not (a.sortie / f"{a.indice}_{d.name}").exists()]
     print(f"{len(dalles)} dalles, {len(dalles) - len(a_faire)} déjà faites, {len(a_faire)} à calculer ({a.procs} process)", flush=True)
     with open(a.sortie / "journal.txt", "a", encoding="utf-8") as j, \
             concurrent.futures.ProcessPoolExecutor(max_workers=a.procs) as pool:
@@ -94,14 +126,14 @@ def main() -> None:
             j.write(ligne + "\n"); j.flush()
             if (i + 1) % 25 == 0 or i + 1 == len(a_faire):
                 print(f"  {i + 1}/{len(a_faire)}", flush=True)
-    faites = sorted(a.sortie.glob("ld_*.tif"))
-    (a.sortie / "_ld.txt").write_text("\n".join(map(str, faites)), encoding="utf-8")
-    r = subprocess.run([gdal_exe("gdalbuildvrt"), "-overwrite", "-input_file_list", str(a.sortie / "_ld.txt"),
-                        str(a.sortie / "ld.vrt")], capture_output=True, text=True)
-    n = (a.sortie / "ld.vrt").read_text(encoding="utf-8").count("<SourceFilename")
+    faites = sorted(a.sortie.glob(f"{a.indice}_*.tif"))
+    (a.sortie / f"_{a.indice}.txt").write_text("\n".join(map(str, faites)), encoding="utf-8")
+    r = subprocess.run([gdal_exe("gdalbuildvrt"), "-overwrite", "-input_file_list", str(a.sortie / f"_{a.indice}.txt"),
+                        str(a.sortie / f"{a.indice}.vrt")], capture_output=True, text=True)
+    n = (a.sortie / f"{a.indice}.vrt").read_text(encoding="utf-8").count("<SourceFilename")
     assert not r.returncode and "Skipping" not in r.stdout + r.stderr and n == len(faites), "VRT LD incomplet"
     echecs = [l for l in (a.sortie / "journal.txt").read_text(encoding="utf-8").splitlines() if l.startswith("ECHEC")]
-    print(f"LD : {len(faites)}/{len(dalles)} dalles, ld.vrt = {n} sources ; échecs au journal : {len(echecs)}")
+    print(f"{a.indice.upper()} : {len(faites)}/{len(dalles)} dalles, {a.indice}.vrt = {n} sources ; échecs au journal : {len(echecs)}")
 
 
 def _demo() -> None:
