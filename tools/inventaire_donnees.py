@@ -801,6 +801,14 @@ def assembler(zinfo: dict, gp: dict, rs: dict, pl: dict, mt: dict, racines: dict
                       "datasets_dans_zone": sorted(bis["training_datasets"].get(key, {}).keys()), "datasets_decoupes": sorted(ds_by_zone.get(key, [])), "corpus": sorted(corpus_by_zone.get(key, [])),
                       "modeles_appris": sorted(mod_app.get(key, [])), "modeles_mesures": sorted(mod_mes.get(key, [])), "dans_zones_corpus_plugin": key in set(pl["zones_corpus"]["zones"]),
                       "ecarts_convention": ecarts, "etapes": etapes, "a_faire": a_faire, "gpkg_courant": None, "emprise": emprise})
+        # notes périmées (2026-11-18) : une note à traiter dont la condition est déjà remplie induit en erreur
+        for n_ in man.get("notes_a_traiter") or []:
+            nl = n_.lower()
+            for vrai, motif, quoi in ((raw_mnt, r"pas de mnt|sans mnt|aucun mnt|mnt (?:brut )?absent", "raw/MNT existe"),
+                                      (gpkg_entites, r"pas de gpkg|sans gpkg|(?:construire|fabriquer|créer) le gpkg", "un GPKG d'entités existe"),
+                                      (bool(ds_by_zone.get(key)), r"à découper|reste à découper|/prepare-zone-training", "un dataset découpé existe")):
+                if vrai and re.search(motif, nl):
+                    incoh("NOTE_PERIMEE", "moyenne", key, f"note à traiter dont la condition est remplie ({quoi}) : la réécrire en « DÉCISION <date>: »", n_[:300])
         for e in ecarts: incoh("ZONE_CONVENTION", "faible" if "GPKG" in e or "manifest" in e else "moyenne", key, e, f"{ZONES}/{key}")
         if man.get("zone_id_manifest") != z["zone_id"] or man.get("region_manifest") != z["region"]: incoh("MANIFEST_ID", "élevée", key, "zone_id/region du manifest ≠ chemin du dossier", f"{ZONES}/{key}/manifest.yaml")
     # non utilisé
@@ -1187,6 +1195,29 @@ def verifier(inv: dict) -> tuple[bool, list[str]]:
 # ----------------------------------------------------------------------------------------------------------
 # main
 # ----------------------------------------------------------------------------------------------------------
+def controler_rasters(zones_root: str, files: list, procs: int = 16) -> list:
+    """Ouvre chaque raster de <zone>/raw/ et lit un pixel au centre : un fichier qui ne s'ouvre pas = RASTER_ILLISIBLE
+    (2026-11-18 : 4 dalles du 44 à en-tête nul dormaient sur le Drive depuis septembre). Lectures Drive : long."""
+    import concurrent.futures
+    import rasterio
+    from rasterio.windows import Window
+    cibles = [r for r, _, _ in files if r.count("/") >= 3 and r.split("/")[2] == "raw" and os.path.splitext(r)[1].lower() in {".tif", ".tiff", ".asc", ".img"}]
+
+    def un(rel):
+        try:
+            with rasterio.open(f"{zones_root}/{rel}") as d:
+                d.read(1, window=Window(d.width // 2, d.height // 2, 1, 1))
+            return None
+        except Exception as e:  # noqa: BLE001
+            return rel, f"{type(e).__name__}: {str(e)[:150]}"
+    mauvais = []
+    with concurrent.futures.ThreadPoolExecutor(procs) as pool:
+        for i, r in enumerate(pool.map(un, cibles)):
+            if r: mauvais.append(r)
+            if (i + 1) % 500 == 0 or i + 1 == len(cibles): log(f"  rasters raw/ contrôlés {i + 1}/{len(cibles)} ({100 * (i + 1) // max(1, len(cibles))} %), illisibles {len(mauvais)}")
+    return [{"code": "RASTER_ILLISIBLE", "gravite": "élevée", "objet": rel.split("/")[0] + "/" + rel.split("/")[1], "constat": f"raster de raw/ illisible ({err}) : redemander le fichier à la source", "preuve": f"{zones_root}/{rel}"} for rel, err in mauvais]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Inventaire des données d'entraînement -> inventaire.json (seule source du site des zones). Lecture seule.", formatter_class=argparse.RawDescriptionHelpFormatter,
                                  epilog="Exemples :\n  tools\\inventaire_donnees.py --verif\n  tools\\inventaire_donnees.py --sans-model-training --sans-d --out D:\\tmp\\inv.json\n  tools\\inventaire_donnees.py --complet --sha1")
@@ -1200,6 +1231,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sans-d", action="store_true", help="ne parcourt pas D: (local_d = null)")
     ap.add_argument("--sans-model-training", action="store_true", help="réutilise le cache de model-training sans le reparcourir (27 min)")
     ap.add_argument("--sha1", action="store_true", help="sha1 d'un échantillon (manifest, COCO, 3 images) par dataset/corpus local identique à sa copie Drive (lectures Drive : ~15 min)")
+    ap.add_argument("--rasters", action="store_true", help="ouvre chaque raster de raw/ (un pixel lu) : RASTER_ILLISIBLE si illisible ; après chaque dépôt et une fois par mois (lectures Drive : long)")
     ap.add_argument("--verif", action="store_true", help="auto-contrôle du JSON produit : CONFORME / NON CONFORME (exit 2)")
     a = ap.parse_args(argv)
     try:
@@ -1249,6 +1281,8 @@ def main(argv=None) -> int:
         inv["local_d"] = local; inv["genere_le_local"] = local["monte_le"]; inv["incoherences"] += inc_l
         inv["racines"]["D_monte"] = True; inv["racines"]["D_libre_octets"] = local["espace"]["libre_octets"]; inv["totaux"]["local_d_octets"] = sum(v["octets"] for v in local["racines"].values())
         durees["local_d"] = round(time.time() - t, 1)
+    if a.rasters:
+        t = time.time(); inv["incoherences"] += controler_rasters(zones_root, zones_files); durees["rasters"] = round(time.time() - t, 1)
     inv["totaux"]["incoherences"] = len(inv["incoherences"])
     durees["total"] = round(time.time() - t_total, 1)
     texte = masquer_texte(json.dumps(inv, ensure_ascii=False, indent=1, default=str))
