@@ -95,7 +95,7 @@ def une_dalle(args):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("dalles", type=Path)
+    ap.add_argument("dalles", type=Path, help="dossier de dalles MNT .tif, ou fichier .txt listant les dalles")
     ap.add_argument("sortie", type=Path)
     ap.add_argument("--procs", type=int, default=6)
     ap.add_argument("--marge-m", type=float, default=20.0, help="marge lue chez les voisines (≥ rayon max 10 m)")
@@ -106,7 +106,8 @@ def main() -> None:
         f.unlink()  # restes d'une coupure
     for f in a.sortie.glob("*.mnt_marge.tif"):
         f.unlink()
-    dalles = sorted(a.dalles.glob("*.tif"))
+    # un .txt = liste de dalles (une par ligne) : sous-ensemble d'un dossier sans copie (D: sans liens physiques)
+    dalles = sorted(Path(l) for l in a.dalles.read_text(encoding="utf-8").split()) if a.dalles.is_file() else sorted(a.dalles.glob("*.tif"))
     if not dalles:
         sys.exit(f"aucune dalle .tif dans {a.dalles}")
     liste = a.sortie / "_dalles_mnt.txt"

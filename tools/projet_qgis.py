@@ -5,7 +5,7 @@ Usage (Python de QGIS, PAS le venv) :
     C:\\OSGeo4W\\bin\\python-qgis.bat tools\\projet_qgis.py <sortie.qgs>
         [--dalles <nom>=<dossier|glob> ...]        # dalles raster -> UN VRT (gdalbuildvrt) à côté du projet
         [--raster <nom>=<fichier> ...]             # raster/VRT déjà fait
-        [--vecteur <nom>=<gpkg>:<couche>[@<champ étiquette>][#<champ catégorie>] ...]
+        [--vecteur <nom>=<gpkg>:<couche>[@<champ étiquette>][#<champ catégorie>][!<valeur>] ...]  # !valeur = couche simple à la couleur de cette catégorie (même couleur partout dans le projet)
               # points = petit point plein à liseré blanc (choix utilisateur 2026-11-16, pas de cercles creux),
               # lignes/polygones = contour rouge ; #champ = une couleur par valeur (légende par catégorie)
         [--ligne <nom>=<gpkg>:<couche> ...]         # trait jaune épais (limites, axes)
@@ -27,8 +27,19 @@ from qgis.core import (Qgis, QgsApplication, QgsCategorizedSymbolRenderer, QgsFi
 
 # palette des catégories : valeurs connues d'abord, puis couleurs distinctes dans l'ordre
 PALETTE = {"halde": "240,140,30", "pinge": "40,110,220", "entree_galerie": "150,60,190", "tranchee_verhau": "40,160,70",
-           "puits": "120,70,30", "autre": "150,150,150"}
+           "puits": "120,70,30", "autre": "150,150,150", "tumulus": "255,140,0", "motte": "0,190,200"}
 SUITE = ["255,220,0", "0,190,200", "200,60,130", "90,90,220", "120,180,40", "255,120,120", "60,60,60"]  # jamais le rouge : réservé aux couches simples
+
+
+_attribuees = {}
+
+
+def couleur_de(valeur: str) -> str:
+    """Couleur d'une valeur, LA MÊME dans tout le projet (catégories d'une couche, couches simples marquées !valeur) :
+    palette connue, sinon couleurs de SUITE dans l'ordre de première rencontre."""
+    if valeur in PALETTE:
+        return PALETTE[valeur]
+    return _attribuees.setdefault(valeur, SUITE[len(_attribuees) % len(SUITE)])
 
 
 def symbole(geom, couleur):
@@ -59,8 +70,10 @@ def vrt(nom: str, motif: str, dossier: Path) -> Path:
     r = subprocess.run([exe, "-overwrite", "-input_file_list", str(liste), str(sortie)], capture_output=True, text=True)
     if r.returncode or "Skipping" in r.stdout + r.stderr:
         sys.exit(f"gdalbuildvrt {nom} : {r.stdout}{r.stderr}")
-    n = sortie.read_text(encoding="utf-8").count("<SourceFilename")
-    assert n == len(fichiers), f"VRT {nom} : {n} sources pour {len(fichiers)} dalles"
+    texte = sortie.read_text(encoding="utf-8")
+    bandes = max(1, texte.count("<VRTRasterBand"))  # une source par dalle ET par bande (MSTP, CVAT : 3 bandes)
+    n = texte.count("<SourceFilename") // bandes
+    assert n * bandes == texte.count("<SourceFilename") and n == len(fichiers), f"VRT {nom} : {n} sources pour {len(fichiers)} dalles"
     liste.unlink()
     print(f"{nom}.vrt : {n} dalles")
     return sortie
@@ -84,6 +97,7 @@ def main() -> None:
     rasters = [(n, vrt(n, m, a.sortie.parent)) for n, m in map(paire, a.dalles)] + [(n, Path(f)) for n, f in map(paire, a.raster)]
     couches = []
     for nom, val in map(paire, a.vecteur):
+        val, _, comme = val.partition("!")  # !valeur : couche simple à la couleur de cette valeur
         val, _, categorie = val.partition("#")
         src, _, etiq = val.partition("@")
         gpkg, _, couche = src.rpartition(":")
@@ -94,13 +108,12 @@ def main() -> None:
         if categorie:
             assert categorie in v.fields().names(), f"champ de catégorie absent : {categorie}"
             valeurs = sorted({str(x) for x in v.uniqueValues(v.fields().indexOf(categorie))})
-            autres = iter(SUITE)
-            cats = [QgsRendererCategory(val_, symbole(g, PALETTE.get(val_) or next(autres, "60,60,60")),
+            cats = [QgsRendererCategory(val_, symbole(g, couleur_de(val_)),
                                         f"{val_} ({sum(1 for f in v.getFeatures() if str(f[categorie]) == val_)})")
                     for val_ in valeurs]
             v.setRenderer(QgsCategorizedSymbolRenderer(categorie, cats))
         else:
-            v.setRenderer(QgsSingleSymbolRenderer(symbole(g, "230,30,30")))
+            v.setRenderer(QgsSingleSymbolRenderer(symbole(g, couleur_de(comme) if comme else "230,30,30")))
         if etiq:
             s = QgsPalLayerSettings(); s.fieldName = etiq; s.isExpression = not v.fields().names().count(etiq)
             v.setLabeling(QgsVectorLayerSimpleLabeling(s)); v.setLabelsEnabled(True)
