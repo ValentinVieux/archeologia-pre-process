@@ -184,7 +184,7 @@ entities:
     plugin_entity_id: null
     roboflow_classes: ["enceinte"]
   - id: motte
-    label_fr: Mottes
+    label_fr: Mottes castrales
     morphology: circulaire
     status: canonical
     plugin_entity_id: null
