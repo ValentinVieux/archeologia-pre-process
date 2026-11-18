@@ -10,7 +10,8 @@ Usage (Python de QGIS, PAS le venv) :
               # lignes/polygones = contour rouge ; #champ = une couleur par valeur (légende par catégorie)
         [--ligne <nom>=<gpkg>:<couche> ...]         # trait jaune épais (limites, axes)
 
-Ordre d'affichage : vecteurs au-dessus, rasters en dessous (le premier --dalles/--raster en haut des rasters).
+Ordre d'affichage : vecteurs au-dessus, rasters en dessous, regroupés dans le groupe « Indices » à cocher un seul à la
+fois (groupe mutuellement exclusif ; le premier --dalles/--raster est en haut et coché).
 Chemins enregistrés RELATIFS au projet. Refus si le .qgs existe. Le VRT est vérifié : nb de sources =
 nb de dalles (gdalbuildvrt saute en silence les dalles incompatibles, cf. CLAUDE.md § Rasters externes).
 """
@@ -124,15 +125,27 @@ def main() -> None:
         assert v.isValid(), f"couche invalide : {val}"
         v.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"line_color": "255,210,0", "line_width": "0.8"})))
         couches.append(v)
-    for nom, f in reversed(rasters):
+    rcouches = []
+    for nom, f in rasters:
         r = QgsRasterLayer(str(f), nom)
         assert r.isValid(), f"raster invalide : {f}"
-        couches.insert(0, r)
-    # chaque ajout passe AU-DESSUS des précédents : rasters d'abord (en bas), vecteurs ensuite (en haut)
+        rcouches.append(r)
+    # chaque ajout passe AU-DESSUS des précédents : vecteurs en haut ; rasters dans le groupe « Indices » en bas,
+    # MUTUELLEMENT EXCLUSIF (règle utilisateur 2026-11-18 : un seul indice coché à la fois, le premier --dalles/--raster)
     for c in couches:
         pr.addMapLayer(c)
+    if rcouches:
+        groupe = pr.layerTreeRoot().addGroup("Indices")
+        for r in rcouches:
+            pr.addMapLayer(r, False)
+            groupe.addLayer(r)
+        groupe.setIsMutuallyExclusive(True, 0)
     ordre = [n.name() for n in pr.layerTreeRoot().findLayers()]
-    assert ordre[-1] == couches[0].name() and ordre[0] == couches[-1].name(), f"ordre inattendu : {ordre}"
+    attendu = [c.name() for c in reversed(couches)] + [r.name() for r in rcouches]
+    assert ordre == attendu, f"ordre inattendu : {ordre}"
+    coches = [n.name() for n in pr.layerTreeRoot().findLayers() if n.itemVisibilityChecked() and n.layer() in rcouches]
+    assert len(coches) == min(1, len(rcouches)), f"indices cochés : {coches}"
+    couches = rcouches + couches
     pr.setFilePathStorage = None
     pr.writeEntry("Paths", "/Absolute", False)  # chemins relatifs au projet
     assert pr.write(str(a.sortie)), "écriture du projet impossible"
