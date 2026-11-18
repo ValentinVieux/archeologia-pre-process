@@ -3,7 +3,7 @@ toutes les dalles), puis rognée à son emprise exacte. Reprise idempotente, jou
 
 Remplace « generer_ld.py sur chaque dalle isolée » (bords faux sur ~10 m) et « generer_ld.py sur une mosaïque
 géante clairsemée » (canevas de dizaines de Gpx surtout vide). Même LD que generer_ld (rayons selon la
-résolution, étirement fixe, NoData 255) : c'est son _tuile_ld qui calcule.
+résolution, étirement fixe, NoData 255) : c'est generer_ld.ld_plugin (la chaîne du plugin) qui calcule.
 
 Usage :
     .venv\\Scripts\\python.exe tools\\ld_par_dalles.py <dossier_dalles_mnt> <dossier_sortie> [--procs 6] [--marge-m 20]
@@ -26,38 +26,8 @@ import rasterio
 from rasterio.windows import from_bounds
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generer_ld import ANNEAU_M, NODATA_OUT, _tuile_ld  # noqa: E402
+from generer_ld import ANNEAU_M, NODATA_OUT, ld_plugin  # noqa: E402
 from mosaique_mnt import gdal_exe  # noqa: E402
-
-
-PLUGIN = Path.home() / "AppData/Roaming/QGIS/QGIS3/profiles/default/python/plugins/archeologia-pipeline/src"
-
-
-@__import__("functools").lru_cache(None)
-def chaine_ld_plugin():
-    """La chaîne LD du PLUGIN, chargée telle quelle (pas de copie) : moteur_indices.dominance_locale, puis la
-    conversion 8 bits de son rvt embarqué (normalize_image « ld » 0,5-1,8 + byte_scale, = float_to_8bit), puis
-    tilespec.reclass_rvt_byte (NoData du MNT -> 255, valides saturés -> 254). Parité vérifiée au pixel contre un
-    LD produit par le plugin (tests/test_ld_par_dalles_vs_plugin.py). Modules sans GDAL, chargés hors paquet."""
-    import importlib.util
-    d = {}
-    for nom, chemin in (("moteur", "pipeline/ign/products/moteur_indices.py"), ("vis", "pipeline/ign/products/rvt_embarque/vis.py"),
-                        ("blend_func", "pipeline/ign/products/rvt_embarque/blend_func.py"), ("tilespec", "pipeline/tilespec.py")):
-        spec = importlib.util.spec_from_file_location(f"_plugin_{nom}", PLUGIN / chemin)
-        m = importlib.util.module_from_spec(spec); sys.modules[spec.name] = m  # dataclasses : module enregistré avant exécution
-        spec.loader.exec_module(m); d[nom] = m
-    return d
-
-
-def ld_plugin(z, nodata, rmin, rmax):
-    """MNT (bloc avec marge) -> LD 8 bits exactement comme le plugin."""
-    c = chaine_ld_plugin()
-    invalide = ~np.isfinite(z) | ((z == nodata) if nodata is not None else False)
-    arr = c["moteur"].dominance_locale(z.copy(), min_rad=rmin, max_rad=rmax, rad_inc=1, angular_res=15,
-                                       observer_height=1.7, ve_factor=1, no_data=nodata)
-    norm = c["blend_func"].normalize_image(visualization="ld", image=arr, min_norm=0.5, max_norm=1.8, normalization="value")
-    octets = c["vis"].byte_scale(data=norm, no_data=np.nan, c_min=0, c_max=1)
-    return c["tilespec"].reclass_rvt_byte(octets, invalide)
 
 
 def indice_01(nom, z, res):

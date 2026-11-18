@@ -7,16 +7,17 @@ raster : rmin = round(5/res), rmax = round(10/res) — 1 m/px -> 5/10 ; 2 m/px -
 (validé par mesure, distribution alignée sur la référence française). Refus si
 rmin < 2 px (résolution trop grossière pour l'anneau).
 
-Rendu identique au pipeline du plugin : angular_res 15°, observateur 1,7 m, VE 1,
-étirement 8 bits FIXE 0,5-1,8 (comparabilité inter-zones), NoData 255. Traitement
+Rendu = CHAÎNE DU PLUGIN chargée telle quelle depuis le 2026-11-18 (dominance_locale + float_to_8bit du rvt
+embarqué + reclass_rvt_byte) : angular_res 15°, observateur 1,7 m, VE 1, étirement 8 bits FIXE 0,5-1,8, NoData 255,
+valides saturés 254. Les datasets produits AVANT le 2026-11-18 ont été faits par l'ancienne conversion maison
+(arrondi au lieu de troncature : ±1 sur ~40 % des pixels) — écart sans effet mesurable, non régénérés. Traitement
 par tuiles de 4096 px avec marge rmax (les grosses mosaïques passent en RAM bornée).
 Auto-vérification : taille/CRS identiques à l'entrée, médiane des valeurs valides
 dans la gamme attendue (90-110), impression CONFORME.
 
 Usage : .venv\\Scripts\\python.exe tools\\generer_ld.py <mnt.tif> <sortie_ld.tif>
 
-Dépendance : bibliothèque rvt (celle du plugin rvt-qgis du profil QGIS, repli
-`import rvt` si installée dans l'environnement).
+Dépendance : le plugin archeologia-pipeline du profil QGIS (modules purs numpy).
 """
 import argparse
 import sys
@@ -26,12 +27,35 @@ import numpy as np
 import rasterio
 import rasterio.windows
 
-CHEMIN_RVT_QGIS = (Path.home() / "AppData/Roaming/QGIS/QGIS3/profiles/default/python/plugins/rvt-qgis")
-try:
-    import rvt.vis
-except ImportError:
-    sys.path.insert(0, str(CHEMIN_RVT_QGIS))
-    import rvt.vis
+PLUGIN = Path.home() / "AppData/Roaming/QGIS/QGIS3/profiles/default/python/plugins/archeologia-pipeline/src"
+
+
+@__import__("functools").lru_cache(None)
+def chaine_ld_plugin():
+    """La chaîne LD du PLUGIN, chargée telle quelle (pas de copie) : moteur_indices.dominance_locale, puis la
+    conversion 8 bits de son rvt embarqué (normalize_image « ld » 0,5-1,8 + byte_scale, = float_to_8bit), puis
+    tilespec.reclass_rvt_byte (NoData du MNT -> 255, valides saturés -> 254). Parité vérifiée au pixel contre un
+    LD produit par le plugin (tests/test_ld_par_dalles_vs_plugin.py). Modules sans GDAL, chargés hors paquet."""
+    import importlib.util
+    d = {}
+    for nom, chemin in (("moteur", "pipeline/ign/products/moteur_indices.py"), ("vis", "pipeline/ign/products/rvt_embarque/vis.py"),
+                        ("blend_func", "pipeline/ign/products/rvt_embarque/blend_func.py"), ("tilespec", "pipeline/tilespec.py")):
+        spec = importlib.util.spec_from_file_location(f"_plugin_{nom}", PLUGIN / chemin)
+        m = importlib.util.module_from_spec(spec); sys.modules[spec.name] = m  # dataclasses : module enregistré avant exécution
+        spec.loader.exec_module(m); d[nom] = m
+    return d
+
+
+def ld_plugin(z, nodata, rmin, rmax):
+    """MNT (bloc avec marge) -> LD 8 bits exactement comme le plugin (NaN et `nodata` = NoData 255)."""
+    c = chaine_ld_plugin()
+    invalide = ~np.isfinite(z) | ((z == nodata) if nodata is not None else False)
+    arr = c["moteur"].dominance_locale(z.copy(), min_rad=rmin, max_rad=rmax, rad_inc=1, angular_res=15,
+                                       observer_height=1.7, ve_factor=1, no_data=nodata)
+    norm = c["blend_func"].normalize_image(visualization="ld", image=arr, min_norm=0.5, max_norm=1.8, normalization="value")
+    octets = c["vis"].byte_scale(data=norm, no_data=np.nan, c_min=0, c_max=1)
+    return c["tilespec"].reclass_rvt_byte(octets, invalide)
+
 
 TUILE = 4096
 ANNEAU_M = (5.0, 10.0)          # anneau métrique constant (chaîne française)
@@ -56,13 +80,7 @@ def _tuile_ld(spec):
     if not np.isfinite(bloc).any():
         sortie = np.full((h, w), NODATA_OUT, dtype="uint8")
     else:
-        ld = rvt.vis.local_dominance(dem=bloc, min_rad=rmin, max_rad=rmax, rad_inc=1,
-                                     angular_res=15, observer_height=1.7, ve_factor=1)
-        ld = np.clip(ld, *ETIREMENT)
-        b = ((ld - ETIREMENT[0]) / (ETIREMENT[1] - ETIREMENT[0]) * 255).round()
-        b = np.where(np.isfinite(b), b, NODATA_OUT)
-        b = np.clip(b, 0, 254)  # 255 réservé NoData (collision connue du pipeline, évitée ici)
-        b[~np.isfinite(bloc)] = NODATA_OUT
+        b = ld_plugin(bloc, None, rmin, rmax)  # chaîne du plugin (2026-11-18 ; avant : arrondi maison, ±1 sur ~40 % des px)
         sortie = b[r0 - rl:r0 - rl + h, c0 - cl:c0 - cl + w].astype("uint8")
     return c0, r0, w, h, sortie
 

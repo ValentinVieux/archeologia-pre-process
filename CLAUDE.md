@@ -22,7 +22,7 @@ les noms bruts sur la taxonomie, avec validation humaine de chaque décision.
 .venv\Scripts\python.exe tools\galerie_audit.py <vecteur> --champ <Type> --mnt <dalles|raster> [--propositions <json>] [--references-auto "<racine zones>"] [--n 3] [--ref-n 2] [--ref-zones 2] [--indices ombrage relief svf ld cvat] [--legende <champs>] [--valeurs <v> ...] [--ouvrir]  # galerie de JUGEMENT d'un audit (étape 3bis OBLIGATOIRE de /audit-dataset, règle 2026-10-29) : planche standard de 5 indices par exemple (ombrage, relief local, SVF, LD, VAT combiné — rvt du plugin rvt-qgis), annotation en calque SVG masquable (touche A), échelle 50 m, puis exemples des entités de rapprochement pris dans les autres zones via zones/inventaire.json ; dalles nommées _<X>_<Y>_ = coin NW ; sortie audits/<nom du dossier>/galerie_<champ>/
 .venv\Scripts\python.exe tests\run_all.py                        # TOUS les auto-tests (la porte de parité venv_onnx se lance à part, cf. bloc bench)
 .venv\Scripts\python.exe tools\dispatch_roboflow.py <attr.json> <zips> <staging>  # cf. /dispatch-roboflow
-.venv\Scripts\python.exe tools\inventaire_donnees.py [--verif] [--complet] [--sans-model-training] [--sans-d] [--sha1] [--out <inventaire.json>]  # inventaire.json = SEULE source du site des zones (zones, datasets, corpus, runs, modèles, incohérences, non utilisé, local D:) ; lecture seule, cache incrémental D:\training-models\_cache_inventaire (--complet = tout reparcourir ; model-training à froid ≈ 27 min), AUCUNE donnée personnelle (masquage contrôlé par --verif, CONFORME requis) ; sortie par défaut <zones>\inventaire.json ; puis build_site_donnees
+.venv\Scripts\python.exe tools\inventaire_donnees.py [--verif] [--complet] [--sans-model-training] [--sans-d] [--sha1] [--rasters] [--out <inventaire.json>]  # --rasters = ouvre chaque raster de raw/ (RASTER_ILLISIBLE ; après chaque dépôt et une fois par mois, long) ; NOTE_PERIMEE = note à traiter dont la condition est déjà remplie ; inventaire.json = SEULE source du site des zones (zones, datasets, corpus, runs, modèles, incohérences, non utilisé, local D:) ; lecture seule, cache incrémental D:\training-models\_cache_inventaire (--complet = tout reparcourir ; model-training à froid ≈ 27 min), AUCUNE donnée personnelle (masquage contrôlé par --verif, CONFORME requis) ; sortie par défaut <zones>\inventaire.json ; puis build_site_donnees
 .venv\Scripts\python.exe tools\build_site_donnees.py "<zones>\inventaire.json" [-o <index.html>] [--veille <sources.json>]  # site autonome des données (zones\index.html, ouvrable d'un double-clic depuis le Drive) depuis l'inventaire ; régénérer après tout dépôt de zone/dataset/modèle ; vue « Carte » = un marqueur par zone à son `emprise` (calculée par l'inventaire : centiles 1–99 des entités du GPKG d'entités, sinon des vecteurs livrés), palier d'avancement 0–6 et chaîne détaillée par dossier, Leaflet incrusté depuis tools\vendor\leaflet-1.9.4, fonds en ligne servis sans clé en file:// (Esri, ombrage LiDAR HD IGN — pas CARTO) ; le tableau de bord porte la même carte sous les chiffres clés (notes repliées par type, arbitrages toujours visibles) ; sélecteur « Style » du bandeau = 4 directions artistiques (jeux de jetons CSS `:root[data-da=…]`, clair + sombre, contrastes AA vérifiés par l'audit UI/UX du 2026-11-16) ; vue « Sources externes » = veille de données ouvertes docs\veille_donnees_<date>\sources.json (la plus récente par défaut, images incrustées) ; spec docs/superpowers/specs/2026-10-28-site-donnees-design.md
 .venv\Scripts\python.exe tools\milieu_worldcover.py <entree.gpkg> <sortie.gpkg> [--couche C] [--tampon 30] [--seuil-foret 50]  # milieu de chaque entité (foret/ouvert/bati/eau) d'après ESA WorldCover 2021 10 m (CC BY 4.0, dalles 3° en cache D:\training-models\_cache_worldcover) : wc_arbre_pct dans un tampon, pour comparer une classe selon son environnement (galerie par strate pays × milieu)
 .venv\Scripts\python.exe tools\build_haye_gpkg.py [--out <dossier>]  # reconstruit le GPKG de 54_foret_de_haye
@@ -57,9 +57,9 @@ D:\veille_irlande\venv_adaf\Scripts\python.exe tools\auto_label_depressions.py <
 .venv\Scripts\python.exe tools\build_gpkg_ponctuelles.py <zone> <sortie.gpkg> [--source|--payload|--auto-labels]  # GPKG des zones spéciales du corpus fours/charbonnières (chailluz r=5 m, blois rayons réels, rambouillet COCO+GPKG+ignorer)
 .venv\Scripts\python.exe tools\mosaique_mnt.py <dossier_dalles> <sortie.tif> [--tr 1.0] [--crs 2154]  # MNT téléchargés (étrangers ou IGN) -> UNE mosaïque en une passe, EPSG:2154 par défaut (France, existant) ; NOUVELLE zone étrangère : --crs <son CRS projeté natif> (ex. 2157 ITM, 27700 BNG ; règle CRS 2026-11-16), CRS géographique refusé ; JAMAIS de reprojection dalle par dalle (canevas union + joints RVT)
 .venv\Scripts\python.exe tools\telecharger_dalles_gsi.py --noms <DATA_NAME...> [--couche <couche>] [--epsg2154]  # dalles LiDAR ouvertes irlandaises (DTM GeoTIFF) depuis l'index D:\veille_irlande ; --liste pour l'inventaire ; cf. suivi_corpus.yaml (corpus Irlande)
-.venv\Scripts\python.exe tools\generer_ld.py <mnt.tif> <sortie_ld.tif> [--procs N]  # LD 8 bits, rayons AUTO selon résolution (anneau 5-10 m constant), étirement fixe, auto-vérifié CONFORME ; --procs = tuiles en parallèle (sortie byte-identique vérifiée, ~1,5 Go RAM/process — pour les canevas géants)
-.venv\Scripts\python.exe tools\ld_par_dalles.py <dossier_dalles_mnt> <sortie> [--procs 6] [--marge-m 20] [--indice ld|ombrage|relief|svf|cvat]  # LD = CHAÎNE DU PLUGIN chargée telle quelle (dominance_locale + float_to_8bit du rvt embarqué + reclass_rvt_byte) : identique au LD du plugin à MNT égal (99,9996 %, 21 px à ±1 sur 4,8 M = arrondi flottant ; tests	est_ld_par_dalles_vs_plugin.py) ; ATTENTION generer_ld.py ARRONDIT au lieu de tronquer (±1 sur ~40 % des pixels vs le plugin, non corrigé : il fabrique les datasets) ; ombrage/relief/svf/cvat = recettes des GALERIES, PAS celles du plugin (corrélation 0,93-0,96 ; l'ombrage du plugin est un M-HS 3 bandes) ; LD dalle par dalle SANS COUTURE (marge lue chez les voisines via un VRT, rognage exact ; auto-contrôle --demo = identique au LD d'un bloc) -> ld_<dalle>.tif + ld.vrt vérifié + journal (OK / MEDIANE_HORS_PLAGE : le relief pentu éclaircit le LD, mesuré 2026-11-16 Vosges : médiane 98 à 0-5°, 133 à 20-25°, 200 au-delà de 40° — pas un défaut) ; reprise idempotente, écriture atomique ; pour les jeux de dalles clairsemés (une zone d'objets épars sur un département) où une mosaïque generer_ld serait un canevas géant vide
-.venv\Scripts\python.exe tools\couverture_lidar.py <dossier_dalles_mnt_ou_ld> <sortie> [--plugin <src du plugin>] [--procs 4] [--seuil 30]  # produit COUVERTURE du plugin hors plugin (Le Jeune et al. 2017 : % de cellules 1 m à ≥ 1 point sol dans un disque de 5 cellules, classes 2/6/9/66/67) sur les dalles du dossier : nuages LiDAR HD IGN (url_npl, User-Agent du plugin sinon 403) -> PDAL count calé sur la dalle km -> coverage_math + coverage_polygons du PLUGIN chargés tels quels (pas de copie) -> couverture_<dalle>.tif + couverture.vrt + zones_mal_couvertes.gpkg (< 30 %, ≥ 25 m²) ; PARITÉ prouvée (tests	est_couverture_lidar_vs_plugin.py, banc p18ref) : comptage PDAL binmode (sinon rayon 1,4 m), nuages voisins lus sur 2 m quand ils sont dans le dossier -> raster ET zones identiques au plugin à 100 % ; sans voisin, bordure de 2 cellules à 93-98 %
+.venv\Scripts\python.exe tools\generer_ld.py <mnt.tif> <sortie_ld.tif> [--procs N]  # LD 8 bits, rayons AUTO selon résolution (anneau 5-10 m constant), étirement fixe, CHAÎNE DU PLUGIN depuis le 2026-11-18 (identique au LD du plugin à 100 %, tests\test_ld_par_dalles_vs_plugin.py ; datasets antérieurs = ancienne conversion maison, ±1 sur ~40 % des px, non régénérés), auto-vérifié CONFORME ; --procs = tuiles en parallèle (sortie byte-identique vérifiée, ~1,5 Go RAM/process — pour les canevas géants)
+.venv\Scripts\python.exe tools\ld_par_dalles.py <dossier_dalles_mnt> <sortie> [--procs 6] [--marge-m 20] [--indice ld|ombrage|relief|svf|cvat]  # LD = CHAÎNE DU PLUGIN chargée telle quelle (dominance_locale + float_to_8bit du rvt embarqué + reclass_rvt_byte) : identique au LD du plugin à MNT égal (même fonction que generer_ld.ld_plugin) ; ombrage/relief/svf/cvat = recettes des GALERIES, PAS celles du plugin (corrélation 0,93-0,96 ; l'ombrage du plugin est un M-HS 3 bandes) ; LD dalle par dalle SANS COUTURE (marge lue chez les voisines via un VRT, rognage exact ; auto-contrôle --demo = identique au LD d'un bloc) -> ld_<dalle>.tif + ld.vrt vérifié + journal (OK / MEDIANE_HORS_PLAGE : le relief pentu éclaircit le LD, mesuré 2026-11-16 Vosges : médiane 98 à 0-5°, 133 à 20-25°, 200 au-delà de 40° — pas un défaut) ; reprise idempotente, écriture atomique ; pour les jeux de dalles clairsemés (une zone d'objets épars sur un département) où une mosaïque generer_ld serait un canevas géant vide
+.venv\Scripts\python.exe tools\couverture_lidar.py <dossier_dalles_mnt_ou_ld> <sortie> [--plugin <src du plugin>] [--procs 4] [--seuil 30]  # produit COUVERTURE du plugin hors plugin (Le Jeune et al. 2017 : % de cellules 1 m à ≥ 1 point sol dans un disque de 5 cellules, classes 2/6/9/66/67) sur les dalles du dossier : nuages LiDAR HD IGN (url_npl, User-Agent du plugin sinon 403) -> PDAL count calé sur la dalle km -> coverage_math + coverage_polygons du PLUGIN chargés tels quels (pas de copie) -> couverture_<dalle>.tif + couverture.vrt + zones_mal_couvertes.gpkg (< 30 %, ≥ 25 m²) ; PARITÉ prouvée (tests\test_couverture_lidar_vs_plugin.py, banc p18ref) : comptage PDAL binmode (sinon rayon 1,4 m), nuages voisins lus sur 2 m quand ils sont dans le dossier -> raster ET zones identiques au plugin à 100 % ; sans voisin, bordure de 2 cellules à 93-98 %
 .venv\Scripts\python.exe tools\planche_indices.py <mnt> <sortie> --emprise xmin ymin xmax ymax [--nom d] [--gpkg gt.gpkg]  # planche de TOUS les indices RVT + variantes (choix des canaux multicanaux) — MNT 1 m exigé, recettes VAT/CVAT/e3MSTP vérifiées sur l'install rvt-qgis
 D:\veille_irlande\venv_sam\Scripts\python.exe tools\proposer_polygones_irlande.py <points.gpkg> <ld.tif> <sortie.gpkg>  # propositions hybrides cercle+SAM (corpus Irlande, cf. /corpus-irlande) — venv_sam OBLIGATOIRE (torch)
 .venv\Scripts\python.exe tools\verif_polygones_irlande.py <points.gpkg> <propositions.gpkg>  # boucle de vérification des propositions (CONFORME requis avant revue humaine)
@@ -219,6 +219,22 @@ affiché dans le journal de fin de run et le rapport de traitement du plugin.
   avec sa cause ou corriger et relancer, et étendre le vérificateur à ce qui a manqué
   (cas vécus : replis SAM injustifiés, offset de classes deviné par courbes_eval, porte
   de parité ONNX aveugle à la permutation des requêtes).
+- **Témoin au hasard avant tout verdict automatique** (2026-11-18) : un contrôle qui classe
+  des entités (« décalé », « visible », « couvert »…) se lance d'abord sur des points tirés
+  au hasard dans la même emprise ; on n'annonce que l'ÉCART au témoin. Cas vécu : 92 % des
+  points miniers « décalés » au premier contrôle, alors que le témoin au hasard faisait
+  presque aussi bien (9-13 % contre 4 %) — la méthode ne distinguait rien.
+- **Le plugin est la seule référence de traitement** (2026-11-18) : un outil d'ici qui
+  produit ce que produit le plugin (LD, couverture, détection, fiabilité, projet stylé)
+  CHARGE ses modules tels quels (`generer_ld.ld_plugin`, `couverture_lidar.modules_plugin`)
+  ou fait tourner son pipeline (`run_plugin.py`) — jamais de réécriture. Chaque outil de ce
+  type a son test de parité dans `tests/` (lancé par `run_all.py`) : un écart après une mise
+  à jour du plugin se voit là. Divergences trouvées le 2026-11-17 : arrondi du LD,
+  couverture comptée au rayon, inférence maison (7/7 emprises à Dreux contre 6/7).
+- **Vocabulaire du plugin d'abord** (2026-11-18) : un terme qui peut nommer un produit du
+  plugin (couverture, fiabilité, indice, livrable, analyse…) s'entend AU SENS DU PLUGIN —
+  vérifier `src/app/services/vocabulaire.py` avant de l'interpréter (« la couverture » =
+  produit COUVERTURE + zones < 30 %, pas l'emprise des dalles).
 - **Après toute correction géométrique d'annotations** (géoréf, recalage, fusion) :
   `dedup_annotations.py` puis `revue_auto_annotations.py` avant découpe — les doublons
   inter-dalles n'apparaissent qu'une fois le géoréférencement juste (−433 fours, −345
@@ -457,6 +473,22 @@ chantier à la racine du disque.
   ouvert par QGIS ; témoin d'intégrité (effectif + sha256 WKB) avant/après tout run long.
 - Commit à chaque jalon vérifié (configs, manifests, outils, skills), pas en fin de
   chantier (deux jours non commités le 2026-09-08).
+- **Traitement long** (gabarit : `tools/ld_par_dalles.py`) : journal d'avancement écrit AU FIL
+  DE L'EAU (n/total, %) ; écriture atomique (`.part` puis renommage) et reprise idempotente
+  (ce qui existe est complet, on le saute) ; restes `.part` effacés au démarrage ; copies
+  Drive vérifiées par lecture LOCALE (jamais un stat Drive par fichier) avec 3 essais ;
+  `Get-PSDrive` avant chaque lot. Arrêter un ProcessPool = tuer aussi ses enfants
+  `multiprocessing.spawn` (sinon ils continuent d'écrire — vécu 2026-11-17).
+- **Routine de fin de journée** : pousser les commits (ce dépôt et `claude-plugins`) ;
+  `inventaire_donnees.py --verif` puis `build_site_donnees.py` ; Notion pour ce qui a changé
+  (`/archeologia:notion`) ; point des brouillons ouverts (chacun a son `CHANTIER.md` DÈS sa
+  création) ; toute action terminée réécrit sa note de manifest en `DÉCISION <date>:` dans la
+  foulée (une note périmée a induit en erreur 5 fois le 2026-11-16).
+- **Dossier de vérification pour un tiers** (gabarit : `docs/verification_mines_vosges_2026-11/`
+  sur le Drive) : projet QGIS 3.44 (`projet_qgis.py`), entités d'ORIGINE seules, indices de
+  relief sur TOUTE l'emprise des entités (pas seulement autour des cas), couverture du plugin
+  (`couverture_lidar.py`, raster décoché + zones < 30 %), un signet par cas, `LISEZ-MOI.md`
+  court ; viser la version simple d'abord et montrer une capture avant de déposer.
 
 ## Rasters externes (GSI, IGN WMS, .asc…) — pièges mesurés
 
@@ -533,7 +565,7 @@ Audit du workflow + consolidation (2026-08-31) : `docs/audit_workflow_2026-08.ht
 - Arbitrages pendants : aucun. Dept 44 : digitalisation **livrée le 2026-09-09** (après
   relance du 2026-07-16), déposée dans `zones/pays_de_la_loire/44_loire_atlantique/raw/`
   (`LiDAR_2024_2025_Digit_synthèse.gpkg` 3 882 polygones EPSG:2154, campagnes 2024/2025 ;
-  `MNT/` 1 319 dalles communales + 6 120 dalles km 0,5 m ; `docs/` rapports ; copie locale
+  `MNT/` 7 437 dalles km 0,5 m (CD44 2020, dont 4 illisibles à la source : LIDAR_367_6737 à 6740) + UNE seule dalle communale (Abbaretz) — et non 1 319 (constat 2026-11-17) ; `docs/` rapports ; copie locale
   `D:\data_regions\Loire Atlantique\`) ; reste à auditer (`/audit-dataset`) puis
   `/prepare-zone-training`.
   Vosges saônoises : résolu 2026-07-16 — Bourgogne-Franche-Comté confirmée par
