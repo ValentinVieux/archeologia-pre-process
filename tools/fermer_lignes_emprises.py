@@ -11,7 +11,10 @@ CRS : celui de la 1re couche, PROJETÉ en mètres exigé (L93 en France, CRS nat
 à l'étranger, règle 2026-11-16) ; les autres couches y sont reprojetées.
 
 Usage : python tools/fermer_lignes_emprises.py <lignes.gpkg> <sortie.gpkg>
-        [--couches enclos enceinte] [--aire-min 50] [--aire-max 25000]
+        [--couches enclos enceinte] [--aire-min 50] [--aire-max 25000] [--objets-multiples]
+--objets-multiples (2026-11-18, tumulus/mottes) : l'archéologue trace parfois plusieurs buttes d'un seul trait ou dans
+une seule entité -> chaque brin fermé = un objet, puis coupure aux étranglements (col <= 80 % de la largeur du plus
+petit morceau). Auto-contrôle : python tools/fermer_lignes_emprises.py --demo
 """
 import collections
 import glob
@@ -134,6 +137,78 @@ def fermer(geom, rayons=(2, 5, 10, 15, 20)):
     return None, "echec", None
 
 
+def _rayon_inscrit(p):
+    from shapely.ops import polylabel
+    return polylabel(p, tolerance=0.1).distance(p.exterior)
+
+
+def separer_etranglements(p, ratio=0.8, pas=0.25, r_min=3.0):
+    """Objets ponctuels tracés d'un seul trait (chapelet de tumulus) : érosion croissante jusqu'à ce que le polygone
+    se coupe en morceaux dont chacun est nettement plus large que l'étranglement (demi-largeur du col <= ratio x
+    rayon du plus petit morceau, morceaux de rayon >= r_min) ; chaque morceau = son noyau re-dilaté, recoupé par le
+    polygone (le col est partagé au plus proche). Récursif (chapelet de 3+). Un ovale sans col n'est jamais coupé."""
+    rmax = _rayon_inscrit(p)
+    e = pas
+    while e < rmax:
+        noyaux = [c for c in polygones_de(p.buffer(-e, join_style=1)) if c.area > 0.5]
+        if len(noyaux) >= 2:
+            rayons = [e + _rayon_inscrit(c) for c in noyaux]
+            if min(rayons) >= r_min and e <= ratio * min(rayons):
+                morceaux, pris = [], None
+                for c in sorted(noyaux, key=lambda c: -c.area):
+                    m = c.buffer(e, join_style=1).intersection(p)
+                    m = m.difference(pris) if pris is not None else m
+                    pris = m if pris is None else pris.union(m)
+                    morceaux += [q for q in polygones_de(m) if q.area > 1]
+                reste = p.difference(pris)  # cols non repris : rattachés au morceau le plus proche
+                for q in polygones_de(reste):
+                    k = min(range(len(morceaux)), key=lambda i: morceaux[i].distance(q))
+                    morceaux[k] = unary_union([morceaux[k], q])
+                return [s for m in morceaux for s in separer_etranglements(max(polygones_de(m), key=lambda x: x.area), ratio, pas, r_min)]
+        e += pas
+    return [p]
+
+
+def fermer_objets(geom, ecart_max=8.0):
+    """Une labellisation peut porter PLUSIEURS objets (buttes) : chaque brin qui se referme sur lui-même (extrémités
+    < max(ecart_max, 10 % de sa longueur)) devient son propre polygone, les brins ouverts restants passent par
+    fermer() ensemble ; puis chaque polygone est coupé à ses étranglements. -> [(polygone, methode)]."""
+    from shapely.geometry import LineString
+    brins = [l for l in (geom.geoms if hasattr(geom, "geoms") else [geom]) if l.length > 0]
+    out, ouverts = [], []
+    for b in brins:
+        c = list(b.coords)
+        if len(c) >= 4 and Point(c[0]).distance(Point(c[-1])) <= max(ecart_max, 0.1 * b.length):
+            out += [(q, "brin_ferme", 0.0) for q in polygones_de(make_valid(Polygon(c)))]
+        else:
+            ouverts.append(b)
+    if ouverts:
+        emp, methode, _ = fermer(unary_union(ouverts) if len(ouverts) > 1 else ouverts[0])
+        if emp is not None and not emp.is_empty:
+            lg = sum(b.length for b in ouverts)
+            pp = 0.0 if methode == "directe" else max(0.0, 1.0 - min(1.0, lg / sum(q.exterior.length for q in polygones_de(emp))))
+            out += [(q, methode, pp) for q in polygones_de(emp)]
+    res = []
+    for q, m, pp in out:
+        morceaux = separer_etranglements(q)
+        res += [(x, m if len(morceaux) == 1 else m + "+etranglement", pp) for x in morceaux]
+    return res
+
+
+def _demo_separer():
+    from shapely.geometry import Point as P
+    deux = unary_union([P(0, 0).buffer(10), P(18, 0).buffer(10)])
+    trois = unary_union([P(0, 0).buffer(10), P(18, 0).buffer(9), P(34, 2).buffer(8)])
+    from shapely import affinity
+    ovale = affinity.scale(P(0, 0).buffer(10), 2, 1)
+    assert len(separer_etranglements(deux)) == 2
+    assert len(separer_etranglements(trois)) == 3
+    assert len(separer_etranglements(ovale)) == 1 and len(separer_etranglements(P(0, 0).buffer(15))) == 1
+    m = separer_etranglements(deux)
+    assert abs(sum(x.area for x in m) - deux.area) < 1 and m[0].intersection(m[1]).area < 0.01
+    print("auto-contrôle séparation : OK")
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__,
@@ -143,6 +218,9 @@ def main():
     ap.add_argument("--couches", nargs="+", required=True)
     ap.add_argument("--aire-min", type=float, default=50)
     ap.add_argument("--aire-max", type=float, default=25000)
+    ap.add_argument("--objets-multiples", action="store_true",
+                    help="objets PONCTUELS (tumulus, mottes) : une labellisation peut en porter plusieurs (brins fermés "
+                         "séparés + coupure aux étranglements, champ `piece`) ; sans l'option : une labellisation = une emprise")
     a = ap.parse_args()
 
     autos, a_verifier, arbitrage = [], [], []
@@ -156,6 +234,25 @@ def main():
                 continue
             if len(list(polygonize(unary_union(r.geometry)))) > 1:
                 multi_cellules += 1
+            if a.objets_multiples:
+                pieces = fermer_objets(r.geometry)
+                if not pieces:
+                    arbitrage.append({"couche": couche, "fid_source": i, "raison": "infermable",
+                                      "longueur_m": round(r.geometry.length), "geometry": r.geometry})
+                for k, (emp, methode, part_ponts) in enumerate(pieces):
+                    rec = {"couche": couche, "fid_source": i, "piece": k, "methode": methode,
+                           "part_ponts": round(part_ponts, 3), "aire_m2": round(emp.area), "geometry": emp}
+                    if not (a.aire_min <= emp.area <= a.aire_max):
+                        arbitrage.append({"couche": couche, "fid_source": i, "raison": f"aire {round(emp.area)} m2 hors bornes",
+                                          "longueur_m": round(r.geometry.length), "geometry": r.geometry})
+                    elif part_ponts <= 0.10:
+                        autos.append(rec)
+                    elif part_ponts <= 0.30:
+                        a_verifier.append(rec)
+                    else:
+                        arbitrage.append({"couche": couche, "fid_source": i, "raison": f"ponts {part_ponts:.0%} du perimetre",
+                                          "longueur_m": round(r.geometry.length), "geometry": r.geometry})
+                continue
             emp, methode, d = fermer(r.geometry)
             if emp is None or emp.is_empty:
                 arbitrage.append({"couche": couche, "fid_source": i, "raison": "infermable",
@@ -189,4 +286,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--demo"]:
+        _demo_separer()
+    else:
+        main()

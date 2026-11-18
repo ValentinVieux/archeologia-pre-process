@@ -7,7 +7,9 @@ résolution, étirement fixe, NoData 255) : c'est generer_ld.ld_plugin (la chaî
 
 Usage :
     .venv\\Scripts\\python.exe tools\\ld_par_dalles.py <dossier_dalles_mnt> <dossier_sortie> [--procs 6] [--marge-m 20]
-        [--indice ld|ombrage|relief|svf|cvat]
+        [--indice ld|ombrage|relief|svf|cvat|mstp]
+--indice mstp (2026-11-18) : MSTP du PLUGIN (generer_ld.mstp_plugin, parité 100 %), 3 bandes, échelles métriques
+par défaut du plugin (large 50-200 m) : --marge-m >= 200 (sinon couture visible entre dalles, constaté en Bretagne).
 --indice (2026-11-17, défaut ld) : les autres indices des galeries de jugement, mêmes recettes que
 galerie_audit.planche (ombrage 315°/45°, relief local MNT - moyenne 10 m ±0,5 m, SVF r 10 m 0,7-1, VAT combiné) ;
 sorties <indice>_<dalle>.tif + <indice>.vrt, 8 bits 0-254 (NoData 255) ; marge portée à 30 m pour svf/cvat (rayon 20 m).
@@ -26,7 +28,7 @@ import rasterio
 from rasterio.windows import from_bounds
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generer_ld import ANNEAU_M, NODATA_OUT, ld_plugin  # noqa: E402
+from generer_ld import ANNEAU_M, NODATA_OUT, ld_plugin, mstp_plugin  # noqa: E402
 from mosaique_mnt import gdal_exe  # noqa: E402
 
 
@@ -65,6 +67,8 @@ def une_dalle(args):
             h, wd = t.height, t.width
             if indice == "ld":  # chaîne du plugin (2026-11-17 ; generer_ld arrondissait au lieu de tronquer : ±1)
                 ld = ld_plugin(t.read(1), t.nodata, rmin, rmax)
+            elif indice == "mstp":  # chaîne du plugin, 3 bandes (parité : tests/test_mstp_vs_plugin.py)
+                ld = mstp_plugin(t.read(1), t.nodata, res)[0]
             else:
                 z = t.read(1).astype("float64")
                 bad = ~np.isfinite(z) | (z < -1000) | ((z == t.nodata) if t.nodata is not None else False)
@@ -74,13 +78,14 @@ def une_dalle(args):
             # rognage à l'emprise exacte de la dalle
             fen = from_bounds(*b, t.transform).round_offsets().round_lengths()
             r0, c0 = int(fen.row_off), int(fen.col_off)
-            ld = ld[r0:r0 + prof["height"], c0:c0 + prof["width"]]
+            ld = ld[..., r0:r0 + prof["height"], c0:c0 + prof["width"]]
         tmp.unlink()
-        assert ld.shape == (prof["height"], prof["width"]), f"forme {ld.shape} != dalle"
-        out = prof | {"dtype": "uint8", "nodata": NODATA_OUT, "count": 1, "compress": "deflate", "driver": "GTiff"}
+        ld = ld if ld.ndim == 3 else ld[None]
+        assert ld.shape[1:] == (prof["height"], prof["width"]), f"forme {ld.shape} != dalle"
+        out = prof | {"dtype": "uint8", "nodata": NODATA_OUT, "count": ld.shape[0], "compress": "deflate", "driver": "GTiff"}
         tmp_out = sortie.with_suffix(".part.tif")
         with rasterio.open(tmp_out, "w", **out) as o:
-            o.write(ld.astype("uint8"), 1)
+            o.write(ld.astype("uint8"))
         tmp_out.replace(sortie)  # écriture atomique : une dalle présente est une dalle complète
         val = ld[ld != NODATA_OUT]
         med = float(np.median(val)) if val.size else float("nan")
@@ -99,7 +104,7 @@ def main() -> None:
     ap.add_argument("sortie", type=Path)
     ap.add_argument("--procs", type=int, default=6)
     ap.add_argument("--marge-m", type=float, default=20.0, help="marge lue chez les voisines (≥ rayon max 10 m)")
-    ap.add_argument("--indice", default="ld", choices=["ld", "ombrage", "relief", "svf", "cvat"])
+    ap.add_argument("--indice", default="ld", choices=["ld", "ombrage", "relief", "svf", "cvat", "mstp"])
     a = ap.parse_args()
     a.sortie.mkdir(parents=True, exist_ok=True)
     for f in a.sortie.glob("*.part.tif"):
@@ -118,6 +123,8 @@ def main() -> None:
     if r.returncode or "Skipping" in r.stdout + r.stderr:
         sys.exit(f"VRT MNT : {r.stdout}{r.stderr}")
     marge = max(a.marge_m, 30.0) if a.indice in ("svf", "cvat") else a.marge_m
+    if a.indice == "mstp" and marge < 200:
+        sys.exit("--indice mstp : --marge-m >= 200 (rayon de l'échelle large du plugin)")
     a_faire = [(str(vrt), d, a.sortie / f"{a.indice}_{d.name}", marge, a.indice) for d in dalles
                if not (a.sortie / f"{a.indice}_{d.name}").exists()]
     print(f"{len(dalles)} dalles, {len(dalles) - len(a_faire)} déjà faites, {len(a_faire)} à calculer ({a.procs} process)", flush=True)

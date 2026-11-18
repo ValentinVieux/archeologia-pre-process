@@ -57,6 +57,34 @@ def ld_plugin(z, nodata, rmin, rmax):
     return c["tilespec"].reclass_rvt_byte(octets, invalide)
 
 
+@__import__("functools").lru_cache(None)
+def _module_plugin(chemin):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"_plugin_{Path(chemin).stem}", PLUGIN / chemin)
+    m = importlib.util.module_from_spec(spec); sys.modules[spec.name] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+def mstp_plugin(z, nodata, res, lightness=None):
+    """MNT (bloc avec marge) -> MSTP 8 bits 3 bandes comme le plugin (moteur_indices.calculer_mstp : vis.mstp puis
+    float_to_8bit « mstp » = normalize_image value 0-1 + byte_scale, puis reclass_rvt_byte) ; échelles = défauts
+    MÉTRIQUES du plugin (indices_metres.en_px, large 50-200 m) et luminosité de rvt_naming.mstp_settings.
+    float_to_8bit recomposé (default.py du rvt embarqué importe osgeo, absent du venv) : parité 100 % au pixel
+    vérifiée par tests/test_mstp_vs_plugin.py. `lightness` None = défaut du plugin (0,9 au 2026-11-18 ; les runs
+    passés par Processing/rvt-qgis tronquaient à l'entier : « Li1p2 » = luminosité 1 effective)."""
+    c = chaine_ld_plugin()
+    px = _module_plugin("app/services/indices_metres.py").en_px({}, res)["mstp"]
+    reg = _module_plugin("pipeline/ign/products/rvt_naming.py").mstp_settings({})
+    ech = [tuple(int(px[f"{e}_scale_{k}"]) for k in ("min", "max", "step")) for e in ("local", "meso", "broad")]
+    invalide = ~np.isfinite(z) | ((z == nodata) if nodata is not None else False)
+    arr = c["vis"].mstp(dem=z.astype("float32").copy(), local_scale=ech[0], meso_scale=ech[1], broad_scale=ech[2],
+                        lightness=float(reg["lightness"] if lightness is None else lightness), ve_factor=float(reg["ve_factor"]), no_data=nodata)
+    norm = c["blend_func"].normalize_image(visualization="mstp", image=arr, min_norm=0.0, max_norm=1.0, normalization="value")
+    octets = c["vis"].byte_scale(data=norm, no_data=np.nan, c_min=0, c_max=1)
+    return np.stack([c["tilespec"].reclass_rvt_byte(b, invalide) for b in octets]), ech
+
+
 TUILE = 4096
 ANNEAU_M = (5.0, 10.0)          # anneau métrique constant (chaîne française)
 ETIREMENT = (0.5, 1.8)          # bornes FIXES du 8 bits (jamais par scène)
