@@ -154,19 +154,54 @@ def separer_etranglements(p, ratio=0.8, pas=0.25, r_min=3.0):
         if len(noyaux) >= 2:
             rayons = [e + _rayon_inscrit(c) for c in noyaux]
             if min(rayons) >= r_min and e <= ratio * min(rayons):
-                morceaux, pris = [], None
-                for c in sorted(noyaux, key=lambda c: -c.area):
-                    m = c.buffer(e, join_style=1).intersection(p)
-                    m = m.difference(pris) if pris is not None else m
-                    pris = m if pris is None else pris.union(m)
-                    morceaux += [q for q in polygones_de(m) if q.area > 1]
-                reste = p.difference(pris)  # cols non repris : rattachés au morceau le plus proche
-                for q in polygones_de(reste):
-                    k = min(range(len(morceaux)), key=lambda i: morceaux[i].distance(q))
-                    morceaux[k] = unary_union([morceaux[k], q])
-                return [s for m in morceaux for s in separer_etranglements(max(polygones_de(m), key=lambda x: x.area), ratio, pas, r_min)]
+                # coupe DROITE (demande utilisateur 2026-11-23) : la corde la plus courte du col entre les deux noyaux
+                # les plus proches ; chaque moitié est re-examinée (chapelet de 3+)
+                a, b = min(((x, y) for i, x in enumerate(noyaux) for y in noyaux[i + 1:]), key=lambda xy: xy[0].distance(xy[1]))
+                corde = _corde_du_col(p, a, b)
+                if corde is not None:
+                    from shapely.ops import split
+                    morceaux = [q for q in polygones_de(split(p, corde)) if q.area > 1]
+                    if len(morceaux) >= 2:
+                        return [s for m in morceaux for s in separer_etranglements(m, ratio, pas, r_min)]
         e += pas
     return [p]
+
+
+def _corde_du_col(p, a, b, n_pos=29, angles=range(-40, 41, 5)):
+    """Segment droit le plus court qui traverse `p` de bord à bord en séparant les noyaux `a` et `b` : positions
+    réparties entre leurs centres, orientations jusqu'à ±40° de la perpendiculaire à l'axe. Prolongé de 5 cm de
+    chaque côté pour que split() coupe franchement. None si aucune corde ne sépare a et b."""
+    import math
+    from shapely.geometry import LineString
+    from shapely.ops import split
+    ca, cb = a.centroid, b.centroid
+    ax, ay = cb.x - ca.x, cb.y - ca.y
+    L = math.hypot(ax, ay) or 1.0
+    ux, uy = ax / L, ay / L
+    grand = 4 * math.sqrt(p.area) + L
+    meilleure = None
+    for k in range(1, n_pos):
+        t = k / n_pos
+        mx, my = ca.x + t * ax, ca.y + t * ay
+        for deg in angles:
+            r = math.radians(deg)
+            dx, dy = -uy * math.cos(r) - ux * math.sin(r), ux * math.cos(r) - uy * math.sin(r)  # perpendiculaire tournée
+            ligne = LineString([(mx - grand * dx, my - grand * dy), (mx + grand * dx, my + grand * dy)])
+            inter = ligne.intersection(p)
+            segs = [s for s in (inter.geoms if hasattr(inter, "geoms") else [inter]) if s.geom_type == "LineString"]
+            if not segs:
+                continue
+            s = min(segs, key=lambda s: s.distance(Point(mx, my)))
+            if meilleure is not None and s.length >= meilleure.length:
+                continue
+            (x0, y0), (x1, y1) = s.coords[0], s.coords[-1]
+            n = s.length or 1.0
+            ex, ey = (x1 - x0) / n * 0.05, (y1 - y0) / n * 0.05
+            s = LineString([(x0 - ex, y0 - ey), (x1 + ex, y1 + ey)])
+            parts = polygones_de(split(p, s))
+            if len(parts) >= 2 and not any(q.intersects(a.representative_point()) and q.intersects(b.representative_point()) for q in parts):
+                meilleure = s
+    return meilleure
 
 
 def fermer_objets(geom, ecart_max=8.0):
@@ -188,6 +223,10 @@ def fermer_objets(geom, ecart_max=8.0):
             lg = sum(b.length for b in ouverts)
             pp = 0.0 if methode == "directe" else max(0.0, 1.0 - min(1.0, lg / sum(q.exterior.length for q in polygones_de(emp))))
             out += [(q, methode, pp) for q in polygones_de(emp)]
+    # un contour DANS un autre de la même labellisation = détail du même objet (plateforme sommitale d'une motte,
+    # motte 13 de Bretagne 2026-11-23), pas un objet de plus
+    out = [o for o in out if not any(o is not x and x[0].area > o[0].area and o[0].intersection(x[0]).area >= 0.9 * o[0].area
+                                     for x in out)]
     res = []
     for q, m, pp in out:
         morceaux = separer_etranglements(q)
@@ -206,6 +245,10 @@ def _demo_separer():
     assert len(separer_etranglements(ovale)) == 1 and len(separer_etranglements(P(0, 0).buffer(15))) == 1
     m = separer_etranglements(deux)
     assert abs(sum(x.area for x in m) - deux.area) < 1 and m[0].intersection(m[1]).area < 0.01
+    frontiere = m[0].boundary.intersection(m[1].boundary)  # coupe DROITE : la frontière commune est un segment
+    seg = frontiere if frontiere.geom_type == "LineString" else unary_union(frontiere)
+    assert seg.length > 0 and abs(seg.length - Point(seg.coords[0]).distance(Point(seg.coords[-1]))) < 0.05, "coupe non droite"
+    assert abs(seg.centroid.x - 9) < 1.5, f"coupe hors du col : x={seg.centroid.x:.1f}"
     print("auto-contrôle séparation : OK")
 
 
