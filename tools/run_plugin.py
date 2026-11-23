@@ -19,19 +19,26 @@ PLUGIN = Path.home() / "AppData/Roaming/QGIS/QGIS3/profiles/default/python/plugi
 
 
 class Rapporteur:
-    """ProgressReporter du plugin : tout part dans le terminal (et dans le journal que le plugin écrit lui-même)."""
+    """ProgressReporter du plugin : le canal utilisateur part dans le terminal, et TOUT part dans le logger
+    « archeologia_pipeline » aux mêmes niveaux que le QtProgressReporter de l'interface, que `file_logging` du
+    plugin écrit dans technique/journaux/pipeline_log_<ts>.txt (sans lui : pas de journal détaillé, et le rapport
+    du run perd ses avertissements et le nom daté de ses traces — vérif ie_smr du 2026-11-23)."""
+
+    USER_INFO = 25  # = progress_reporter.USER_INFO du plugin
 
     def __init__(self):
+        import logging
         self.erreurs = []
+        self._log = logging.getLogger("archeologia_pipeline")
 
     def _p(self, niveau, m):
         print(f"[{niveau}] {m}", flush=True)
 
-    def info(self, m): pass  # canal technique : déjà dans le journal du plugin
-    def error(self, m): self.erreurs.append(m); self._p("ERREUR", m)
-    def user_info(self, m): self._p("info", m)
-    def user_warning(self, m): self._p("alerte", m)
-    def user_success(self, m): self._p("ok", m)
+    def info(self, m): self._log.info(m)
+    def error(self, m): self.erreurs.append(m); self._log.error(m); self._p("ERREUR", m)
+    def user_info(self, m): self._log.log(self.USER_INFO, m); self._p("info", m)
+    def user_warning(self, m): self._log.warning(m); self._p("alerte", m)
+    def user_success(self, m): self._log.log(self.USER_INFO, m); self._p("ok", m)
     def user_info_transient(self, m, group): pass
     def stage(self, m): self._p("étape", m)
     def progress(self, pct): pass
@@ -76,7 +83,9 @@ def main() -> int:
     a.sortie.mkdir(parents=True, exist_ok=True)
     ctx = build_run_context(cfg)
     rap = Rapporteur()
-    ok = PipelineController().run(ctx, rap, CancelToken(threading.Event()))
+    from archeo.src.app.pipeline_controller import file_logging
+    with file_logging(ctx.output_dir, rap):  # comme run_view de l'interface : journal détaillé du run
+        ok = PipelineController().run(ctx, rap, CancelToken(threading.Event()))
     print("RÉSULTAT :", {True: "terminé", False: "échec", None: "annulé"}.get(ok, ok), "| erreurs :", len(rap.erreurs))
     if ok and getattr(rap, "couches", None):
         # livrable/projet.qgs écrit EXACTEMENT comme le fait l'interface en fin de run (run_view._on_load_layers puis
