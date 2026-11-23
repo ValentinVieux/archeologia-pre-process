@@ -1,0 +1,150 @@
+# Mapping GPKG entités — pays_de_la_loire/44_loire_atlantique (digitalisation CD44 LiDAR 2024-2025),
+# généré le 2026-11-18 depuis la taxonomie (audit du 2026-10-29, 0 inconnu : alias + ids exacts ; les valeurs
+# « ignored » de l'audit vont en exclure). Source = raw/LiDAR_2024_2025_Digit_synthèse.gpkg (copie locale
+# D:/data_regions/Loire Atlantique/data/Digitalisation_dept_44/). Toutes les entités sont des polygones EPSG:2154.
+gpkg_nom: 44_loire_atlantique_entites_l93.gpkg
+crs: 2154
+sources:
+  LiDAR_2024_2025_Digit_synthèse.gpkg:
+    champ: Type
+    valeurs:
+      allée couverte: dolmen
+      aménagements Militaire: amenagement_militaire
+      anomalie circulaire: circular_depression
+      anomalie parcellaire: parcellaire
+      anomalie topographique: anomalie_topographique
+      anomalie topographique et fossés: anomalie_topographique
+      atelier de tailleur de pierre: extraction
+      batterie: amenagement_militaire
+      bloc: extraction
+      blockhaus: amenagement_militaire
+      bâtiment: batiment
+      camp militaire: amenagement_militaire
+      camps de prisonniers allemands: amenagement_militaire
+      camps militaire: amenagement_militaire
+      carrière: extraction
+      carrière d'ardoise: extraction
+      carrière d'argile: extraction
+      carrière de meule: extraction
+      chapelle: batiment
+      charbonnières: charbonniere
+      chaussée: chaussee
+      chemin: chemin_creux
+      chemin creux: chemin_creux
+      château: fortification
+      château et aménagements: fortification
+      château et enclos: fortification
+      château et jardin: fortification
+      château fort: fortification
+      château fortifié: fortification
+      château non fortifié: fortification
+      cimetière: batiment
+      cimetière église: batiment
+      commanderie: batiment
+      couvent: batiment
+      demeure: batiment
+      digue: digue
+      dolmen: dolmen
+      enceinte: enceinte
+      enceinte et production métallurgique: enceinte
+      enclos: enclos
+      enclos et parcellaire: enclos
+      enclos ou bâtiment: enclos
+      enclos ou fossé: enclos
+      enclos ou jardin: enclos
+      enclos quadrangulaire: enclos
+      exploitation minière: extraction
+      extraction: extraction
+      extraction ardoisière: extraction
+      extraction de phtanite: extraction
+      faisceau viaire: voie
+      ferriers: ferrier
+      fort: fortification
+      fortification: fortification
+      fossé: fosse
+      fossés: fosse
+      fossés (réseau de): fosse
+      fossés et talus: talus_fosse
+      four à chaux: four
+      groupe de menhirs: menhir
+      habitat: batiment
+      habitat et chapelle: batiment
+      hameau: batiment
+      logis: batiment
+      maison: batiment
+      maison forte: fortification
+      manoir: batiment
+      manoir et fortifications: fortification
+      menhir: menhir
+      mine: extraction
+      monastère: batiment
+      motte castrale: motte
+      motte et tour: motte
+      moulin: moulin
+      moulin à eau: moulin
+      occupation: batiment
+      oppidum: fortification
+      parcellaire: parcellaire
+      pigeonnier: batiment
+      poste t.s.f: amenagement_militaire
+      prieuré: batiment
+      puits de mine: extraction
+      réseau parcellaire: parcellaire
+      réseau parcellaire et chemin: voie
+      stèle: batiment
+      système d'enclos: enclos
+      système d'enclos et voie: enclos
+      système de fossés: fosse
+      talus: talus
+      talus d'enceinte: talus
+      talus et fossé: talus_fosse
+      talus semi circulaire: talus
+      temple: batiment
+      terrasse: anomalie_topographique
+      terril: extraction
+      tombe à couloir: dolmen
+      trous de bombes: cratere
+      tumulus: tumulus
+      villa: batiment
+      voie: voie
+      voie et constructions défensives: fortification
+      voie, tracé secondaire: voie
+      voies: voie
+      zone d'extraction: extraction
+      édifice fortifié: fortification
+      église: batiment
+      éléments défensif: fortification
+      éperon barré: eperon_barre
+    exclure:
+    - aménagement d'eau
+    - aménagement de cours d'eau
+    - aménagement hydraulique
+    - aménagement lié à la navigation
+    - bassin
+    - cale
+    - canal de dérivation
+    - chaussée de moulin
+    - chaussée de moulin, passage à gué
+    - chemin et gué
+    - chemins
+    - fontaine
+    - forge
+    - franchissement
+    - gare
+    - garenne
+    - gué
+    - hippodrome
+    - moulin et chaussée
+    - moulin à vent
+    - passage à gué
+    - pont
+    - pont et moulin
+    - port
+    - productions métallurgique
+    - pêcherie
+    - réseau de chemin
+    - thermes
+    - théâtre
+    - verrerie
+    - vivier
+    - voie ferrée

@@ -28,7 +28,7 @@ import rasterio
 from rasterio.windows import from_bounds
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generer_ld import ANNEAU_M, NODATA_OUT, ld_plugin, mstp_plugin  # noqa: E402
+from generer_ld import ANNEAU_M, NODATA_OUT, ld_plugin, mstp_plugin, version_plugin  # noqa: E402
 from mosaique_mnt import gdal_exe  # noqa: E402
 
 
@@ -49,7 +49,7 @@ def indice_01(nom, z, res):
 
 
 def une_dalle(args):
-    vrt, dalle, sortie, marge_m, indice = args
+    vrt, dalle, sortie, marge_m, indice, version = args
     try:
         with rasterio.open(dalle) as d:
             b, res, prof = d.bounds, abs(d.res[0]), d.profile
@@ -86,6 +86,7 @@ def une_dalle(args):
         tmp_out = sortie.with_suffix(".part.tif")
         with rasterio.open(tmp_out, "w", **out) as o:
             o.write(ld.astype("uint8"))
+            o.update_tags(PLUGIN=version, INDICE=indice)
         tmp_out.replace(sortie)  # écriture atomique : une dalle présente est une dalle complète
         val = ld[ld != NODATA_OUT]
         med = float(np.median(val)) if val.size else float("nan")
@@ -125,7 +126,17 @@ def main() -> None:
     marge = max(a.marge_m, 30.0) if a.indice in ("svf", "cvat") else a.marge_m
     if a.indice == "mstp" and marge < 200:
         sys.exit("--indice mstp : --marge-m >= 200 (rayon de l'échelle large du plugin)")
-    a_faire = [(str(vrt), d, a.sortie / f"{a.indice}_{d.name}", marge, a.indice) for d in dalles
+    version = version_plugin()
+    with open(a.sortie / "journal.txt", "a", encoding="utf-8") as j:
+        j.write(f"# plugin {version}" + chr(10))  # une reprise sur une autre branche du plugin se voit au journal
+    deja = set()
+    for f in sorted(a.sortie.glob(f"{a.indice}_*.tif")):  # une dalle SANS version (avant 2026-11-23) compte comme étrangère
+        with rasterio.open(f) as o:
+            deja.add(o.tags().get("PLUGIN", "sans version"))
+    if deja and deja != {version}:
+        sys.exit(f"refus : {a.sortie} contient des dalles du plugin {sorted(deja)} et le plugin est maintenant {version} — "
+                 "repartir d'un dossier vide (dalles d'une autre version = images incohérentes)")
+    a_faire = [(str(vrt), d, a.sortie / f"{a.indice}_{d.name}", marge, a.indice, version) for d in dalles
                if not (a.sortie / f"{a.indice}_{d.name}").exists()]
     print(f"{len(dalles)} dalles, {len(dalles) - len(a_faire)} déjà faites, {len(a_faire)} à calculer ({a.procs} process)", flush=True)
     with open(a.sortie / "journal.txt", "a", encoding="utf-8") as j, \

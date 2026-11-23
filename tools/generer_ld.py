@@ -46,6 +46,17 @@ def chaine_ld_plugin():
     return d
 
 
+@__import__("functools").lru_cache(None)
+def version_plugin() -> str:
+    """« <branche>@<commit>[+modifié] » du clone du plugin dont la chaîne est chargée : nos outils lisent le clone
+    tel qu'il est au moment du calcul, et sa branche change (constat 2026-11-23 : LD du 44 calculé le 17/11 sur
+    une autre branche, ±1-2 niveaux sur ~80 % des px vs le plugin de dev). Écrit dans chaque sortie (tag PLUGIN)."""
+    import subprocess
+    git = lambda *a: subprocess.run(["git", "-C", str(PLUGIN.parent), *a], capture_output=True, text=True).stdout.strip()
+    modifie = "+modifié" if git("status", "--porcelain", "--", "src/pipeline") else ""
+    return f"{git('branch', '--show-current') or 'détaché'}@{git('rev-parse', '--short', 'HEAD')}{modifie}"
+
+
 def ld_plugin(z, nodata, rmin, rmax):
     """MNT (bloc avec marge) -> LD 8 bits exactement comme le plugin (NaN et `nodata` = NoData 255)."""
     c = chaine_ld_plugin()
@@ -147,6 +158,7 @@ def main() -> None:
             ch = min(src.width, c0 + w + marge)
             specs.append((str(a.mnt), cl, rl, ch, rh, r0, c0, h, w, rmin, rmax, src.nodata))
     with rasterio.open(a.sortie, "w", **profil) as dst:
+        dst.update_tags(PLUGIN=version_plugin(), ANNEAU_M=f"{rmin * res:g}-{rmax * res:g}")
         if a.procs <= 1:
             for i, spec in enumerate(specs):
                 c0, r0, w, h, sortie = _tuile_ld(spec)

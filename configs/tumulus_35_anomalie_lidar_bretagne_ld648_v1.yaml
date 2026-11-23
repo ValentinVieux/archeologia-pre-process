@@ -1,0 +1,41 @@
+# Dataset tumulus + mottes castrales — Bretagne (chantier tumulus_648_v1, 2026-11-23).
+# Emprises : tracés de l'archéologue fermés par fermer_lignes_emprises --objets-multiples (tracés multiples séparés,
+# coupe droite au col), revue humaine complète le 2026-11-23 (88 objets : 64 tumulus, 24 mottes) — annotation NON
+# exhaustive : des buttes non tracées peuvent tomber dans les tuiles.
+# LD 1 m (anneau 5-10 m) = le même raster que enclos_fr_bretagne_ld648_v1 (alignement contrôlé alors).
+# Split : blocs de 2 km REPRIS de manifests/split/enclos_fr_bretagne_ld648_v1.yaml (--split-depuis), pour qu'aucun
+# bloc de test des enclos ne passe en entraînement ici (et inversement).
+# Couches `ignorer` : buttes/mégalithes non entraînés — jamais en tuile négative.
+# GSD 1 m pour la v1 ; v2 à 0,5 m prévue pour comparer (décision 2026-11-23).
+dataset: tumulus_35_anomalie_lidar_bretagne_ld648_v1
+zone: bretagne/35_anomalie_lidar_bretagne
+raster: D:/veille_irlande/corpus_enclos_fr/ld/bretagne_ld_1m.vrt  # = Drive zones/bretagne/35_anomalie_lidar_bretagne/raw/MNT/ld_1m_enclos/
+gpkg: D:/brouillons/tumulus_648_v1/bretagne/anomalie_lidar_bretagne_buttes_l93_v1.gpkg  # = Drive zones/bretagne/35_anomalie_lidar_bretagne/training/vecteurs/anomalie_lidar_bretagne_buttes_l93_v1.gpkg
+couches:
+  tumulus:
+    classe: tumulus
+  motte:
+    classe: motte
+  dolmen:
+    ignorer: true
+    buffer_m: 5
+  megalithe:
+    ignorer: true
+    buffer_m: 5
+  menhir:
+    ignorer: true
+    buffer_m: 5
+  enclos_funeraire:
+    ignorer: true
+    buffer_m: 5
+tuile_px: 648
+bloc_m: 2000
+split:
+  train: 70
+  valid: 20
+  test: 10
+negatifs_pct: 10
+min_couverture_valide: 0.5
+min_visibilite_annotation: 0.5
+nodata_supplementaire: null
+assign_crs: null
