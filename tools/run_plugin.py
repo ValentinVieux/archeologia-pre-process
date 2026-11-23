@@ -5,7 +5,10 @@ Règle utilisateur 2026-11-17 : tout test de détection se rend comme le plugin.
 
 Usage (Python de QGIS 3.44, PAS le venv) :
     C:\\OSGeo4W\\bin\\python-qgis.bat tools\\run_plugin.py --mnt <dossier de dalles MNT> --sortie <dossier>
-        --entites charbonniere [enclos ...] [--plugin <racine du plugin>] [--nom <nom de l'analyse>]
+        --entites charbonniere [enclos ...] [--indices LD SLRM ...|tous] [--plugin <racine du plugin>] [--nom <nom de l'analyse>]
+--indices (2026-11-23) : indices cochés à l'étape 2, comme dans l'interface ; « tous » = tous les indices de
+visualisation du plugin (+ MNT). Sans --entites : run d'indices seul (détection désactivée), pour choisir les indices
+d'un dataset en les regardant dans QGIS.
 Mode « MNT existants » du plugin : il calcule lui-même le LD (et les indices des modèles) depuis le MNT fourni.
 Amorçage QGIS/Processing hors écran = dev/rendu_hors_ecran.py du plugin (réutilisé, pas copié).
 """
@@ -53,7 +56,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mnt", type=Path, required=True)
     ap.add_argument("--sortie", type=Path, required=True)
-    ap.add_argument("--entites", nargs="+", required=True, help="ids d'entités du catalogue (ex. charbonniere)")
+    ap.add_argument("--entites", nargs="*", default=[], help="ids d'entités du catalogue (ex. charbonniere)")
+    ap.add_argument("--indices", nargs="*", default=[], help="produits du plugin à cocher (LD, SLRM, MSTP…) ou « tous »")
     ap.add_argument("--plugin", type=Path, default=PLUGIN)
     ap.add_argument("--nom", default="")
     a = ap.parse_args()
@@ -70,13 +74,22 @@ def main() -> int:
 
     installes = discover_installed_models(a.plugin / "data" / "models")
     catalogue = load_entities_catalog(a.plugin / "data" / "entities_catalog.json")
-    runs = resolve_runs_from_entities(a.entites, {}, installes, catalogue)
-    if not runs:
+    if not a.entites and not a.indices:
+        print("rien à faire : --entites et/ou --indices"); return 2
+    runs = resolve_runs_from_entities(a.entites, {}, installes, catalogue) if a.entites else []
+    if a.entites and not runs:
         print(f"aucune analyse pour {a.entites} : entité inconnue ou sans modèle installé"); return 2
     cfg = ConfigManager(a.plugin).default_config()
     cfg["app"]["files"].update({"output_dir": str(a.sortie), "data_mode": "existing_mnt",
                                 "existing_mnt_dir": str(a.mnt), "nom_analyse": a.nom or a.sortie.name})
-    cfg["computer_vision"].update({"enabled": True, "runs": runs, "selected_entities": list(a.entites)})
+    cfg["computer_vision"].update({"enabled": bool(runs), "runs": runs, "selected_entities": list(a.entites)})
+    from archeo.src.app.run_context import _VISUALIZATION_PRODUCTS
+    voulus = ["MNT", *_VISUALIZATION_PRODUCTS] if [i.lower() for i in a.indices] == ["tous"] else a.indices
+    inconnus = [i for i in voulus if i not in cfg["processing"]["products"]]
+    if inconnus:
+        print(f"indices inconnus du plugin : {inconnus} (connus : {sorted(cfg['processing']['products'])})"); return 2
+    for i in voulus:
+        cfg["processing"]["products"][i] = True
     for r in runs:  # l'indice que chaque modèle lit, coché comme à l'étape 2 de l'interface
         cfg["processing"]["products"][r.get("target_rvt") or "LD"] = True
     print("analyses :", [(r["model"], r.get("target_rvt"), r.get("selected_classes")) for r in runs], flush=True)
