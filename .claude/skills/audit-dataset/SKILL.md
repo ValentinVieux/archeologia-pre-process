@@ -66,7 +66,15 @@ pris dans les autres zones. Procédure standard :
    visible, légende fid · taille · champs ; chaque indice se masque aussi par sa case. Puis, par
    entité de référence, jusqu'à 2 exemples par zone dans 2 zones (cadre vert, zone en légende) ;
    un LD 8 bits livré s'affiche tel quel en un panneau. SVF/LD/VAT exigent rvt (plugin rvt-qgis).
-4. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
+4. `--zone <zone_id>` quand la livraison est déjà une zone (ses propres entités ne sont pas une référence). Lire la
+   section « ensembles » AVANT les valeurs : une paire de types qui se touchent (motte + enceinte + fossé) pose la
+   question « un site en plusieurs couches → classe d'ensemble ou classes séparées ? ».
+5. **Ré-audit d'une zone déjà auditée** (0 inconnu) : propositions = mappings existants, on juge TOUTES les valeurs ;
+   signaler un alias devenu discutable (entité plus précise créée depuis, ex. « enclos funéraire » → enclos alors que
+   `enclos_funeraire` existe : l'alias ne se modifie pas, l'écart se règle dans la config vecteurs_<zone>.yaml) ; et
+   inventorier `training/vecteurs/` de la zone : les annotations déjà retravaillées (emprises, ajouts manuels —
+   Bretagne : 174 enclos ajoutés à la main en 2026-08) sont la base, pas les seuls tracés livrés.
+6. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
    avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 
 ## Étape 4 — Clusteriser les variantes
