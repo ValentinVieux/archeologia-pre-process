@@ -112,6 +112,9 @@ def main() -> None:
             cats = [QgsRendererCategory(val_, symbole(g, couleur_de(val_)),
                                         f"{val_} ({sum(1 for f in v.getFeatures() if str(f[categorie]) == val_)})")
                     for val_ in valeurs]
+            # catégorie « toutes les autres valeurs » (valeur vide) : une entité DESSINÉE pendant la revue, champ de
+            # catégorie vide, resterait invisible sinon (vécu 2026-11-24 : ajout « disparu » à l'enregistrement)
+            cats.append(QgsRendererCategory("", symbole(g, "255,255,255"), "autres / ajouts (champ vide)"))
             v.setRenderer(QgsCategorizedSymbolRenderer(categorie, cats))
         else:
             v.setRenderer(QgsSingleSymbolRenderer(symbole(g, couleur_de(comme) if comme else "230,30,30")))
