@@ -46,9 +46,10 @@ def main() -> None:
         assert zc is not None and not np.isnan(zc).any(), "raccord des deux dalles"
         assert src.fichiers(499_000, 6_699_000, 499_500, 6_699_500) == []
 
-        g = gpd.GeoDataFrame({"Type": ["butte", "butte", "gare"], "Doute": ["non", "oui", "non"]},
+        g = gpd.GeoDataFrame({"Type": ["butte", "butte", "gare", "butte"], "Doute": ["non", "oui", "non", "oui"]},
                              geometry=[box(500_480, 6_700_480, 500_520, 6_700_520), box(501_470, 6_700_470, 501_530, 6_700_530),
-                                       Polygon([(500_100, 6_700_100), (500_150, 6_700_100), (500_125, 6_700_140)])], crs="EPSG:2154")
+                                       Polygon([(500_100, 6_700_100), (500_150, 6_700_100), (500_125, 6_700_140)]),
+                                       box(500_530, 6_700_490, 500_545, 6_700_505)], crs="EPSG:2154")  # 4e = voisine de la 1re
         vec = t / "livraison.gpkg"
         g.to_file(vec, driver="GPKG")
         props = t / "props.json"
@@ -68,6 +69,22 @@ def main() -> None:
         assert 'class="ann"' in html and "<path d=" in html and 'id="ann"' in html  # calque annotation masquable
         assert "aucune zone n'a de couche" in html  # butte : référence 'butte' non fournie dans refs.json
         assert "référence : ignorer" not in html
+        assert 'id="ensembles"' not in html
+        assert "1 autre(s) annotation(s) dans la vue" in html and 'class="c"' in html  # voisine dessinée sur la vignette de la 1re  # aucune paire de valeurs différentes à moins de 20 m
+
+        # ensembles : motte + enceinte à 2 m l'une de l'autre (château à motte en 2 couches), tumulus isolé
+        g2 = gpd.GeoDataFrame({"Type": ["motte", "enceinte", "tumulus"]},
+                              geometry=[box(0, 0, 10, 10), box(12, 0, 40, 30), box(500, 500, 510, 510)], crs="EPSG:2154")
+        assert ga.ensembles(g2, "Type", 20.0) == [("enceinte", "motte", [(1, 0)])], ga.ensembles(g2, "Type", 20.0)
+        assert ga.ensembles(g2, "Type", 1.0) == []
+
+        # références automatiques : la zone auditée est exclue
+        zone = lambda zid: {"zone": f"r/{zid}", "zone_id": zid, "gpkg_courant": "e.gpkg",
+                            "gpkg_entites": [{"fichier": "e.gpkg", "chemin": f"r/{zid}/e.gpkg", "couches": [{"nom": "motte", "n": 5}]}],
+                            "raw": {"niveau1": {"MNT": {}}}}
+        (t / "inventaire.json").write_text(json.dumps({"zones": [zone("35_a"), zone("44_b")]}), encoding="utf-8")
+        assert [r["zone"] for r in ga.references_auto(str(t), {"motte"}, 2)["motte"]] == ["35_a", "44_b"]
+        assert [r["zone"] for r in ga.references_auto(str(t), {"motte"}, 2, exclure="35_a")["motte"]] == ["44_b"]
     print("OK")
 
 

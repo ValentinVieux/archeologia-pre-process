@@ -7,6 +7,7 @@ Usage :
         [--propositions <json>] [--references-auto <racine zones>] [--references <json>]
         [--out <dossier>] [--n 3] [--ref-n 2] [--ref-zones 2] [--fenetre 300] [--fenetre-max 1000]
         [--indices ombrage relief svf ld cvat] [--couche <nom>] [--legende <champ> ...] [--valeurs <v> ...] [--ouvrir]
+        [--zone <zone_id auditée>] [--ensembles 20]
 
 Pour chaque valeur distincte du champ (effectif décroissant) : N exemples pris à intervalles réguliers
 dans l'ordre des entités (déterministe, sans tirage), puis, si une proposition existe pour la valeur,
@@ -26,6 +27,10 @@ proposition affichée en badge, tous servent à chercher des références ; "ign
 `--references-auto` : lit <racine>/inventaire.json (tools/inventaire_donnees.py) et prend, pour chaque
 entité, les zones dont le GPKG courant porte une couche de ce nom et qui ont un dossier MNT dans raw/.
 `--references` : JSON {entite: [{"vecteur", "couche", "mnt", "zone"}]} pour forcer les références.
+`--zone` : id de la zone auditée, exclue des références automatiques (ses entités ne sont pas une référence).
+`--ensembles M` (défaut 20 m, 0 = sans) : section des paires de valeurs DIFFÉRENTES dont des entités se touchent
+à moins de M m — un même site tracé en plusieurs couches (motte + enceinte + fossé d'un château à motte) —, avec
+2 exemples par paire (1re valeur en rouge, 2e en bleu) : la question de mapping devient « classe d'ensemble ou non ».
 Sortie : <out>/index.html + img/ (défaut audits/<nom-normalisé du DOSSIER du vecteur>/galerie_<champ>/).
 Lecture seule ; CPU seulement ; étape 3bis obligatoire de /audit-dataset avant toute question de mapping.
 """
@@ -47,6 +52,7 @@ import numpy as np
 import rasterio
 from PIL import Image
 from rasterio.windows import from_bounds
+from shapely.geometry import box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from audit.scan import normalize  # noqa: E402
@@ -253,13 +259,30 @@ def exemples(g: gpd.GeoDataFrame, champ: str, n: int, fenetre_max: float, valeur
             for val, eff in col.value_counts().items() if not valeurs or val in valeurs]
 
 
-def references_auto(racine: str, entites: set[str], ref_zones: int) -> dict:
-    """{entite: [{vecteur, couche, mnt, zone}]} depuis <racine>/inventaire.json."""
+def ensembles(g: gpd.GeoDataFrame, champ: str, distance: float) -> list[tuple[str, str, list[tuple]]]:
+    """Paires de VALEURS DIFFÉRENTES dont des entités se touchent à moins de `distance` m (château à motte tracé en
+    motte + enceinte + fossé, constat 2026-11-24) -> [(val_a, val_b, [(i, j), ...])] par effectif décroissant."""
+    col = g[champ].astype(str).str.strip()
+    tampon = gpd.GeoDataFrame({"v": col}, geometry=g.geometry.buffer(distance / 2), crs=g.crs)
+    j = gpd.sjoin(tampon, tampon, predicate="intersects")
+    j = j[(j.index < j["index_right"]) & (j["v_left"] != j["v_right"])]
+    paires = {}
+    for i, r in j.iterrows():
+        a, b = sorted((r["v_left"], r["v_right"]))
+        paires.setdefault((a, b), []).append((i, int(r["index_right"])) if a == r["v_left"] else (int(r["index_right"]), i))
+    return sorted(((a, b, l) for (a, b), l in paires.items()), key=lambda t: -len(t[2]))
+
+
+def references_auto(racine: str, entites: set[str], ref_zones: int, exclure: str | None = None) -> dict:
+    """{entite: [{vecteur, couche, mnt, zone}]} depuis <racine>/inventaire.json ; `exclure` = zone auditée (ses
+    propres entités ne sont pas une référence, constat 2026-11-24)."""
     inv = json.load(open(os.path.join(racine, "inventaire.json"), encoding="utf-8"))
     out = {}
     for ent in entites:
         cands = []
         for z in inv.get("zones", []):
+            if exclure and exclure in (z.get("zone_id"), z.get("zone"), os.path.basename(str(z.get("zone", "")))):
+                continue
             courant = z.get("gpkg_courant") if isinstance(z.get("gpkg_courant"), str) else (z.get("gpkg_courant") or {}).get("fichier")
             gp = next((x for x in z.get("gpkg_entites", []) if x.get("fichier") == courant), None)
             if not gp:
@@ -296,7 +319,8 @@ h3{font-size:13px;margin:10px 0 4px;color:#52514e;text-transform:uppercase;lette
 .p{position:relative;flex:0 0 auto;width:300px}.p img{width:100%;display:block;border:1px solid #e1e0d9;border-radius:3px}
 .p.refer img{border-color:#1baf7a}.p svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .p .t{position:absolute;left:4px;top:3px;font-size:11px;background:rgba(252,252,251,.8);padding:0 4px;border-radius:3px;color:#0b0b0b}
-.ann path,.ann circle{fill:none;stroke:#e34948;stroke-width:1.5}
+.ann path,.ann circle{fill:none;stroke:#e34948;stroke-width:1.5}.ann .b path,.ann .b circle{stroke:#2a78d6}.ann .c path,.ann .c circle{stroke:#f0a020;stroke-width:1;stroke-dasharray:4 3}
+.ens td{padding:1px 8px;font-size:13px}.ens .a{color:#e34948}.ens .bb{color:#2a78d6}
 body.sans-ann .ann{display:none}
 .vide{color:#898781;font-size:12px}
 @media(prefers-color-scheme:dark){body{background:#0d0d0d;color:#f0efec}header,.toc,section{background:#1a1a19;border-color:#2c2c2a}
@@ -311,6 +335,8 @@ document.addEventListener('keydown',e=>{if(e.key==='a'||e.key==='A'){ca.checked=
 def ex_html(e: dict, ref: bool = False) -> str:
     cap = (f'<b>{escape(e.get("zone", ""))} · ' if ref else "<b>") + f'fid {e["fid"]}</b> · {escape(e["taille"])}'
     cap += "".join(f" · {escape(k)} : {escape(v)}" for k, v in e.get("legende", {}).items() if v)
+    if e.get("vois"):
+        cap += f' · <span style="color:#f0a020">+ {e["vois"]} autre(s) annotation(s) dans la vue (tireté orange)</span>'
     W, H, bar = e["W"], e["H"], e["bar_px"]
     pans = "".join(
         f'<div class="p{" refer" if ref else ""}" data-i="{p["indice"]}"><img loading="lazy" src="{escape(p["img"])}" alt="">'
@@ -320,9 +346,18 @@ def ex_html(e: dict, ref: bool = False) -> str:
     return f'<div class="ex"><div class="cap">{cap}</div><div class="panels">{pans}</div></div>'
 
 
-def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict, indices: list[str]) -> None:
-    toc = "".join(f'<a href="#{s["id"]}">{escape(s["valeur"])} <span style="color:#898781">{s["effectif"]}</span></a>' for s in sections)
+def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict, indices: list[str],
+         ens: list[dict] | None = None, distance: float = 0) -> None:
+    toc = ('<a href="#ensembles"><b>ensembles</b></a>' if ens else "") + "".join(f'<a href="#{s["id"]}">{escape(s["valeur"])} <span style="color:#898781">{s["effectif"]}</span></a>' for s in sections)
     body = []
+    if ens:
+        lignes = "".join(f'<tr><td class="a">{escape(e["a"])}</td><td class="bb">{escape(e["b"])}</td><td>{e["n"]} paire(s)</td></tr>' for e in ens)
+        html = (f'<section id="ensembles"><h2>Ensembles <span class="n">entités de types DIFFÉRENTS à moins de {distance:.0f} m '
+                f'(un même site tracé en plusieurs couches ?) — rouge = 1re valeur, bleu = 2e</span></h2><table class="ens">{lignes}</table>')
+        for e in ens:
+            if e["exemples"]:
+                html += f'<h3>{escape(e["a"])} + {escape(e["b"])} ({e["n"]})</h3>' + "".join(ex_html(x) for x in e["exemples"])
+        body.append(html + "</section>")
     for s in sections:
         prop = props.get(s["valeur"], "")
         ids = [p.strip() for p in prop.split("|") if p.strip()] if prop else []
@@ -365,6 +400,9 @@ def main(argv=None) -> int:
     ap.add_argument("--references-auto", default=None, help="racine zones (lit inventaire.json)")
     ap.add_argument("--references", default=None, help="JSON {entite: [{vecteur, couche, mnt, zone}]}")
     ap.add_argument("--valeurs", nargs="*", default=None, help="ne traiter que ces valeurs")
+    ap.add_argument("--zone", default=None, help="id de la zone auditée : exclue des références automatiques")
+    ap.add_argument("--ensembles", type=float, default=20.0, metavar="M",
+                    help="section des paires de valeurs différentes à moins de M m (0 = sans)")
     ap.add_argument("--paralleles", type=int, default=4)
     ap.add_argument("--max-index", type=int, default=MAX_INDEX_OUVERTURE,
                     help="rasters sans grille dans le nom indexés au plus (fenêtres MNT locales d'une galerie multi-pays : relever)")
@@ -388,7 +426,7 @@ def main(argv=None) -> int:
     entites = {p.strip() for val, _, _ in sel for p in (props.get(val) or "").split("|") if p.strip() and p.strip() != "ignorer"}
     refs_def = json.load(open(a.references, encoding="utf-8")) if a.references else {}
     if a.references_auto:
-        for ent, lst in references_auto(a.references_auto, entites - set(refs_def), a.ref_zones).items():
+        for ent, lst in references_auto(a.references_auto, entites - set(refs_def), a.ref_zones, a.zone).items():
             refs_def[ent] = lst
     sources_ref, taches_ref = {}, []
     for ent, lst in refs_def.items():
@@ -406,10 +444,10 @@ def main(argv=None) -> int:
                 taches_ref.append((ent, r["zone"], i, gr, fid, sr))
     print(f"{len(taches_ref)} planches de référence à rendre pour {len(entites)} entités", flush=True)
 
-    def rendre(g_, src_, fid, base, legende):
+    def rendre(g_, src_, fid, base, legende, autre=None):
         row = g_.loc[fid]
         geom = row.geometry
-        b = geom.bounds
+        b = geom.union(autre).bounds if autre is not None else geom.bounds
         cote = max(a.fenetre, 1.3 * max(b[2] - b[0], b[3] - b[1]))
         if cote > 3 * a.fenetre_max:  # ouvrage de plusieurs km (Danevirke…) : planche ingérable en mémoire, on saute
             print(f"  fid {fid} : entité de {cote / 1.3:.0f} m > 3 × --fenetre-max, planche sautée", flush=True)
@@ -428,13 +466,27 @@ def main(argv=None) -> int:
             W, H = png(img, out / "img" / f"{base}_{ind}.png")
             pans.append({"indice": ind, "img": f"img/{base}_{ind}.png"})
         leg = {k: str(row[k]) for k in legende if k in row.index and str(row[k]) not in ("None", "nan")}
-        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "svg": svg_geom(geom, emp, W, H), "bar_px": 50.0 / cote * W,
+        # voisines dans la fenêtre : 2 enclos proches = UNE vignette qui montre les deux (demande utilisateur 2026-11-24)
+        vois = [g_.geometry[k] for k in g_.index[g_.sindex.query(box(*emp))]
+                if k != fid and (autre is None or not g_.geometry[k].equals(autre))]
+        ctx = f'<g class="c">{"".join(svg_geom(v, emp, W, H) for v in vois)}</g>' if vois else ""
+        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "vois": len(vois), "bar_px": 50.0 / cote * W,
+                "svg": ctx + svg_geom(geom, emp, W, H) + (f'<g class="b">{svg_geom(autre, emp, W, H)}</g>' if autre is not None else ""),
                 "taille": f"{b[2] - b[0]:.0f} × {b[3] - b[1]:.0f} m", "legende": leg}
 
+    ens = []
+    if a.ensembles > 0:
+        for va, vb, l in ensembles(g, a.champ, a.ensembles):
+            k = min(2, len(l))
+            choix = [l[int(round(j * (len(l) - 1) / max(k - 1, 1)))] for j in range(k)]
+            ens.append({"a": va, "b": vb, "n": len(l), "choix": list(dict.fromkeys(choix)), "exemples": []})
+        print(f"{len(ens)} paires de valeurs voisines à moins de {a.ensembles:.0f} m", flush=True)
     taches = [(val, i, fid) for val, _, idx in sel for i, fid in enumerate(idx)]
     print(f"{len(taches)} planches à rendre pour {len(sel)} valeurs", flush=True)
     with ThreadPoolExecutor(max_workers=a.paralleles) as ex:
         res = list(ex.map(lambda t: (t[0], rendre(g, src, t[2], f"{normalize(t[0])[:40] or 'vide'}_{t[1]}_{t[2]}", a.legende)), taches))
+        res_ens = list(ex.map(lambda t: (t[0], rendre(g, src, t[1][0], f"ens_{t[0]}_{t[1][0]}_{t[1][1]}", a.legende, g.geometry[t[1][1]])),
+                              [(k, c) for k, e in enumerate(ens) for c in e["choix"]]))
         res_ref = list(ex.map(lambda t: (t[0], t[1], rendre(t[3], t[5], t[4], f"ref_{normalize(t[0])}_{normalize(t[1])}_{t[2]}_{t[4]}", [])), taches_ref))
     par_val = {}
     for val, e in res:
@@ -447,7 +499,10 @@ def main(argv=None) -> int:
             refs.setdefault(ent, []).append(dict(zone=zone, **e))
     sections = [{"id": f"v-{k}-{normalize(val)[:50] or 'vide'}", "valeur": val, "effectif": eff, "exemples": par_val.get(val, [])}
                 for k, (val, eff, _) in enumerate(sel)]
-    page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices)
+    for k, e in res_ens:
+        if e:
+            ens[k]["exemples"].append(e)
+    page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices, ens, a.ensembles)
     n_img = sum(len(s["exemples"]) for s in sections)
     n_ref = sum(len(v) for v in refs.values())
     print(f"galerie : {out / 'index.html'}\n  {len(sections)} valeurs, {n_img} planches ({len(taches) - n_img} hors MNT), "
