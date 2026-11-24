@@ -72,7 +72,11 @@ def emprise_donnees(chemin):
     sources = re.findall(r'<SourceFilename relativeToVRT="(\d)">([^<]+)</SourceFilename>', p.read_text(encoding="utf-8"))
     boites = []
     for rel, f in dict.fromkeys(sources):
-        with rasterio.open(p.parent / f if rel == "1" else f) as r:
+        s = p.parent / f if rel == "1" else Path(f)
+        if s.suffix.lower() == ".vrt":  # VRT de VRT (combinaison -separate) : emprise des dalles, pas de l'enveloppe
+            boites.append(emprise_donnees(s))
+            continue
+        with rasterio.open(s) as r:
             boites.append(box(*r.bounds))
     return unary_union(boites)
 
