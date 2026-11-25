@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pense-bête des étapes</title>
+<style>
+/* Une colonne : la chaîne d'un modèle, étape par étape, avec ce qu'on lance et ce qui doit être vrai pour passer à la suite */
+:root{--bg:#f6f7f5;--surface:#fff;--fg:#1d2421;--muted:#5d6762;--line:#d9dedb;--accent:#2f6f62;--warn:#a8462f;
+  --body:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141917;--surface:#1c2320;--fg:#e3e8e5;--muted:#9aa5a0;--line:#2e3833;--accent:#6fc0ad;--warn:#e58d75}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+p.meta{color:var(--muted);margin:0 0 18px}
+ol.chaine{list-style:none;padding:0;margin:0;counter-reset:e;display:grid;gap:10px}
+ol.chaine>li{counter-increment:e;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 52px;position:relative}
+ol.chaine>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.t{font-weight:700}.sk{font-family:var(--mono);font-size:.85rem;color:var(--accent)}
+.porte{color:var(--warn);font-size:.9rem}.porte::before{content:"Pour passer : "}
+.sort{color:var(--muted);font-size:.9rem}.sort::before{content:"Sortie : "}
+ul{margin:6px 0 0;padding-left:1.2em}li li{margin:2px 0}
+code{font-family:var(--mono);font-size:.82rem;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px;word-break:break-word}
+.regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.regles div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.regles b{display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Pense-bête : de la livraison au modèle dans le plugin</h1>
+<p class="meta">Résumé de CLAUDE.md et des skills (24-25/11/2026). Chaque étape nomme la suivante ; aucune n'est facultative.</p>
+
+<h2>La chaîne d'une zone, puis d'un modèle</h2>
+<ol class="chaine">
+<li><span class="t">Réception</span> — la livraison va dans <code>zones/_inbox/&lt;livraison&gt;/</code> sur le Drive (zip d'origine ensuite dans <code>raw/archives/</code>).
+  <div class="porte">rien ne reste dans _inbox sans une note qui dit pourquoi</div></li>
+
+<li><span class="t">Audit</span> <span class="sk">/audit-dataset &lt;chemin&gt;</span>
+  <ul>
+    <li>audit automatique : fichiers, CRS, géométries, noms trouvés (<code>python -m audit</code>)</li>
+    <li><b>galerie de jugement</b> obligatoire : chaque valeur sur le relief + références d'autres zones, section « ensembles » (types qui se touchent), annotations voisines en orange</li>
+    <li>chaque classement validé par toi → <code>taxonomy/aliases.yaml</code> (on ajoute, on ne modifie jamais) ; nouvelles classes en « candidate »</li>
+    <li>ré-audit : on juge TOUTES les valeurs, et on repart des annotations déjà retravaillées de la zone (<code>training/vecteurs/</code>)</li>
+  </ul>
+  <div class="porte">0 nom inconnu</div>
+  <div class="sort">zone créée <code>zones/&lt;region&gt;/&lt;dept&gt;_&lt;site&gt;/</code> (manifest + raw/), inventaire + site des données régénérés, Notion</div></li>
+
+<li><span class="t">Vectorisation : GPKG d'entités</span> <span class="sk">/prepare-zone-training (1re moitié)</span>
+  <ul>
+    <li>config <code>configs/vecteurs_&lt;zone&gt;.yaml</code> → <code>build_zone_gpkg</code> → <code>verif_zone_gpkg</code></li>
+    <li>selon les objets : lignes fermées en emprises (<code>fermer_lignes_emprises</code>, <code>--objets-multiples</code> pour les buttes), recalage des linéaires (<span class="sk">/recalage-zone</span>), revue humaine (<span class="sk">/revue-annotations</span>)</li>
+  </ul>
+  <div class="porte">vérification CONFORME + projet QGIS relu par toi</div>
+  <div class="sort">Drive <code>zones/&lt;zone&gt;/training/vecteurs/&lt;zone&gt;_entites_l93_v&lt;N&gt;.gpkg</code></div></li>
+
+<li><span class="t">MNT et indices</span>
+  <ul>
+    <li>dalles IGN (<code>telecharger_dalles_ign</code>) ou MNT livré ; <b>contrôle d'alignement obligatoire</b> (<code>verif_alignement_ld</code>)</li>
+    <li>indices par la <b>chaîne du plugin</b> (<code>ld_par_dalles</code>, <code>run_plugin --indices</code>), version du plugin écrite dans chaque dalle</li>
+    <li>choix des indices d'un dataset : <code>comparer_indices</code> + planches, chaque variante face à son réglage par défaut</li>
+  </ul>
+  <div class="sort">Drive <code>zones/&lt;zone&gt;/raw/MNT/</code></div></li>
+
+<li><span class="t">Découpe en dataset</span> <span class="sk">/prepare-zone-training (2e moitié)</span>
+  <ul>
+    <li><code>slice_zone</code> : tuiles 648 px, split spatial par blocs de 2 km (jamais aléatoire, jamais re-tiré : <code>--split-depuis</code>)</li>
+    <li><code>verif_dataset</code> + carte de contrôle ; manifest copié dans <code>manifests/split/</code></li>
+  </ul>
+  <div class="sort">Drive <code>model-training/_datasets/</code></div></li>
+
+<li><span class="t">Corpus</span> <span class="sk">/corpus-entrainement</span> — <code>build_corpus</code> + <code>verif_corpus</code> (attention : <code>--out</code> est le dossier DU corpus)
+  <div class="sort">Drive <code>model-training/&lt;famille&gt;/&lt;sous&gt;/corpus/</code> + <code>manifests/corpus/</code></div></li>
+
+<li><span class="t">Entraînement</span> <span class="sk">/entrainement-modele</span>
+  <ul>
+    <li>notebook Colab canonique, éval outillée <code>courbes_eval</code> + <code>verif_courbes_eval</code></li>
+    <li>seuil choisi SOUS le F1-max par étude de la courbe ; catégories de fiabilité</li>
+    <li>tester 1 m et 0,5 m quand c'est pertinent</li>
+  </ul></li>
+
+<li><span class="t">Installation dans le plugin</span> <span class="sk">/archeologia:installer-modele-plugin</span> — poids évalués = poids livrés, ONNX + parité, contrat, validateur, dashboard</li>
+
+<li><span class="t">Fiches de classes</span> <span class="sk">/archeologia:fiche-classe-plugin</span> — une fiche par classe et par cible dérivée
+  <div class="porte">le validateur du plugin ne signale plus « pas de bloc 'fiche' »</div></li>
+
+<li><span class="t">Clôture du brouillon</span> — <code>cloturer_chantier</code> → CLOTURABLE, archiver <code>cloture-ignore.txt</code> dans docs/, suppression = ta décision</li>
+</ol>
+
+<h2>Règles qui reviennent tout le temps</h2>
+<div class="regles">
+<div><b>Le plugin fait référence</b>Tout indice, détection ou projet se produit comme le plugin (ses modules chargés tels quels, <code>run_plugin</code>).</div>
+<div><b>Boucle de vérification</b>Produire → vérifier les fichiers → corriger → refaire ; rien sur le Drive avant CONFORME.</div>
+<div><b>Témoin au hasard</b>Tout verdict automatique se compare d'abord à des points tirés au hasard.</div>
+<div><b>Juger dans QGIS</b>Toute donnée à juger se livre en projet .qgs (QGIS 3.44), indices dans un groupe à un seul coché.</div>
+<div><b>Drive</b>Jamais d'édition en place : copie locale, puis redépôt (robocopy). Rien ne se supprime sans ta décision.</div>
+<div><b>Disques</b>Données lourdes sur D:, jamais sur C:. Brouillons dans <code>D:\brouillons\&lt;chantier&gt;\</code> avec un CHANTIER.md.</div>
+<div><b>CRS</b>France en Lambert 93 ; étranger dans son CRS projeté national, sans reprojection.</div>
+<div><b>Fin de journée</b>Pousser les commits, inventaire + site des données, Notion, point des brouillons.</div>
+</div>
+</div>
+</body>
+</html>
