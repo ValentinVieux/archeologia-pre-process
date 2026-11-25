@@ -30,7 +30,7 @@ entité, les zones dont le GPKG courant porte une couche de ce nom et qui ont un
 `--zone` : id de la zone auditée, exclue des références automatiques (ses entités ne sont pas une référence).
 `--ensembles M` (défaut 20 m, 0 = sans) : section des paires de valeurs DIFFÉRENTES dont des entités se touchent
 à moins de M m — un même site tracé en plusieurs couches (motte + enceinte + fossé d'un château à motte) —, avec
-2 exemples par paire (1re valeur en rouge, 2e en bleu) : la question de mapping devient « classe d'ensemble ou non ».
+tous les cas d une paire rare (≤ 6), sinon 3 exemples (1re valeur en rouge, 2e en bleu), lien #e-<a>-<b> par paire : la question de mapping devient « classe d'ensemble ou non ».
 Sortie : <out>/index.html + img/ (défaut audits/<nom-normalisé du DOSSIER du vecteur>/galerie_<champ>/).
 Lecture seule ; CPU seulement ; étape 3bis obligatoire de /audit-dataset avant toute question de mapping.
 """
@@ -358,12 +358,12 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
     toc = ('<a href="#ensembles"><b>ensembles</b></a>' if ens else "") + "".join(f'<a href="#{s["id"]}">{escape(s["valeur"])} <span style="color:#898781">{s["effectif"]}</span></a>' for s in sections)
     body = []
     if ens:
-        lignes = "".join(f'<tr><td class="a">{escape(e["a"])}</td><td class="bb">{escape(e["b"])}</td><td>{e["n"]} paire(s)</td></tr>' for e in ens)
+        lignes = "".join(f'<tr><td class="a"><a href="#e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])}</a></td><td class="bb">{escape(e["b"])}</td><td>{e["n"]} paire(s)</td></tr>' for e in ens)
         html = (f'<section id="ensembles"><h2>Ensembles <span class="n">entités de types DIFFÉRENTS à moins de {distance:.0f} m '
                 f'(un même site tracé en plusieurs couches ?) — rouge = 1re valeur, bleu = 2e</span></h2><table class="ens">{lignes}</table>')
         for e in ens:
             if e["exemples"]:
-                html += f'<h3>{escape(e["a"])} + {escape(e["b"])} ({e["n"]})</h3>' + "".join(ex_html(x) for x in e["exemples"])
+                html += f'<h3 id="e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])} + {escape(e["b"])} ({e["n"]})</h3>' + "".join(ex_html(x) for x in e["exemples"])
         body.append(html + "</section>")
     for s in sections:
         prop = props.get(s["valeur"], "")
@@ -491,7 +491,7 @@ def main(argv=None) -> int:
     ens = []
     if a.ensembles > 0:
         for va, vb, l in ensembles(g, a.champ, a.ensembles):
-            k = min(2, len(l))
+            k = len(l) if len(l) <= 6 else 3  # paire rare : tous ses cas (Quédillac manquait parmi les 4 « enceinte + motte »)
             choix = [l[int(round(j * (len(l) - 1) / max(k - 1, 1)))] for j in range(k)]
             ens.append({"a": va, "b": vb, "n": len(l), "choix": list(dict.fromkeys(choix)), "exemples": []})
         print(f"{len(ens)} paires de valeurs voisines à moins de {a.ensembles:.0f} m", flush=True)
