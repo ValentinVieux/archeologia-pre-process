@@ -82,6 +82,16 @@ LARGEUR_PANNEAU = 420
 
 
 # ---------------------------------------------------------------- MNT : dalles ou raster unique
+# lecture archéologique des paires d'ensembles connues (en clair dans la galerie, trouvable par Ctrl+F)
+SENS_PAIRES = {
+    frozenset(("enceinte", "motte")): "château à motte probable (motte + basse-cour)",
+    frozenset(("motte", "fosse")): "motte et son fossé",
+    frozenset(("enclos", "fosse")): "fossé d'enclos tracé à part (doublon si « suit le contour ») ou fossé voisin",
+    frozenset(("tumulus", "fosse")): "fossé circulaire du tumulus ou fossé voisin",
+    frozenset(("enceinte", "fosse")): "fossé de l'enceinte tracé à part",
+    frozenset(("enclos", "tumulus")): "tumulus dans un enclos, ou enclos accolé",
+    frozenset(("enclos", "enclos_funeraire")): "enclos funéraire accolé à un enclos",
+}
 RECETTE = "1"  # version des recettes de planche : la monter invalide le cache d'images
 
 
@@ -375,7 +385,9 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
                 f'(un même site tracé en plusieurs couches ?) — rouge = 1re valeur, bleu = 2e</span></h2><table class="ens">{lignes}</table>')
         for e in ens:
             if e["exemples"]:
-                html += f'<h3 id="e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])} + {escape(e["b"])} ({e["n"]})</h3>' + "".join(ex_html(x) for x in e["exemples"])
+                sens = SENS_PAIRES.get(frozenset((normalize(e["a"]), normalize(e["b"]))), "")
+                html += (f'<h3 id="e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])} + {escape(e["b"])} ({e["n"]})'
+                         + (f' — <span style="text-transform:none">{escape(sens)}</span>' if sens else "") + '</h3>') + "".join(ex_html(x) for x in e["exemples"])
         body.append(html + "</section>")
     for s in sections:
         prop = props.get(s["valeur"], "")
