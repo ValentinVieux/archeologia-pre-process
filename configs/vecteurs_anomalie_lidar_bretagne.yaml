@@ -64,3 +64,7 @@ sources:
       objets: [enclos, enceinte, eperon_barre, motte, tumulus]
       tolerance_m: 5
       seuil: 0.8
+  # DÉCISION 2026-11-25 (ré-audit, Q8) : les 9 points du second envoi (2026-08/09, sans typologie) dans « autres »
+  # (couche autres_pts : points et lignes ne se mélangent pas) ; à typer avec l'archéologue
+  anomalies_2026/anomalie_mgautier.gpkg:
+    entite: autres
