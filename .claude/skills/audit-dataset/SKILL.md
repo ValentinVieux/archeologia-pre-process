@@ -30,6 +30,10 @@ validation post-édition).
   accents supprimés, minuscules, runs non alphanumériques fusionnés en un seul `_`,
   `_` de bord retirés, repli `dataset` si vide.
 - Lire en entier `taxonomy/entities.yaml` et `taxonomy/aliases.yaml`.
+- **Travailler sur D:, jamais sur G: en place** (rapidité + règle Drive) : `Get-PSDrive` G et D (DriveFS meurt souvent :
+  `launch.bat`), brouillon `D:rouillons\<zone>_audit\` + `CHANTIER.md` dès la création ; copier les VECTEURS livrés
+  (+ sidecar `.cpg` si le manifest le demande, jamais sur G:) et le MNT de `raw/MNT/` (robocopy /MT:16) : la galerie lit
+  le MNT ~100 fois, par DriveFS c'est 3 à 5 fois plus lent.
 
 ## Étape 2 — Lancer l'audit Python
 Exécuter la commande de CLAUDE.md § Commands avec `--no-open` :
@@ -57,7 +61,11 @@ pris dans les autres zones. Procédure standard :
    (CLAUDE.md § Commands). Pas de MNT livré → `telecharger_dalles_ign.py` d'abord. Les références
    viennent de `zones/inventaire.json` (couche de même nom dans le GPKG courant + dossier MNT) :
    régénérer l'inventaire s'il est antérieur au dernier dépôt. Sortie :
-   `audits/<nom>/galerie_<champ>/index.html` (régénérable, non commitée).
+   `audits/<nom>/galerie_<champ>/index.html` (régénérable, non commitée). **Cache d'images** (2026-11-25) : les pixels
+   sont nommés d'après (MNT, fenêtre, indices, recette) et réutilisés — la 1re génération coûte ~10 min, les suivantes
+   (mapping, légende, ensembles changés) quelques secondes. NE JAMAIS supprimer le dossier de sortie pour régénérer ;
+   une recette d'indice modifiée = monter `RECETTE` dans galerie_audit.py. Lancer la 1re génération en tâche de fond
+   PENDANT qu'on prépare les questions.
 3. Affichage standard, ne pas en dévier : par valeur, effectif, badge de proposition, jusqu'à 3
    exemples, chacun = PLANCHE de 5 indices dans cet ordre : ombrage 315°/45°, relief local ±0,5 m
    (r = 10 m), SVF r = 10 m (0,7-1), LD anneau 5-10 m (étirement fixe 0,5-1,8 de generer_ld),
@@ -68,12 +76,20 @@ pris dans les autres zones. Procédure standard :
    un LD 8 bits livré s'affiche tel quel en un panneau. SVF/LD/VAT exigent rvt (plugin rvt-qgis).
 4. `--zone <zone_id>` quand la livraison est déjà une zone (ses propres entités ne sont pas une référence). Lire la
    section « ensembles » AVANT les valeurs : une paire de types qui se touchent (motte + enceinte + fossé) pose la
-   question « un site en plusieurs couches → classe d'ensemble ou classes séparées ? ».
+   question « un site en plusieurs couches → classe d'ensemble ou classes séparées ? ». Tous les cas d'une paire rare
+   (≤ 6) sont montrés ; la colonne « suit le contour » compte les paires où un tracé double le contour de l'autre
+   (> 80 % à moins de 5 m : le même fossé tracé deux fois — 62/105 « enclos + fossé » en Bretagne). Chaque image porte
+   sa légende (rouge = entité et son type, bleu = 2e type de la paire, tireté orange = voisines par type).
 5. **Ré-audit d'une zone déjà auditée** (0 inconnu) : propositions = mappings existants, on juge TOUTES les valeurs ;
    signaler un alias devenu discutable (entité plus précise créée depuis, ex. « enclos funéraire » → enclos alors que
    `enclos_funeraire` existe : l'alias ne se modifie pas, l'écart se règle dans la config vecteurs_<zone>.yaml) ; et
    inventorier `training/vecteurs/` de la zone : les annotations déjà retravaillées (emprises, ajouts manuels —
-   Bretagne : 174 enclos ajoutés à la main en 2026-08) sont la base, pas les seuls tracés livrés.
+   Bretagne : 174 enclos ajoutés à la main en 2026-08) sont la base, pas les seuls tracés livrés. Les montrer dans une
+   2e galerie (`--champ source`, `--ensembles 0`) puis dans un projet QGIS de revue (copie locale modifiable, champ
+   `origine` : fermeture auto / humain avec tracé livré / ajout sans tracé livré, couche des recouvrements à vérifier,
+   tracés livrés en ligne) ; après la revue : diff contre l'original (disparues / nouvelles / modifiées, géométries
+   invalides, attributs vides remplis), recherche des défauts de même forme (aire / enveloppe convexe < 0,6 = bande qui
+   suit un fossé), dépôt en v<N+1> À CÔTÉ de la v<N> (staging, robocopy, sha256 relu) + note DÉCISION au manifest.
 6. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
    avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 
@@ -82,7 +98,10 @@ Grouper les inconnus dont les formes normalisées sont identiques ou trivialemen
 proches (pluriel en `s`, ponctuation). Un cluster = une décision, mais chaque chaîne
 brute du cluster recevra sa propre ligne dans aliases.yaml.
 
-## Étape 5 — Proposer les classifications (AskUserQuestion, lots de ≤ 4 questions)
+## Étape 5 — Proposer les classifications (EN CHAT : l'utilisateur refuse la fenêtre de questions)
+Toutes les questions en UNE liste numérotée, chacune avec la recommandation et la raison (« → Recommandé : … »), pour
+une réponse groupée (« 1 oui, 2 A… »). Une question qui porte sur un site précis donne ses coordonnées L93 et la
+section de la galerie.
 Pour chaque cluster, choisir un meilleur candidat en comparant la forme normalisée aux
 ids, label_fr, alias et classes Roboflow existants. Options (≤ 4) :
 1. Meilleure entité candidate — libellé « id (label_fr) »
