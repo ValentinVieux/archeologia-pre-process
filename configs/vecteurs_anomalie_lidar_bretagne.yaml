@@ -50,6 +50,13 @@ sources:
       "autres/divers": autres
       autres: autres
       "dépôt": autres
+    # DÉCISION 2026-11-25 (ré-audit, galerie) : reclassements entité par entité (n° = ordre de lecture du .shp = fid de
+    # la galerie) ; type_source garde la valeur livrée, champ `reclasse` = la décision
+    reclasser:
+      161: enclos        # autres/divers « plateforme », Plestin-les-Grèves
+      166: enclos        # autres/divers « château », Gurunhuel
+      327: enclos        # autres/divers, Liffré
+      115: talus_fosse   # autres/divers, La Bouëxière (talus et fossé indissociables)
     # DÉCISION 2026-11-25 (ré-audit, Q4) : fossés gardés à part ; champ double_contour = type de l'objet dont le fossé
     # suit le contour (> 80 % de sa longueur à moins de 5 m) — doublon probable, à écarter au moment des datasets
     doubles_contour:

@@ -77,7 +77,7 @@ def main():
                      "compléter le mapping (aliases.yaml fait foi) ou re-auditer")
         donnees[fichier] = (gdf, spec)
         est_point = gdf.geom_type.iloc[0] in ("Point", "MultiPoint") if len(gdf) else False
-        for entite in spec["valeurs"].values():
+        for entite in list(spec["valeurs"].values()) + list((spec.get("reclasser") or {}).values()):
             geoms_par_entite.setdefault(entite, set()).add(
                 "point" if est_point else "autre")
 
@@ -87,13 +87,24 @@ def main():
     couches_ecrites = set()
     for fichier, (gdf, spec) in donnees.items():
         est_point = gdf.geom_type.iloc[0] in ("Point", "MultiPoint") if len(gdf) else False
+        # reclasser : {n° d'entité de la source (ordre de lecture, = fid de la galerie) : entite} — décision humaine
+        # entité par entité (ré-audit Bretagne 2026-11-25 : « autres/divers » qui sont des enclos) ; type_source garde la
+        # valeur livrée, le champ `reclasse` trace la décision
+        reclasser = {int(k): v for k, v in (spec.get("reclasser") or {}).items()}
         if "entite" in spec:
-            selections = [(Path(fichier).stem, spec["entite"])]
+            selections = [(Path(fichier).stem, spec["entite"], None)]
         else:
-            selections = list(spec["valeurs"].items())
-        for brut, entite in selections:
-            sel = (gdf.copy() if "entite" in spec
-                   else gdf[gdf[spec["champ"]] == brut].copy())
+            selections = [(b, e, None) for b, e in spec["valeurs"].items()]
+            selections += [(str(gdf.at[i, spec["champ"]]), e, i) for i, e in reclasser.items()]
+        for brut, entite, idx in selections:
+            if idx is not None:
+                sel = gdf.loc[[idx]].copy()
+                sel["reclasse"] = f"{brut} -> {entite}"
+            else:
+                sel = (gdf.copy() if "entite" in spec
+                       else gdf[(gdf[spec["champ"]] == brut) & ~gdf.index.isin(list(reclasser))].copy())
+                if reclasser:  # même schéma dans toutes les couches de la source (ajout d'un reclassé à une couche)
+                    sel["reclasse"] = None
             n_nulles = int((sel.geometry.isna() | sel.geometry.is_empty).sum())
             if n_nulles:  # géométries vidées par l'édition (cas Haye parcellaire v2)
                 sel = sel[sel.geometry.notna() & ~sel.geometry.is_empty]
@@ -114,7 +125,7 @@ def main():
             sel.to_file(gpkg, layer=couche, driver="GPKG", mode=mode)
             couches_ecrites.add(couche)
             recap[couche] += len(sel)
-            details.setdefault(couche, []).append(f"{brut} {len(sel)}")
+            details.setdefault(couche, []).append(f"{brut} {len(sel)}" + (f" (reclassé n° {idx})" if idx is not None else ""))
             total += len(sel)
 
     # fossés qui doublent le contour d'un objet (même fossé tracé deux fois : limite de l'enclos + « fossé »,

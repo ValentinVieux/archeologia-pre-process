@@ -26,7 +26,8 @@ for fichier, spec in cfg["sources"].items():
         gdf = gdf[["geometry"]].explode(index_parts=False).reset_index(drop=True)
     sources[fichier] = gdf
     est_point = gdf.geom_type.dropna().iloc[0] in ("Point", "MultiPoint")
-    entites = ([spec["entite"]] if "entite" in spec else spec["valeurs"].values())
+    entites = ([spec["entite"]] if "entite" in spec
+               else list(spec["valeurs"].values()) + list((spec.get("reclasser") or {}).values()))
     for entite in entites:
         geoms_par_entite.setdefault(entite, set()).add("point" if est_point else "autre")
 
@@ -37,8 +38,10 @@ for fichier, spec in cfg["sources"].items():
     if "entite" in spec:  # couche entière -> type_source = nom de fichier (stem)
         paires = [(Path(fichier).stem, spec["entite"], gdf)]
     else:
-        paires = [(brut, entite, gdf[gdf[spec["champ"]] == brut])
+        recl = {int(k): e for k, e in (spec.get("reclasser") or {}).items()}
+        paires = [(brut, entite, gdf[(gdf[spec["champ"]] == brut) & ~gdf.index.isin(list(recl))])
                   for brut, entite in spec["valeurs"].items()]
+        paires += [(str(gdf.at[i, spec["champ"]]), e, gdf.loc[[i]]) for i, e in recl.items()]
     for brut, entite, sel in paires:
         n = int((sel.geometry.notna() & ~sel.geometry.is_empty).sum())
         if n == 0:
@@ -58,13 +61,22 @@ for couche, entrees in sorted(attendu.items()):
     assert d.crs.to_epsg() == cfg["crs"], f"{couche} : CRS {d.crs}"
     assert d.geometry.notna().all() and d.geometry.is_valid.all(), f"{couche} : géom"
     assert set(d["type_source"]) == {b for _, b, _ in entrees}, f"{couche} : type_source"
+    if "reclasse" in d.columns:  # chaque reclassement de la config est dans la bonne couche, géométrie identique
+        for fichier, spec_f in cfg["sources"].items():
+            for i, e in (spec_f.get("reclasser") or {}).items():
+                if e == couche:
+                    g0 = sources[fichier].geometry[int(i)]
+                    assert any(g0.equals(g) for g in d[d["reclasse"].notna()].geometry), f"reclassé n° {i} absent de {couche}"
     for fichier, brut, _ in entrees:  # 1re géométrie valide retrouvée à l'identique
         src = sources[fichier]
         spec_f = cfg["sources"][fichier]
         masque = (src.geometry.notna() & ~src.geometry.is_empty
                   & src.geometry.is_valid)
         if "champ" in spec_f:
-            masque &= src[spec_f["champ"]] == brut
+            if spec_f["valeurs"].get(brut) not in (couche, couche.removesuffix("_pts")):
+                continue  # entrée venue d'un reclassement : contrôlée par le bloc `reclasse` ci-dessous
+            recl = [int(k) for k in (spec_f.get("reclasser") or {})]
+            masque &= (src[spec_f["champ"]] == brut) & ~src.index.isin(recl)
         cand = src[masque]
         if cand.empty:
             continue
