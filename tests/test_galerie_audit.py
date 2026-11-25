@@ -61,10 +61,17 @@ def main() -> None:
                  "--legende", "Doute", "--propositions", str(props), "--references", str(refs), "--out", str(out)])
         html = (out / "index.html").read_text(encoding="utf-8")
         imgs = sorted(p.name for p in (out / "img").glob("*.png"))
-        n_ind = len({i.rsplit("_", 1)[1] for i in imgs if not i.startswith("ref_")})  # indices rendus par planche
+        n_ind = len({i.rsplit("_", 1)[1] for i in imgs})  # indices rendus par planche
         assert n_ind >= 2 and (ga.rvt is None or n_ind == 5), imgs
-        assert len([i for i in imgs if not i.startswith("ref_")]) == 3 * n_ind, imgs  # 2 buttes + 1 gare
-        assert any(i.startswith("ref_tumulus_zone_test") for i in imgs), imgs
+        assert len(imgs) == 3 * n_ind, imgs  # 2 buttes + 1 gare ; la référence (même vecteur) réutilise la fenêtre d une butte
+        assert "rouge = tumulus (référence zone_test)" in (out / "index.html").read_text(encoding="utf-8")
+        # cache : une 2e génération ne recalcule aucune image (mêmes fichiers, mêmes dates) et redonne la même page
+        avant = {p.name: p.stat().st_mtime_ns for p in (out / "img").glob("*.png")}
+        html1 = (out / "index.html").read_text(encoding="utf-8")
+        ga.main([str(vec), "--champ", "Type", "--mnt", str(t / "dalles"), "--n", "2", "--ref-n", "1", "--fenetre", "100",
+                 "--legende", "Doute", "--propositions", str(props), "--references", str(refs), "--out", str(out)])
+        assert {p.name: p.stat().st_mtime_ns for p in (out / "img").glob("*.png")} == avant, "le cache n'a pas servi"
+        assert (out / "index.html").read_text(encoding="utf-8") == html1
         assert html.count("<section") == 2 and "→ tumulus" in html and "Doute : oui" in html
         assert 'class="ann"' in html and "<path d=" in html and 'id="ann"' in html  # calque annotation masquable
         assert "aucune zone n'a de couche" in html  # butte : référence 'butte' non fournie dans refs.json

@@ -37,6 +37,7 @@ Lecture seule ; CPU seulement ; étape 3bis obligatoire de /audit-dataset avant 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -81,6 +82,9 @@ LARGEUR_PANNEAU = 420
 
 
 # ---------------------------------------------------------------- MNT : dalles ou raster unique
+RECETTE = "1"  # version des recettes de planche : la monter invalide le cache d'images
+
+
 class SourceMNT:
     """Une source de relief. Dossier = grille km par le nom (coin NW) ou index par emprises."""
 
@@ -461,17 +465,34 @@ def main(argv=None) -> int:
             return None
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
         emp = (cx - cote / 2, cy - cote / 2, cx + cote / 2, cy + cote / 2)
-        try:
-            z = src_.lire(*emp)
-        except OSError as e:  # DriveFS qui meurt en cours de route : on signale, on continue
-            print(f"  lecture MNT impossible pour fid {fid} ({str(e)[:60]})", flush=True)
-            return None
-        if z is None:
-            return None
-        pans, W, H = [], 0, 0
-        for ind, img in planche(z, src_, indices):
-            W, H = png(img, out / "img" / f"{base}_{ind}.png")
-            pans.append({"indice": ind, "img": f"img/{base}_{ind}.png"})
+        # CACHE D'IMAGES (2026-11-25) : les pixels ne dépendent que de (MNT, fenêtre, indices, recette) ; contours,
+        # couleurs et légendes sont un calque SVG. Une image déjà rendue est réutilisée : régénérer après un changement
+        # de mapping, de légende ou d'ensembles ne coûte que la page. Changer une recette d'indice = monter RECETTE.
+        cle = hashlib.sha1(f"{os.path.abspath(src_.chemin)}|{','.join(f'{v:.1f}' for v in emp)}|{','.join(indices)}|{RECETTE}"
+                           .encode()).hexdigest()[:16]
+        meta = out / "img" / f"c_{cle}.json"
+        if meta.exists():
+            m = json.loads(meta.read_text(encoding="utf-8"))
+            if m.get("vide"):
+                return None
+            if all((out / "img" / f"c_{cle}_{i}.png").exists() for i in m["indices"]):
+                pans = [{"indice": i, "img": f"img/c_{cle}_{i}.png"} for i in m["indices"]]
+                W, H = m["W"], m["H"]
+                base = None
+        if base is not None:
+            try:
+                z = src_.lire(*emp)
+            except OSError as e:  # DriveFS qui meurt en cours de route : on signale, on continue
+                print(f"  lecture MNT impossible pour fid {fid} ({str(e)[:60]})", flush=True)
+                return None
+            if z is None:
+                meta.write_text(json.dumps({"vide": True}), encoding="utf-8")
+                return None
+            pans, W, H = [], 0, 0
+            for ind, img in planche(z, src_, indices):
+                W, H = png(img, out / "img" / f"c_{cle}_{ind}.png")
+                pans.append({"indice": ind, "img": f"img/c_{cle}_{ind}.png"})
+            meta.write_text(json.dumps({"indices": [p["indice"] for p in pans], "W": W, "H": H}), encoding="utf-8")
         leg = {k: str(row[k]) for k in legende if k in row.index and str(row[k]) not in ("None", "nan")}
         # voisines dans la fenêtre : 2 enclos proches = UNE vignette qui montre les deux (demande utilisateur 2026-11-24)
         ivois = [k for k in g_.index[g_.sindex.query(box(*emp))]
