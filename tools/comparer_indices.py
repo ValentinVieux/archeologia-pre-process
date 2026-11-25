@@ -16,6 +16,7 @@ Sorties : <out>/mesures.csv (objet x indice x témoin), <out>/synthese.json (AUC
 <out>/planche_<indice>.png (vignettes de tous les objets, contour tracé). Rasters lus à leur résolution native.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -123,6 +124,21 @@ def planche(src, objets, chemin, cote):
     cv2.imwrite(str(chemin), np.vstack(lignes))
 
 
+def mesurer_indice(nom, chemin, obj, autres, a, lignes) -> None:
+    """Mesures objet x témoins d'un indice (ajoutées à `lignes`) + sa planche."""
+    with rasterio.open(chemin) as src:
+        emprise = emprise_donnees(chemin)
+        rng = np.random.default_rng(a.seed)  # mêmes témoins pour tous les indices : comparaison appariée
+        for i, r in obj.iterrows():
+            diam = float(2 * np.sqrt(r.geometry.area / np.pi))
+            v = mesurer(src, r.geometry, diam)
+            tem = [mesurer(src, t, diam) for t in temoins(r.geometry, emprise, autres, a.temoins, rng)]
+            lignes.append({"indice": nom, "objet": r["etiquette"], "classe": r[a.champ], "diam_m": round(diam, 1),
+                           "contraste": v and v[0], "contour": v and v[1],
+                           "temoins_contraste": [t[0] for t in tem if t], "temoins_contour": [t[1] for t in tem if t]})
+        planche(src, obj, a.out / f"planche_{nom}.png", a.vignette)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("annotations", type=Path)
@@ -141,17 +157,19 @@ def main() -> None:
     indices = dict(i.split("=", 1) for i in a.indice)
     lignes, synthese = [], {}
     for k, (nom, chemin) in enumerate(indices.items(), 1):
-        with rasterio.open(chemin) as src:
-            emprise = emprise_donnees(chemin)
-            rng = np.random.default_rng(a.seed)  # mêmes témoins pour tous les indices : comparaison appariée
-            for i, r in obj.iterrows():
-                diam = float(2 * np.sqrt(r.geometry.area / np.pi))
-                v = mesurer(src, r.geometry, diam)
-                tem = [mesurer(src, t, diam) for t in temoins(r.geometry, emprise, autres, a.temoins, rng)]
-                lignes.append({"indice": nom, "objet": r["etiquette"], "classe": r[a.champ], "diam_m": round(diam, 1),
-                               "contraste": v and v[0], "contour": v and v[1],
-                               "temoins_contraste": [t[0] for t in tem if t], "temoins_contour": [t[1] for t in tem if t]})
-            planche(src, obj, a.out / f"planche_{nom}.png", a.vignette)
+        # CACHE (2026-11-25) : mesures + planche d'un indice réutilisées tant que raster, annotations et réglages sont
+        # les mêmes -> ajouter une variante ne recalcule que la variante (ne jamais vider --out pour relancer)
+        cle = hashlib.sha1("|".join(map(str, [Path(chemin).resolve(), Path(chemin).stat().st_mtime_ns, a.annotations.resolve(),
+                                               a.annotations.stat().st_mtime_ns, a.couche, a.champ, a.temoins, a.seed, a.vignette]))
+                           .encode()).hexdigest()[:16]
+        cache = a.out / f"cache_{nom}_{cle}.json"
+        if cache.exists() and (a.out / f"planche_{nom}.png").exists():
+            lignes += json.loads(cache.read_text(encoding="utf-8"))
+            print(f"  {k}/{len(indices)} {nom} : cache", flush=True)
+        else:
+            avant = len(lignes)
+            mesurer_indice(nom, chemin, obj, autres, a, lignes)
+            cache.write_text(json.dumps(lignes[avant:], ensure_ascii=False), encoding="utf-8")
         for classe in sorted(obj[a.champ].unique()):
             L = [l for l in lignes if l["indice"] == nom and l["classe"] == classe and l["contraste"] is not None]
             synthese.setdefault(nom, {})[classe] = {
