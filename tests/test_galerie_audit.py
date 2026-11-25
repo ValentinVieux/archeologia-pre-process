@@ -85,6 +85,10 @@ def main() -> None:
                               geometry=[box(0, 0, 10, 10), box(12, 0, 40, 30), box(500, 500, 510, 510)], crs="EPSG:2154")
         assert ga.ensembles(g2, "Type", 20.0) == [("enceinte", "motte", [(1, 0)])], ga.ensembles(g2, "Type", 20.0)
         assert ga.ensembles(g2, "Type", 1.0) == []
+        from shapely.geometry import LineString
+        enclos = box(0, 0, 100, 100)
+        assert ga.suit_contour(enclos, LineString([(0, 2), (100, 2)])) > 0.95  # fossé le long du bord = doublon
+        assert ga.suit_contour(enclos, LineString([(50, 100), (50, 300)])) < 0.05  # fossé qui part de l'enclos
 
         # références automatiques : la zone auditée est exclue
         zone = lambda zid: {"zone": f"r/{zid}", "zone_id": zid, "gpkg_courant": "e.gpkg",

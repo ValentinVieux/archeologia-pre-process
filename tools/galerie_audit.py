@@ -277,6 +277,14 @@ def ensembles(g: gpd.GeoDataFrame, champ: str, distance: float) -> list[tuple[st
     return sorted(((a, b, l) for (a, b), l in paires.items()), key=lambda t: -len(t[2]))
 
 
+def suit_contour(ga, gb, tolerance: float = 5.0) -> float:
+    """Part (0-1) du trait le plus court qui longe l'autre à moins de `tolerance` m (contour pour un polygone) :
+    > 0,8 = le même fossé tracé deux fois (limite de l'enclos + « fossé »), constat Bretagne 2026-11-25 (57/105)."""
+    la, lb = (g.boundary if g.geom_type.endswith("Polygon") else g for g in (ga, gb))
+    court, long_ = (la, lb) if la.length <= lb.length else (lb, la)
+    return float(court.intersection(long_.buffer(tolerance)).length / court.length) if court.length else 0.0
+
+
 def references_auto(racine: str, entites: set[str], ref_zones: int, exclure: str | None = None) -> dict:
     """{entite: [{vecteur, couche, mnt, zone}]} depuis <racine>/inventaire.json ; `exclure` = zone auditée (ses
     propres entités ne sont pas une référence, constat 2026-11-24)."""
@@ -362,7 +370,7 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
     toc = ('<a href="#ensembles"><b>ensembles</b></a>' if ens else "") + "".join(f'<a href="#{s["id"]}">{escape(s["valeur"])} <span style="color:#898781">{s["effectif"]}</span></a>' for s in sections)
     body = []
     if ens:
-        lignes = "".join(f'<tr><td class="a"><a href="#e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])}</a></td><td class="bb">{escape(e["b"])}</td><td>{e["n"]} paire(s)</td></tr>' for e in ens)
+        lignes = "".join(f'<tr><td class="a"><a href="#e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])}</a></td><td class="bb">{escape(e["b"])}</td><td>{e["n"]} paire(s)</td><td>{e["suit"]} où l&#39;un suit le contour de l&#39;autre (&gt; 80 %, doublon probable)</td></tr>' for e in ens)
         html = (f'<section id="ensembles"><h2>Ensembles <span class="n">entités de types DIFFÉRENTS à moins de {distance:.0f} m '
                 f'(un même site tracé en plusieurs couches ?) — rouge = 1re valeur, bleu = 2e</span></h2><table class="ens">{lignes}</table>')
         for e in ens:
@@ -514,7 +522,8 @@ def main(argv=None) -> int:
         for va, vb, l in ensembles(g, a.champ, a.ensembles):
             k = len(l) if len(l) <= 6 else 3  # paire rare : tous ses cas (Quédillac manquait parmi les 4 « enceinte + motte »)
             choix = [l[int(round(j * (len(l) - 1) / max(k - 1, 1)))] for j in range(k)]
-            ens.append({"a": va, "b": vb, "n": len(l), "choix": list(dict.fromkeys(choix)), "exemples": []})
+            n_suit = sum(suit_contour(g.geometry[i], g.geometry[j]) > 0.8 for i, j in l)
+            ens.append({"a": va, "b": vb, "n": len(l), "suit": n_suit, "choix": list(dict.fromkeys(choix)), "exemples": []})
         print(f"{len(ens)} paires de valeurs voisines à moins de {a.ensembles:.0f} m", flush=True)
     taches = [(val, i, fid) for val, _, idx in sel for i, fid in enumerate(idx)]
     print(f"{len(taches)} planches à rendre pour {len(sel)} valeurs", flush=True)
