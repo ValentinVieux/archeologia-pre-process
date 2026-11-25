@@ -70,7 +70,8 @@ def main() -> None:
         assert "aucune zone n'a de couche" in html  # butte : référence 'butte' non fournie dans refs.json
         assert "référence : ignorer" not in html
         assert 'id="ensembles"' not in html
-        assert "1 autre(s) annotation(s) dans la vue" in html and 'class="c"' in html  # voisine dessinée sur la vignette de la 1re  # aucune paire de valeurs différentes à moins de 20 m
+        assert "1 autre(s) annotation(s) dans la vue (butte 1)" in html and 'class="c"' in html
+        assert "rouge = butte (fid" in html and "rouge = tumulus (référence zone_test)" in html  # légende de chaque image  # voisine dessinée sur la vignette de la 1re  # aucune paire de valeurs différentes à moins de 20 m
 
         # ensembles : motte + enceinte à 2 m l'une de l'autre (château à motte en 2 couches), tumulus isolé
         g2 = gpd.GeoDataFrame({"Type": ["motte", "enceinte", "tumulus"]},

@@ -335,8 +335,15 @@ document.addEventListener('keydown',e=>{if(e.key==='a'||e.key==='A'){ca.checked=
 def ex_html(e: dict, ref: bool = False) -> str:
     cap = (f'<b>{escape(e.get("zone", ""))} · ' if ref else "<b>") + f'fid {e["fid"]}</b> · {escape(e["taille"])}'
     cap += "".join(f" · {escape(k)} : {escape(v)}" for k, v in e.get("legende", {}).items() if v)
+    # légende de CHAQUE image (demande utilisateur 2026-11-25) : ce que montre chaque couleur
+    rouge = escape(e.get("rouge") or "entité")
+    leg = [f'<span style="color:#e34948">■ rouge = {rouge} (fid {e["fid"]})</span>']
+    if e.get("bleu"):
+        leg.append(f'<span style="color:#2a78d6">■ bleu = {escape(e["bleu"])}</span>')
     if e.get("vois"):
-        cap += f' · <span style="color:#f0a020">+ {e["vois"]} autre(s) annotation(s) dans la vue (tireté orange)</span>'
+        det = ", ".join(f"{escape(k)} {n}" for k, n in e.get("vois_types", {}).items())
+        leg.append(f'<span style="color:#f0a020">┅ tireté orange = {e["vois"]} autre(s) annotation(s) dans la vue' + (f" ({det})" if det else "") + "</span>")
+    cap += '<br>' + " · ".join(leg)
     W, H, bar = e["W"], e["H"], e["bar_px"]
     pans = "".join(
         f'<div class="p{" refer" if ref else ""}" data-i="{p["indice"]}"><img loading="lazy" src="{escape(p["img"])}" alt="">'
@@ -444,7 +451,7 @@ def main(argv=None) -> int:
                 taches_ref.append((ent, r["zone"], i, gr, fid, sr))
     print(f"{len(taches_ref)} planches de référence à rendre pour {len(entites)} entités", flush=True)
 
-    def rendre(g_, src_, fid, base, legende, autre=None):
+    def rendre(g_, src_, fid, base, legende, autre=None, rouge=None, bleu=None):
         row = g_.loc[fid]
         geom = row.geometry
         b = geom.union(autre).bounds if autre is not None else geom.bounds
@@ -467,10 +474,17 @@ def main(argv=None) -> int:
             pans.append({"indice": ind, "img": f"img/{base}_{ind}.png"})
         leg = {k: str(row[k]) for k in legende if k in row.index and str(row[k]) not in ("None", "nan")}
         # voisines dans la fenêtre : 2 enclos proches = UNE vignette qui montre les deux (demande utilisateur 2026-11-24)
-        vois = [g_.geometry[k] for k in g_.index[g_.sindex.query(box(*emp))]
-                if k != fid and (autre is None or not g_.geometry[k].equals(autre))]
+        ivois = [k for k in g_.index[g_.sindex.query(box(*emp))]
+                 if k != fid and (autre is None or not g_.geometry[k].equals(autre))]
+        vois = [g_.geometry[k] for k in ivois]
+        vt = {}
+        if a.champ in g_.columns:
+            for k in ivois:
+                v = str(g_.at[k, a.champ]).strip()
+                vt[v] = vt.get(v, 0) + 1
         ctx = f'<g class="c">{"".join(svg_geom(v, emp, W, H) for v in vois)}</g>' if vois else ""
-        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "vois": len(vois), "bar_px": 50.0 / cote * W,
+        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "vois": len(vois), "vois_types": vt, "rouge": rouge, "bleu": bleu,
+                "bar_px": 50.0 / cote * W,
                 "svg": ctx + svg_geom(geom, emp, W, H) + (f'<g class="b">{svg_geom(autre, emp, W, H)}</g>' if autre is not None else ""),
                 "taille": f"{b[2] - b[0]:.0f} × {b[3] - b[1]:.0f} m", "legende": leg}
 
@@ -484,10 +498,13 @@ def main(argv=None) -> int:
     taches = [(val, i, fid) for val, _, idx in sel for i, fid in enumerate(idx)]
     print(f"{len(taches)} planches à rendre pour {len(sel)} valeurs", flush=True)
     with ThreadPoolExecutor(max_workers=a.paralleles) as ex:
-        res = list(ex.map(lambda t: (t[0], rendre(g, src, t[2], f"{normalize(t[0])[:40] or 'vide'}_{t[1]}_{t[2]}", a.legende)), taches))
-        res_ens = list(ex.map(lambda t: (t[0], rendre(g, src, t[1][0], f"ens_{t[0]}_{t[1][0]}_{t[1][1]}", a.legende, g.geometry[t[1][1]])),
+        res = list(ex.map(lambda t: (t[0], rendre(g, src, t[2], f"{normalize(t[0])[:40] or 'vide'}_{t[1]}_{t[2]}", a.legende,
+                                                   rouge=t[0])), taches))
+        res_ens = list(ex.map(lambda t: (t[0], rendre(g, src, t[1][0], f"ens_{t[0]}_{t[1][0]}_{t[1][1]}", a.legende, g.geometry[t[1][1]],
+                                                      rouge=ens[t[0]]["a"], bleu=f'{ens[t[0]]["b"]} (fid {t[1][1]})')),
                               [(k, c) for k, e in enumerate(ens) for c in e["choix"]]))
-        res_ref = list(ex.map(lambda t: (t[0], t[1], rendre(t[3], t[5], t[4], f"ref_{normalize(t[0])}_{normalize(t[1])}_{t[2]}_{t[4]}", [])), taches_ref))
+        res_ref = list(ex.map(lambda t: (t[0], t[1], rendre(t[3], t[5], t[4], f"ref_{normalize(t[0])}_{normalize(t[1])}_{t[2]}_{t[4]}", [],
+                                                            rouge=f"{t[0]} (référence {t[1]})")), taches_ref))
     par_val = {}
     for val, e in res:
         par_val.setdefault(val, [])
