@@ -117,6 +117,31 @@ def main():
             details.setdefault(couche, []).append(f"{brut} {len(sel)}")
             total += len(sel)
 
+    # fossés qui doublent le contour d'un objet (même fossé tracé deux fois : limite de l'enclos + « fossé »,
+    # ré-audit Bretagne 2026-11-25) -> champ double_contour = type de l'objet, vide sinon ; on n'écarte rien ici
+    for fichier, (_, spec) in donnees.items():
+        dc = spec.get("doubles_contour")
+        if not dc or dc["couche"] not in couches_ecrites:
+            continue
+        f = gpd.read_file(gpkg, layer=dc["couche"])
+        objets = [(o, gpd.read_file(gpkg, layer=o)) for o in dc["objets"] if o in couches_ecrites]
+        val = []
+        for g in f.geometry:
+            trouve = ""
+            for nom, og in objets:
+                for cand in og.geometry[og.sindex.query(g.buffer(dc["tolerance_m"]))]:
+                    bord = cand.boundary if cand.geom_type.endswith("Polygon") else cand
+                    if g.length and g.intersection(bord.buffer(dc["tolerance_m"])).length / g.length > dc["seuil"]:
+                        trouve = nom
+                        break
+                if trouve:
+                    break
+            val.append(trouve)
+        f["double_contour"] = val
+        f.to_file(gpkg, layer=dc["couche"], driver="GPKG", mode="w")
+        print(f"  {dc['couche']} : {sum(bool(v) for v in val)} / {len(val)} doublent le contour d'un objet "
+              f"({', '.join(f'{k} {val.count(k)}' for k in sorted(set(val) - {''}))})")
+
     for couche in sorted(recap):
         print(f"  {couche:26s} {recap[couche]:6d}  ({' + '.join(details[couche])})")
     print(f"\n{gpkg}  —  {len(recap)} couches, {total} entités, "

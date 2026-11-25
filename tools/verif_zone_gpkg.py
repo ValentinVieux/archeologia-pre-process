@@ -74,5 +74,28 @@ for couche, entrees in sorted(attendu.items()):
             f"{couche}/{brut} : géométrie source introuvable"
     total += len(d)
 
+# double_contour : recalcul INDÉPENDANT (mesure par échantillonnage de points le long du fossé, pas par intersection)
+for spec in cfg["sources"].values():
+    dc = spec.get("doubles_contour")
+    if not dc:
+        continue
+    f = gpd.read_file(gpkg, layer=dc["couche"])
+    assert "double_contour" in f.columns, f"{dc['couche']} : champ double_contour absent"
+    objets = {o: gpd.read_file(gpkg, layer=o) for o in dc["objets"] if o in couches_gpkg}
+    assert set(f["double_contour"].fillna("")) <= set(objets) | {""}, "double_contour : valeur hors des objets"
+    ecarts = 0
+    for g, v in zip(f.geometry, f["double_contour"].fillna("")):
+        pts = [g.interpolate(t, normalized=True) for t in [i / 49 for i in range(50)]]
+        suit = set()
+        for nom, og in objets.items():
+            bords = [c.boundary if c.geom_type.endswith("Polygon") else c
+                     for c in og.geometry[og.sindex.query(g.buffer(dc["tolerance_m"]))]]
+            if any(sum(b.distance(p) <= dc["tolerance_m"] for p in pts) / len(pts) > dc["seuil"] for b in bords):
+                suit.add(nom)
+        ecarts += (v not in suit) if v else bool(suit)
+    assert ecarts <= max(1, len(f) // 50), f"double_contour : {ecarts} fossés en désaccord avec le recalcul"
+    print(f"  double_contour : {int((f['double_contour'].fillna('') != '').sum())} / {len(f)}, recalcul indépendant "
+          f"({ecarts} cas limite)")
+
 print(f"vérification GPKG : CONFORME — {len(attendu)} couches, {total} entités, "
       f"EPSG:{cfg['crs']}")

@@ -28,7 +28,7 @@ sources:
     valeurs:
       enclos: enclos
       enceinte: enceinte
-      "enclos funéraire": enclos_funeraire
+      "enclos funéraire": enclos  # DÉCISION 2026-11-25 (ré-audit) : classe enclos, spécificité gardée dans type_source
       "fossé": fosse
       tumulus: tumulus
       parcellaire: parcellaire
@@ -45,4 +45,15 @@ sources:
       dolmen: dolmen
       douve: douve
       mine: extraction
-    exclure: ["autres/divers", "autres", "dépôt"]
+      # DÉCISION 2026-11-25 (ré-audit) : plus exclus — couche « autres » (non entraînée), commentaire gardé, reclassables
+      # un par un dans QGIS (jardin, four, plateforme, château, talus…)
+      "autres/divers": autres
+      autres: autres
+      "dépôt": autres
+    # DÉCISION 2026-11-25 (ré-audit, Q4) : fossés gardés à part ; champ double_contour = type de l'objet dont le fossé
+    # suit le contour (> 80 % de sa longueur à moins de 5 m) — doublon probable, à écarter au moment des datasets
+    doubles_contour:
+      couche: fosse
+      objets: [enclos, enceinte, eperon_barre, motte, tumulus]
+      tolerance_m: 5
+      seuil: 0.8
