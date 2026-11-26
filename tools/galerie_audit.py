@@ -493,8 +493,6 @@ def main(argv=None) -> int:
         meta = out / "img" / f"c_{cle}.json"
         if meta.exists():
             m = json.loads(meta.read_text(encoding="utf-8"))
-            if m.get("vide"):
-                return None
             if all((out / "img" / f"c_{cle}_{i}.png").exists() for i in m["indices"]):
                 pans = [{"indice": i, "img": f"img/c_{cle}_{i}.png"} for i in m["indices"]]
                 W, H = m["W"], m["H"]
@@ -505,8 +503,7 @@ def main(argv=None) -> int:
             except OSError as e:  # DriveFS qui meurt en cours de route : on signale, on continue
                 print(f"  lecture MNT impossible pour fid {fid} ({str(e)[:60]})", flush=True)
                 return None
-            if z is None:
-                meta.write_text(json.dumps({"vide": True}), encoding="utf-8")
+            if z is None:  # pas de mise en cache du vide : des dalles peuvent arriver ensuite (vécu 2026-11-26, mines)
                 return None
             pans, W, H = [], 0, 0
             for ind, img in planche(z, src_, indices):
