@@ -90,7 +90,13 @@ pris dans les autres zones. Procédure standard :
    tracés livrés en ligne) ; après la revue : diff contre l'original (disparues / nouvelles / modifiées, géométries
    invalides, attributs vides remplis), recherche des défauts de même forme (aire / enveloppe convexe < 0,6 = bande qui
    suit un fossé), dépôt en v<N+1> À CÔTÉ de la v<N> (staging, robocopy, sha256 relu) + note DÉCISION au manifest.
-6. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
+6. **Avant de donner le lien de la galerie** (règle utilisateur 2026-11-30) : écrire dans le chat un RÉSUMÉ de ce
+   qu'il va observer — d'où viennent les données (source, type de géométrie, CRS, porteur de la typologie : champ ou
+   couches), comment la page est organisée (sections dans l'ordre, nombre de valeurs et d'exemples, indices, couleurs),
+   ce que montrent les ensembles et les références, les LIMITES connues (exemples hors MNT et pourquoi, références
+   absentes, positions approximatives, doublons entre couches), et ce qu'on attend de lui en la regardant (les
+   décisions à prendre). Le lien vient APRÈS ce résumé, puis les questions.
+7. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
    avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 
 ## Étape 4 — Clusteriser les variantes
