@@ -90,6 +90,16 @@ def main() -> None:
         assert ga.suit_contour(enclos, LineString([(0, 2), (100, 2)])) > 0.95  # fossé le long du bord = doublon
         assert ga.suit_contour(enclos, LineString([(50, 100), (50, 300)])) < 0.05  # fossé qui part de l'enclos
 
+        # ensemble petit objet / très grande emprise : vue recadrée sur le petit (Veluwe 2026-11-30)
+        g3 = gpd.GeoDataFrame({"Type": ["champ", "cellule"]},
+                              geometry=[box(500_100, 6_700_100, 501_900, 6_700_900), box(500_490, 6_700_490, 500_510, 6_700_510)],
+                              crs="EPSG:2154")
+        v3 = t / "ens.gpkg"
+        g3.to_file(v3, driver="GPKG")
+        ga.main([str(v3), "--champ", "Type", "--mnt", str(t / "dalles"), "--n", "1", "--fenetre", "100", "--out", str(t / "g3")])
+        h3 = (t / "g3" / "index.html").read_text(encoding="utf-8")
+        assert 'id="ensembles"' in h3 and "vue centrée sur le plus petit" in h3, "recadrage sur le petit objet attendu"
+
         # références automatiques : la zone auditée est exclue
         zone = lambda zid: {"zone": f"r/{zid}", "zone_id": zid, "gpkg_courant": "e.gpkg",
                             "gpkg_entites": [{"fichier": "e.gpkg", "chemin": f"r/{zid}/e.gpkg", "couches": [{"nom": "motte", "n": 5}]}],

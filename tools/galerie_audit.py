@@ -360,6 +360,8 @@ def ex_html(e: dict, ref: bool = False) -> str:
     # légende de CHAQUE image (demande utilisateur 2026-11-25) : ce que montre chaque couleur
     rouge = escape(e.get("rouge") or "entité")
     leg = [f'<span style="color:#e34948">■ rouge = {rouge} (fid {e["fid"]})</span>']
+    if e.get("recadre"):
+        leg.append("vue centrée sur le plus petit des deux (l'autre, bien plus grand, déborde du cadre)")
     if e.get("bleu"):
         leg.append(f'<span style="color:#2a78d6">■ bleu = {escape(e["bleu"])}</span>')
     if e.get("vois"):
@@ -479,6 +481,13 @@ def main(argv=None) -> int:
         row = g_.loc[fid]
         geom = row.geometry
         b = geom.union(autre).bounds if autre is not None else geom.bounds
+        recadre = False
+        if autre is not None:  # petit objet dans une très grande emprise (cellule détectée dans un parcellaire de 1,4 km,
+            # Veluwe 2026-11-30) : vue centrée sur le PETIT, la grande n'apparaît qu'en partie — sinon illisible
+            ext = lambda x: max(x.bounds[2] - x.bounds[0], x.bounds[3] - x.bounds[1])
+            petit, grand = (geom, autre) if ext(geom) <= ext(autre) else (autre, geom)
+            if ext(grand) > 3 * max(ext(petit), a.fenetre / 1.3):
+                b, recadre = petit.bounds, True
         cote = max(a.fenetre, 1.3 * max(b[2] - b[0], b[3] - b[1]))
         if cote > 3 * a.fenetre_max:  # ouvrage de plusieurs km (Danevirke…) : planche ingérable en mémoire, on saute
             print(f"  fid {fid} : entité de {cote / 1.3:.0f} m > 3 × --fenetre-max, planche sautée", flush=True)
@@ -521,7 +530,7 @@ def main(argv=None) -> int:
                 v = str(g_.at[k, a.champ]).strip()
                 vt[v] = vt.get(v, 0) + 1
         ctx = f'<g class="c">{"".join(svg_geom(v, emp, W, H) for v in vois)}</g>' if vois else ""
-        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "vois": len(vois), "vois_types": vt, "rouge": rouge, "bleu": bleu,
+        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "vois": len(vois), "vois_types": vt, "rouge": rouge, "bleu": bleu, "recadre": recadre,
                 "bar_px": 50.0 / cote * W,
                 "svg": ctx + svg_geom(geom, emp, W, H) + (f'<g class="b">{svg_geom(autre, emp, W, H)}</g>' if autre is not None else ""),
                 "taille": f"{b[2] - b[0]:.0f} × {b[3] - b[1]:.0f} m", "legende": leg}
