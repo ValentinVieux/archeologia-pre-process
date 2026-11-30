@@ -95,7 +95,10 @@ pris dans les autres zones. Procédure standard :
    couches), comment la page est organisée (sections dans l'ordre, nombre de valeurs et d'exemples, indices, couleurs),
    ce que montrent les ensembles et les références, les LIMITES connues (exemples hors MNT et pourquoi, références
    absentes, positions approximatives, doublons entre couches), et ce qu'on attend de lui en la regardant (les
-   décisions à prendre). Le lien vient APRÈS ce résumé, puis les questions.
+   décisions à prendre). Y mettre aussi les CARACTÉRISTIQUES TECHNIQUES (précision utilisateur 2026-11-30) : MNT de
+   la galerie (source, millésime si connu, résolution, CRS, licence), MNT des références et leurs zones, taille des
+   fenêtres, paramètres de chaque indice, géométries et tailles des entités par valeur/couche, nombre d'exemples
+   rendus / hors MNT. Le lien vient APRÈS ce résumé, puis les questions.
 7. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
    avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 
