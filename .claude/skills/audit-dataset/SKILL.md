@@ -98,7 +98,10 @@ pris dans les autres zones. Procédure standard :
    décisions à prendre). Y mettre aussi les CARACTÉRISTIQUES TECHNIQUES (précision utilisateur 2026-11-30) : MNT de
    la galerie (source, millésime si connu, résolution, CRS, licence), MNT des références et leurs zones, taille des
    fenêtres, paramètres de chaque indice, géométries et tailles des entités par valeur/couche, nombre d'exemples
-   rendus / hors MNT. Le lien vient APRÈS ce résumé, puis les questions.
+   rendus / hors MNT. Dire explicitement QUI a produit chaque raster (précision utilisateur 2026-11-30) : le MNT vient
+   de tel service, les indices sont CALCULÉS PAR NOUS (galerie_audit, rvt) avec des recettes fixes communes à toutes
+   les galeries — pour le jugement, pas la chaîne du plugin (l'entraînement recalculera avec elle) — ; un indice
+   LIVRÉ par la source (LD, SVF…) se signale comme tel. Le lien vient APRÈS ce résumé, puis les questions.
 7. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
    avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 
