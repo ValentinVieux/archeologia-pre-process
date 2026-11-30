@@ -179,6 +179,12 @@ aliases:
   - { raw: "groupe de menhirs", entity_id: menhir, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
   - { raw: "four à chaux", entity_id: four, source_dataset: 44_loire_atlantique, context: "LiDAR_2024_2025_Digit_synthèse.gpkg, champ 'Type'", decided: "2026-10-29" }
 
+  # nl_veluwe_celtic_fields_barrows — audit 2026-11-30 : seules les couches de TUMULUS sont gardées (Celtic fields, nécropoles à urnes,
+  # habitats, détections YOLOv4 et relevés manuels de complexes : ignorés, décision utilisateur)
+  - {context: 'couche/valeur — 185 cercles numérisés d''un plan de Van Giffen 1949 (Noordse Veld, Zeijen) : position et taille approximatives, à recaler', decided: '2026-11-30', entity_id: tumulus, raw: archaeological_data_barrows_urnfields_additionaldata_barrows, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {context: couche/valeur — points de tumulus (relevés), decided: '2026-11-30', entity_id: tumulus, raw: archaeological_data_barrows_urnfields_additionaldata_barrows_2, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {context: couche/valeur — points de tumulus POSSIBLES de la base ARCHIS (non vérifiés), decided: '2026-11-30', entity_id: tumulus, raw: archaeological_data_barrows_urnfields_archis_possible_barrows, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {context: 'couche/valeur — valeur ARCHIS (néerlandais : tumulus), dans des colonnes décalées de l''export des auteurs', decided: '2026-11-30', entity_id: tumulus, raw: grafheuvel, source_dataset: nl_veluwe_celtic_fields_barrows}
 ignored:
   # champ 'type' — fourre-tout et objets sans signature LiDAR
   - { raw: "dépôt", source_dataset: data_bretagne_1, decided: "2026-07-16" }
@@ -582,3 +588,530 @@ ignored:
   - { raw: "Plougastel-Daoulas", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
   - { raw: "Saint-Ségal", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
   - { raw: "Scrignac", source_dataset: data_ille_et_vilaine, decided: "2026-10-29" }
+  # nl_veluwe_celtic_fields_barrows — audit 2026-11-30 : couches non retenues + valeurs d'attributs non typologiques (provinces, dates, codes)
+  - {decided: '2026-11-30', raw: CF, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Registratie archeologische vondstmelding, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: complex, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: particulier, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: XXX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: IJZ, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Limburg, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: F, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noord-Brabant, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '0', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: IJzertijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/0e341d8a-d304-40fe-8dda-dd3845bb1f7f', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2000/01/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BRONS, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Roerdalen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Bergeijk, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'true', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: vondst, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GHX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Registratie rapportplichtige onderzoeksmelding, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Putten, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEO, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/75be5ade-97a2-475f-9c25-ac42f95d3801', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Onbekend, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Gelderland, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Eersel, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1999/12/31 23:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Neolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/c6134150-77f2-481b-bba6-c482e59046e8', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Echt-Susteren, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2009/03/07 23:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOLA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BGV.GH, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Niet van toepassing, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/98f7fde5-f4bc-4b61-8101-f034495af095', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KER, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: OPHOGING, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Drenthe, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 32fn1, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '170000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2011/03/14 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '468750', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/6d7809db-db25-4c09-90c3-e455f61148a9', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: keramiek, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BRONSL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: VUhbs archeologie, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/137ded02-38cf-4ed8-8b9d-41bc353c27cc', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: CPT, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: grondspoor, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AOP, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '9999', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Tynaarlo, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Late Bronstijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/98a715d8-cd51-4125-b1b3-4c8d489f85bf', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: IJZL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Bronstijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/8072a357-c9aa-4cd8-b8ba-c06a8e176431', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 12bz1, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Late IJzertijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/e07ff2d6-1da1-4ede-9b4b-175ba229a683', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2010/03/23 23:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2010/08/19 22:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '230000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '562500', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Rijksdienst voor het Cultureel Erfgoed, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: FMT, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AIN, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Laat Neolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/c699990c-73d3-4e47-926f-5c22adec98de', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: IJZV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Laat Neolithicum A, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/547f2d1a-b9e4-4e61-b040-551eecfa56b1', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2009/04/18 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BRONSM, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BRONSV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MESO, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Mesolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5142431c-0520-489b-afef-60940d9f7c50', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 57bn1, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '150000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2012/04/04 22:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '368750', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NGK, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Nederrijnse grafheuvel-cultuur, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/d351fa25-e019-401f-a776-f9fd68c8124f', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vroege IJzertijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/7955ec8c-463d-4fd1-bb83-eb8451c3bd28', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vroege Bronstijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/6264b6bd-899e-4c34-a88e-03a36e1d4008', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: RAAP Archeologisch Adviesbureau, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: CREMREST, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Universiteit Groningen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2005/03/07 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOLB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden Bronstijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: crematieresten, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/29e43c3b-7de8-4299-8d75-31a427c7aab0', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/405d4012-5845-4837-8051-2a559679c30e', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: IJZM, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordenveld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SVU, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Universiteit van Amsterdam, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Zeijen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AKA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: OXB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PALEO, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Paleolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Rijksmuseum van Oudheden, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/8d762bf7-bda3-4c07-b77f-5df51301ad3f', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vrije Universiteit, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2009/06/08 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOVB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vries, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vroeg Neolithicum B, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/4655bf21-5d2b-4267-a8ac-8f75c21bde8b', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/9a445709-94e0-49ba-b2db-3ad9fefca550', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BRONSMB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden Neolithicum B, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOMB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/77d4167b-9903-4abf-99ef-e28f92f618a7', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Archis beheer, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: bot, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/841442fe-8fd9-4ab0-8825-ed1694bd041c', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/cc32fef3-f5a5-48d1-87e8-28c8f89203a0', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Koudhoorn, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/4d2b6f51-c9bc-42c7-ad1f-8b7022fa3953', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: vuursteen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Krachtighuizen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden IJzertijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SXX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/09a34060-105b-4e11-91a7-9d3484bc318d', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BAAC BV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Region, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AWH, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Peest, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/db8feb21-8ddc-432f-8062-a3a15f7f7cf4', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: steen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: APVV.CF, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AXX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: EGK, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MBR, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'aardewerk, handgevormd', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: celtic field, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5bee5d85-24e5-42be-a1e1-f9f2ca7affab', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Barneveld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Voorthuizen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'yes', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '0.00000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: DR, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vroeg Neolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: brons, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/4aad6eb3-695a-4ff7-a117-2cc951ee7eae', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/b8863167-1809-4a9a-8cd6-cc8aaeafa7e6', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2011/11/14 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Ermelo, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Netherlands, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ROM, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Riethoven, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BRONSMA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Laat Neolithicum B, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden Bronstijd B, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: OMB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/282e4b83-22c6-4df2-84d1-ef7d68bd3d5d', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/bb71782d-72ed-4f57-9736-424747358be5', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GHC, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GRAF, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GREPPEL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: HVS, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PROVINCIAAL MUSEUM DRENTHE/DRENTS MUSEUM, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2002/08/02 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2006/10/23 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GLS, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Hilversum-cultuur, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KRINGGRP, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden Bronstijd A, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NXX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Walik, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: glas, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5fbda024-be3e-47ac-a6c8-1c58d2cf5ccc', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/c63fffbd-b14e-473c-9b56-34206716e97b', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/df8bf8b3-b4a9-4e10-b5f9-59234cc42bb0', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/efbd65be-d4bd-4a74-84a9-41f9b60e77e5', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: x, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Assen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: CEM, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/52ec1556-fa45-4e04-9fca-32f36c20d763', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: menselijk bot, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KAW, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MXX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden Neolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOM, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: OPH, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PAALKRNS, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Van Giffen 1918: 135-175; 1920: 122-146;1936: 75-140; 1949: 93-148', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: aardewerk, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: crematiegraf, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5917bb3f-416b-4443-8224-84a6f2d8ecba', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/9084ba17-eefe-44db-8eab-d7b746668d9b', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/bf251e68-ef3c-46e7-840d-3762166b9a8d', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/f2309bfe-56df-4f2f-b390-49f78018abcd', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: metaal, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2014/07/28 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GRAF.CREMGRAF, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Heesmortel, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOVA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordsche Veld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordse Veld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PROF3L, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SZA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'aardewerk, handgevormd:3-ledig lage vorm', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/2179d872-888f-4807-a6d5-5e5afaa616c4', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/21dbc6c4-3515-4485-818f-07f2f5a5444e', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/26da3542-0389-4b96-890d-e5c393fe8d17', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2004/03/16 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2010/11/24 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2014/11/04 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2016/02/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ADC ArcheoProjecten, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BGV.UV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BGV.X, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Begraving, onbepaald', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Donderen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Econsultancy BV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Interment in older barrow, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Kerkebogten, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NGR, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: OPHX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ROMVA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Registratie niet-rapportplichtige onderzoeksmelding, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Romeinse Tijd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SEC, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: STE, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Speuld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Synthegra BV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Veenhuizerveld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Waterlaat, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Witteveen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: hout/houtskool, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5a2cef7f-1fc3-45a7-9271-cd634c748e49', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5fcd583e-cfbe-4796-a847-7b3379830a79', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/64e9fcac-d66a-4b27-bd63-694c9735059d', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/7a4098c6-91ab-4f3f-af40-07d5e39232b7', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/a38b15c1-7f00-424b-bfc8-596e99016fae', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: tefriet, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: urnenveld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1975/01/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2017/10/23 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: B, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: De Steekproef, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Drie, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: HOUTSKL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: INH, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: INHUMGRF, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Inheems Romeins, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MFE, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NVT, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordseveld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ROML, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: URN, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vroeg Neolithicum A, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: WKD, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Wikkeldraad-cultuur, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/2f766fbd-181b-45cf-8e9c-b7424ef02d7d', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5ce85eb7-5339-4b80-80af-d336f1e516f4', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/8d85b35a-7497-4b14-af54-a35648bce535', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/94f541a6-6ec9-47b1-927c-9b09cf448cd7', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/a134226a-97e3-48c4-930a-586b542d0e78', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ijzer, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: zandsteen/kwartsiet, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 1917/1919; 1944, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1919', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1930', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1934', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1949', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2001/07/23 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2003/09/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2006/02/09 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2007/11/12 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2008/09/23 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2010/05/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2011/01/10 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 68en2, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Aan de Berg, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Adjacent to older barrow(s), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Adjacent to older- and cinerary barrow(s), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BIJL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BILAN, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: DE ZEVEN BERGJES, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: De Slufferd, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: EIA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'EIA (MIA?)', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GRAF.INHUMGRAF, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Holtenweg, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ILI, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KLING, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Kooi 1979; 63, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Kooi 1979; 97, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Kooi 1979; 98, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Kooi 1979; 99, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: LB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: LBA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: LBA - EIA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Laat Mesolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MAALSTN, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MESOL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MESOM, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden Mesolithicum, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NKA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NL-DR-063, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NL-DR-097, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NL-DR-098, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NL-DR-099, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordseveld (II), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordseveld (III), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PAAL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PROF2L, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: RSW, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SDI, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SPITS, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: VELUWSB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Van Giffen 1918: 135-175; 1920: 122-146; 1936: 75-140; 1949: 93-148', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Van Giffen 1949, NDV', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'aardewerk, handgevormd:2-ledig lage vorm', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: es, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/010e8420-6d45-4df3-b690-93087e1f79ce', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/5fd523b2-884d-4f63-8163-b7b2dbbe6f87', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/74b98e73-9a10-4a13-939b-060012d3dd5c', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/8289d9d4-bdc5-4c85-91fb-b11262b3c423', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/94bffc3e-84e1-4511-8a12-ebfaaa9b9eda', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/bb506c03-f2ee-4076-a8b5-3bce5fa5c795', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: inhumatiegraf, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: waterbolkk 1985 kaart, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: yes 5x, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 06-1964, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '112', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '141', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '144954', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '165074', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '168891', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '168892', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '169443', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 1880-85; 1931-32, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1932', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 1934; 1970, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '195000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1951/01/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1953/03/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1982/08/31 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '1987/09/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2004/02/13 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2004/11/29 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2005/04/04 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2006/11/14 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2007/03/27 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2010/11/19 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2012/01/10 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2012/07/05 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2013/02/27 23:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2015/09/28 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2016/06/07 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2019/03/04 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2045147100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2087998100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2109915100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2175339100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2282948100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2307830100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2691203100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2727265100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '28', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '2930948100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 3 (1), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '3010878100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '3012376100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '3036636100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '3209709100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '3209717100', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '343750', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '40', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '42085', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '42118', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '468760.00000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '469180.00000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '471170.00000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '474480.00000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '563000.00000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '567900.00000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '57', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '85605', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '999', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: '9999/01/01 00:00:00.000', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ABO, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AKKER, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AOOBEKER, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ARMBAND, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: AW, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BEKER, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BIJLKOKR.PLAINSEA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: BOOMKIST, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Bergeyck, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Bezaan 1932: 55/fig. 36', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Bijzonder Zeeland, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: C, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: CREMGRAF, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: D, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: DOODKIST, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Ellipse, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Emmen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Enkelgraf-cultuur, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: GRAFKUIL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Garderen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: HAMERBL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: HUINERVELD, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Huinen, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Huinerveld, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: IAR, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: In onmiddellijke omgeving heuvel, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KBBEKER, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KLOPSTN, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: KUIL, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Kolthoornseweg, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Laat Paleolithicum B, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: MUG Ingenieursbureau BV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Midden Neolithicum A, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Modderman, P.J.R., 1967,', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Modderman/Montforts 1991: 151', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NEOMA, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NL-GL-A1-2, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NL-GL-A1-4, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NL-GL-A1-5, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: NWK, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Noordse Veld, Tum.117', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordseveld (1), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Noordseveld (2), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Northwest-kreis, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: OPX, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PALEOLB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: POLLEN, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: POTBEKER, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PROF1L.HAAKRAND, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PROF2H, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: PROF3H, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Pleyte 1887: 75; Bezaan 1932: 54-55', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Posterholt, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Probably completely destroyed urnfield. Finds collected by Bezaan. Accessory pottery, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Putten - Huinen - Straatweg, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Putten - Krachtighuizen - Kleverheim, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Putten - Postweg/Drieseweg, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ROMV, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SCHRABR, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SGR, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SOLSCHE GAT, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: STANDGRP, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: SVB, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Schovenhorst, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'Small excavation by Bezaan in 1934: one urn and three circular ditches', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Stray finds collected by amateur archaeologists between 1880 and 1932, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Verlinde/Hulst 2010; A1-2, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Verlinde/Hulst 2010; A1-4, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Verlinde/Hulst 2010; A1-5, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Vroeg Romeinse Tijd A, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: WERKTUIG, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ZEIJER STRUBBEN, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ZWAARD, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Zeijen (1), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: Zeijen (2), source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'aardewerk, handgevormd:1-ledig lage vorm - schaal met haakrand', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'aardewerk, handgevormd:2-ledig hoge vorm', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'aardewerk, handgevormd:3-ledig hoge vorm', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: archaeological_data_barrows_urnfields_additionaldata_urnfields, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: archaeological_data_barrows_urnfields_additionaldata_urnfields_2, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: archaeological_data_celticfields_archis_possible_celticfields, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: archaeological_data_celticfields_table4_known_areas_celticfields, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: archaeological_data_settlements_additionaldata_settlements, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: archaeological_data_settlements_archis_possible_settlements, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: archaeological_data_settlements_table3_certain_settlementsites, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: areas_cfd_areas, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: armband, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: diabaas, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: graniet, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/18401279-377a-452d-a5f8-dc4933de9dc7', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/1ef1b46a-979d-4c20-92f0-b0fc076f0164', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/32945e55-1600-47e6-8ed7-92a91df339d4', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/473c09ff-7c93-4d8b-bed2-78ecd476966a', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/4e8e63c5-1223-447a-bc30-1e071d923bd1', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/6b19f8a0-4c5e-49c5-a06f-f4d8b2beba38', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/6bd44c29-3c6e-4676-aac1-3a7e6222b73a', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/72d0ebfc-68e3-4606-b5fa-8ef716159d26', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/74ac3c69-4a26-435b-b1aa-890f28993e9d', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/7d135c9d-1c7d-41e2-9522-5d49ff0bb4e0', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/7e6555c9-4306-4e81-ad74-278cdd4c412c', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/7ed85239-9224-4ee3-81e5-8f4540700071', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/8d8fe852-5960-41be-9fdc-110c6f81822b', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/934393db-3667-44e6-887b-9a1d2d794d16', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/a4a51cd9-6c8f-4f00-937a-3306adde20dc', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/ab077a87-4056-4f69-a417-de8bbeb9765d', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/b3438c0b-a9e7-46a9-9169-0fe97dc7c9a1', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/b89fb466-b0af-4c93-9d78-204a59816aee', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/ba0efacb-aec4-4b25-93cf-4fc3cd238ce8', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/c8ff5f8f-ce9e-43aa-8913-2cc185fc2481', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/cf9ddc7a-44d0-49e5-9ac5-c5c40d42479c', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/d08febfe-53a5-4053-a332-c4372b2bfe12', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/d924072c-28c2-4afa-9836-d005e3b026a1', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/df14998c-665d-4f65-acbd-0724c60b5110', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/edcc203a-16af-43a7-80dd-c8f7b7e15242', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/f1b7ec1d-b6fa-4a67-9fb7-c12aface357e', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/f8b63f8b-c7d7-41dd-ab89-94e79e959040', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: 'https://data.cultureelerfgoed.nl/term/id/rn/fa156265-7f1f-4b91-8926-92964eb5ed21', source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: kokerbijl - type Plainseau/Zuidoostbrits, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: kuil, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: ligging onzeker, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: nl_veluwe_celtic_fields_barrows, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_automated_detection_cfd_12bz1_detections, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_automated_detection_cfd_32fn1_detections, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_automated_detection_cfd_57bn1_detections, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_automated_detection_cfd_68en2_detections, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_manual_analysis_cfd_12bz1_manual, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_manual_analysis_cfd_32fn1_manual, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_manual_analysis_cfd_57bn1_manual, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: results_manual_analysis_cfd_68en2_manual, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: uit tum.I, source_dataset: nl_veluwe_celtic_fields_barrows}
+  - {decided: '2026-11-30', raw: unkn, source_dataset: nl_veluwe_celtic_fields_barrows}
