@@ -1115,7 +1115,7 @@ def analyser_local(scans_d: dict, inv: dict, scans_drive: dict, zones_root: str,
 # ----------------------------------------------------------------------------------------------------------
 def chemins_codes(repo: str) -> dict:
     out = {"repo": [], "plugin_vivant": [], "ovh": [], "claude_plugins": []}
-    cibles = {"repo": repo, "ovh": "C:/projets/Archeologia/archeologia-ovh", "claude_plugins": "C:/projets/Archeologia/claude-plugins"}
+    cibles = {"repo": repo, "ovh": "C:/projets/Archeologia/archeologia-infra", "claude_plugins": "C:/projets/Archeologia/claude-plugins"}
     rx = re.compile(r"data_regions(?:_v2)?\b")
     for k, root in cibles.items():
         if not os.path.isdir(root): continue

@@ -6,7 +6,7 @@ la France envoient des datasets vecteur hétérogènes ; ce repo les audite et u
 les nommages vers une taxonomie maîtresse.
 
 Dépôts voisins : le plugin `archeologia-pipeline` (consommateur des modèles, cf. « Skills partagés » plus bas) et
-`C:/projets/Archeologia/archeologia-ovh` (calcul distant + publication Géoplateforme des indices) — un sujet de flux ou
+`C:/projets/Archeologia/archeologia-infra` (calcul distant + publication Géoplateforme des indices) — un sujet de flux ou
 de publication ne se traite pas ici. La carte complète (rôles, routage, ce qui circule, secrets) est le skill partagé
 `/archeologia:depots` : l'invoquer dès qu'une demande touche un autre dépôt.
 
