@@ -384,7 +384,7 @@ dialog h2{margin-bottom:8px}dialog td{padding:2px 12px 2px 0;font-size:13px;vert
 @media(max-width:900px){.page{display:block}.toc{position:relative;top:0;height:auto;max-height:28vh;border-right:0;border-bottom:1px solid var(--bd)}header .m{display:none}}"""
 
 AIDE = """<dialog id="aide"><h2>Raccourcis</h2><table>
-<tr><td><kbd>J</kbd> <kbd>K</kbd></td><td>valeur suivante / précédente (dans la vue agrandie : 1er exemple de la valeur suivante / précédente)</td></tr>
+<tr><td>pavé num. <kbd>2</kbd> <kbd>8</kbd></td><td>valeur suivante (bas) / précédente (haut), aussi dans la vue agrandie ; les flèches font défiler la page</td></tr>
 <tr><td><kbd>1</kbd>…<kbd>6</kbd></td><td>un seul indice, en grand, pour toute la page (les exemples d'une valeur se rangent côte à côte) · <kbd>0</kbd> = tous les indices</td></tr>
 <tr><td><kbd>A</kbd></td><td>afficher / masquer les annotations</td></tr>
 <tr><td><kbd>+</kbd> <kbd>-</kbd></td><td>taille des images</td></tr>
@@ -399,7 +399,7 @@ AIDE = """<dialog id="aide"><h2>Raccourcis</h2><table>
 <p class="vide">Décisions, commentaires et réglages restent dans ce navigateur (localStorage) ; « décisions » en donne le récapitulatif à copier.</p>
 <form method="dialog"><button>Fermer</button></form></dialog>
 <dialog id="exp"><h2>Décisions</h2><textarea readonly></textarea><form method="dialog"><button type="button" id="eff">Tout effacer</button><button type="button" id="cop">Copier</button><button>Fermer</button></form></dialog>
-<dialog id="lb"><div id="lh"><span class="seg" id="li"></span><span id="ln"></span><button id="lp">épingler <kbd>P</kbd></button><span><kbd>←</kbd><kbd>→</kbd> indice · <kbd>↑</kbd><kbd>↓</kbd> exemple · <kbd>J</kbd><kbd>K</kbd> valeur · <kbd>A</kbd> annotations</span><form method="dialog" class="x"><button>Fermer <kbd>Échap</kbd></button></form></div><div id="lz"></div></dialog>
+<dialog id="lb"><div id="lh"><span class="seg" id="li"></span><span id="ln"></span><button id="lp">épingler <kbd>P</kbd></button><span><kbd>←</kbd><kbd>→</kbd> indice · <kbd>↑</kbd><kbd>↓</kbd> exemple · pavé <kbd>2</kbd><kbd>8</kbd> valeur · <kbd>A</kbd> annotations</span><form method="dialog" class="x"><button>Fermer <kbd>Échap</kbd></button></form></div><div id="lz"></div></dialog>
 <button id="haut" title="haut de page">↑</button>"""
 
 JS = r"""const D=document,B=D.body,$=(s,r)=>(r||D).querySelector(s),$$=(s,r)=>[...(r||D).querySelectorAll(s)];
@@ -462,13 +462,14 @@ $('#filtre').oninput=e=>{const q=e.target.value.toLowerCase();tl.forEach(a=>a.hi
 D.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,k=e.key.length===1?e.key.toLowerCase():e.key;
   if(/^(INPUT|TEXTAREA)$/.test(t.tagName)&&t.type!=='checkbox'&&t.type!=='range'){if(k==='Escape')t.blur();return}
   if($('#aide').open||$('#exp').open)return;
+  if(e.code==='Numpad2'||e.code==='Numpad8'){const s=e.code==='Numpad2'?1:-1;if(lb.open)lsec(s);else aller(cur+s);e.preventDefault();return}  // pavé numérique : 2 = valeur suivante (bas), 8 = précédente (haut) — demande utilisateur 2026-12-03
   const n=IND[+k-1];let f=1;
   if(k==='a')ann(!ca.checked);else if(k==='?')$('#aide').showModal();
   else if(lb.open){const j=IND.indexOf(lind),m=IND.length;
     if(k==='ArrowRight'){lind=IND[(j+1)%m];lmaj()}else if(k==='ArrowLeft'){lind=IND[(j+m-1)%m];lmaj()}
-    else if(k==='ArrowDown')lpas(1);else if(k==='ArrowUp')lpas(-1);else if(k==='j')lsec(1);else if(k==='k')lsec(-1);
+    else if(k==='ArrowDown')lpas(1);else if(k==='ArrowUp')lpas(-1);
     else if(k==='p')epingler();else if(n){lind=n;lmaj()}else f=0}
-  else if(k==='j')aller(cur+1);else if(k==='k')aller(cur-1);else if(k==='0')mode('',1);else if(n)mode(n,1);
+  else if(k==='0')mode('',1);else if(n)mode(n,1);
   else if(k==='+'||k==='=')taille((etat.t||380)+60,1);else if(k==='-')taille((etat.t||380)-60,1);
   else if(k==='/')$('#filtre').focus();
   else if(k==='Enter'&&t.tagName!=='BUTTON'&&t.tagName!=='A'){const x=S[cur]&&$('.ex',S[cur]);if(x)ouvrir(x)}
@@ -544,7 +545,7 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
             f'<div class="outils"><span class="seg" id="seg" title="indice affiché : touches 1 à 6, 0 = tous"></span>'
             f'<label><input type="checkbox" id="ann" checked> annotations <kbd>A</kbd></label>'
             f'<label>taille <input type="range" id="taille" min="200" max="900" step="20" value="380"></label>'
-            f'<span><kbd>J</kbd><kbd>K</kbd> valeur suivante / précédente</span>'
+            f'<span>pavé num. <kbd>2</kbd><kbd>8</kbd> valeur suivante / précédente</span>'
             f'<button id="bexp">décisions</button><button id="baide" title="raccourcis clavier">? raccourcis</button></div></header>'
             f'<div class="page"><nav class="toc"><input id="filtre" placeholder="filtrer les valeurs ( / )">{toc}</nav><main>{"".join(body)}</main></div>'
             f'{AIDE}<script>{JS}</script></body></html>')
