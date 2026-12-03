@@ -330,33 +330,154 @@ def references_auto(racine: str, entites: set[str], ref_zones: int, exclure: str
 
 
 # ---------------------------------------------------------------- page
-CSS = """body{margin:0;background:#f9f9f7;color:#0b0b0b;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;background:#fcfcfb;border-bottom:1px solid #e1e0d9;padding:8px 16px;z-index:3;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-header h1{font-size:16px;margin:0}header .m{color:#898781;font-size:12px}header label{font-size:12px;color:#52514e;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:4px 10px;padding:8px 16px;font-size:12px;background:#fcfcfb;border-bottom:1px solid #e1e0d9}
-.toc a{color:#2a78d6;text-decoration:none;white-space:nowrap}.toc a:hover{text-decoration:underline}
-main{padding:12px 16px;max-width:2300px;margin:0 auto}
-section{margin:0 0 18px;background:#fcfcfb;border:1px solid #e1e0d9;border-radius:8px;padding:10px 14px}
-h2{font-size:16px;margin:0 0 6px}h2 .n{color:#52514e;font-weight:400;font-size:13px}
-h3{font-size:13px;margin:10px 0 4px;color:#52514e;text-transform:uppercase;letter-spacing:.04em}
-.prop{display:inline-block;background:#dfeafb;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:8px}
-.ref{display:inline-block;background:#dbf3ea;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px}
-.ex{margin:6px 0 10px}.ex .cap{font-size:12px;color:#52514e;margin:0 0 3px}.ex .cap b{color:#0b0b0b}
-.panels{display:flex;gap:6px;overflow-x:auto}
-.p{position:relative;flex:0 0 auto;width:300px}.p img{width:100%;display:block;border:1px solid #e1e0d9;border-radius:3px}
-.p.refer img{border-color:#1baf7a}.p svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.p .t{position:absolute;left:4px;top:3px;font-size:11px;background:rgba(252,252,251,.8);padding:0 4px;border-radius:3px;color:#0b0b0b}
-.ann path,.ann circle{fill:none;stroke:#e34948;stroke-width:1.5}.ann .b path,.ann .b circle{stroke:#2a78d6}.ann .c path,.ann .c circle{stroke:#f0a020;stroke-width:1;stroke-dasharray:4 3}
-.ens td{padding:1px 8px;font-size:13px}.ens .a{color:#e34948}.ens .bb{color:#2a78d6}
+CSS = """:root{--bg:#f6f6f3;--pan:#fdfdfc;--bd:#e1e0d9;--tx:#0b0b0b;--tx2:#52514e;--tx3:#898781;--ac:#2a78d6;--acbg:#dfeafb;--ok:#1baf7a;--okbg:#dbf3ea;--hh:60px;--t:380px;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d0d;--pan:#1a1a19;--bd:#33332f;--tx:#f0efec;--tx2:#c3c2b7;--tx3:#8d8c85;--ac:#4f93e6;--acbg:#16304f;--ok:#35c592;--okbg:#123a2c}}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:var(--pan);border-bottom:1px solid var(--bd);padding:6px 16px;z-index:5;display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:15px;margin:0}header .m{color:var(--tx3);font-size:12px;flex:1 1 320px}
+.outils{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--tx2)}.outils label{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+button{font:inherit;font-size:12px;color:var(--tx);background:var(--pan);border:1px solid var(--bd);border-radius:6px;padding:2px 9px;cursor:pointer}
+button:hover{border-color:var(--ac)}button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.seg{display:inline-flex;flex-wrap:wrap}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}.seg button:last-child{border-radius:0 6px 6px 0}
+kbd{font:11px ui-monospace,Consolas,monospace;border:1px solid var(--bd);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg);color:var(--tx2)}
+input:not([type]){font:inherit;font-size:12px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:3px 7px;box-sizing:border-box}
+.page{display:grid;grid-template-columns:250px minmax(0,1fr)}
+.toc{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));overflow-y:auto;box-sizing:border-box;border-right:1px solid var(--bd);background:var(--pan);padding:8px;font-size:12px}
+.toc input{width:100%;margin-bottom:6px}
+.toc a{display:flex;gap:6px;align-items:baseline;padding:3px 6px;border-radius:5px;color:var(--tx);text-decoration:none;border-left:3px solid transparent}
+.toc a[hidden]{display:none}.toc a:hover{background:var(--bg)}.toc a.ici{background:var(--acbg);border-left-color:var(--ac);font-weight:600}
+.toc .v{flex:1;min-width:0;overflow-wrap:anywhere}.toc .pr{display:block;color:var(--ac);font-weight:400;font-size:11px}.toc .pr.ign{color:var(--tx3)}
+.toc .n{color:var(--tx3);font-weight:400;font-variant-numeric:tabular-nums}
+.toc a::before{content:"·";width:10px;color:var(--tx3);font-weight:700}.toc a[data-d=garder]::before{content:"✓";color:var(--ok)}.toc a[data-d=ignorer]::before{content:"✕";color:#e34948}.toc a[data-d=nouvelle]::before{content:"+";color:#f0a020}
+main{padding:12px 16px 80vh;min-width:0}
+section{margin:0 0 18px;background:var(--pan);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;scroll-margin-top:calc(var(--hh) + 8px)}
+section.ici{border-color:var(--ac)}h3[id]{scroll-margin-top:calc(var(--hh) + 8px)}
+h2{font-size:17px;margin:0 0 6px}h2 .n{color:var(--tx2);font-weight:400;font-size:13px}
+h3{font-size:13px;margin:12px 0 4px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.prop{display:inline-block;background:var(--acbg);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:400;margin-left:8px}
+.ref{display:inline-block;background:var(--okbg);border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px;text-transform:none;letter-spacing:0}
+.dec{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--tx3)}.dec input{flex:1;min-width:160px;max-width:520px}
+.dec button[data-d=garder][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.dec button[data-d=ignorer][aria-pressed=true]{background:#e34948;border-color:#e34948}.dec button[data-d=nouvelle][aria-pressed=true]{background:#f0a020;border-color:#f0a020;color:#111}
+.ex{margin:6px 0 12px;min-width:0;display:flex;flex-direction:column}.ex.refer{border-left:3px solid var(--ok);padding-left:8px}
+.cap{font-size:12px;color:var(--tx2);margin:0 0 3px}.cap b{color:var(--tx)}.cap .c2{font-size:11px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--t)*.55)),1fr));gap:6px}
+.p{position:relative;max-width:640px;cursor:zoom-in}.p[hidden]{display:none}
+.p img{width:100%;height:auto;display:block;border:1px solid var(--bd);border-radius:3px;box-sizing:border-box}
+.p.refer img{border-color:var(--ok)}.p svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.p .t{position:absolute;left:4px;top:3px;font-size:11px;background:rgba(252,252,251,.82);padding:0 4px;border-radius:3px;color:#0b0b0b}
+.ann path,.ann circle{fill:none;stroke:#e34948;stroke-width:1.5;vector-effect:non-scaling-stroke}.ann .b path,.ann .b circle{stroke:#2a78d6}.ann .c path,.ann .c circle{stroke:#f0a020;stroke-width:1;stroke-dasharray:4 3}
+body.seul .exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--t)),1fr));gap:12px;align-items:start}
+body.seul .ex{margin:0}body.seul .panels{display:block}body.seul .p{max-width:none}body.seul .cap{order:2;margin:3px 0 0}body.seul .p .t{display:none}
+.ens td{padding:1px 8px;font-size:13px}.ens .a,.ens .a a{color:#e34948}.ens .bb{color:#2a78d6}
 body.sans-ann .ann{display:none}
-.vide{color:#898781;font-size:12px}
-@media(prefers-color-scheme:dark){body{background:#0d0d0d;color:#f0efec}header,.toc,section{background:#1a1a19;border-color:#2c2c2a}
-h2 .n,h3,.ex .cap,header label{color:#c3c2b7}.ex .cap b{color:#f0efec}.prop{background:#16304f}.ref{background:#123a2c}.p .t{background:rgba(26,26,25,.8);color:#f0efec}}"""
+.vide{color:var(--tx3);font-size:12px}
+#haut{position:fixed;right:14px;bottom:14px;z-index:4;font-size:16px;padding:4px 11px;opacity:.85}
+dialog{border:1px solid var(--bd);border-radius:10px;background:var(--pan);color:var(--tx);padding:14px 18px;max-width:min(760px,92vw)}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{margin-bottom:8px}dialog td{padding:2px 12px 2px 0;font-size:13px;vertical-align:top}dialog form{margin-top:10px;display:flex;gap:8px;justify-content:flex-end}
+#exp textarea{width:min(700px,86vw);height:50vh;font:12px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+#lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-sizing:border-box;padding:8px 14px;flex-direction:column;gap:6px}#lb[open]{display:flex}
+#lh{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--tx2)}#lh .x{margin-left:auto}
+#lz{flex:1;min-height:0;overflow:auto;display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.lv{width:min(calc(100vh - 150px),calc(100vw - 40px))}#lz.deux .lv{width:min(calc(100vh - 150px),calc(50vw - 30px))}
+.lv .lt{font-weight:600;font-size:14px}.lv.refer .lt{color:var(--ok)}.lv .lp{overflow:hidden;border-radius:3px}
+.lv .p{max-width:none;transition:transform .15s}.lv .p.zoom{transform:scale(2.5);cursor:zoom-out}.lv .p .t{display:none}.lv .cap{margin-top:4px}
+@media(max-width:900px){.page{display:block}.toc{position:relative;top:0;height:auto;max-height:28vh;border-right:0;border-bottom:1px solid var(--bd)}header .m{display:none}}"""
 
-JS = """const B=document.body;const ca=document.getElementById('ann');
-function maj(){B.classList.toggle('sans-ann',!ca.checked);document.querySelectorAll('input[data-i]').forEach(c=>{document.querySelectorAll('.p[data-i="'+c.dataset.i+'"]').forEach(p=>p.style.display=c.checked?'':'none')})}
-ca.addEventListener('change',maj);document.querySelectorAll('input[data-i]').forEach(c=>c.addEventListener('change',maj));
-document.addEventListener('keydown',e=>{if(e.key==='a'||e.key==='A'){ca.checked=!ca.checked;maj()}});"""
+AIDE = """<dialog id="aide"><h2>Raccourcis</h2><table>
+<tr><td><kbd>J</kbd> <kbd>K</kbd></td><td>valeur suivante / précédente (dans la vue agrandie : 1er exemple de la valeur suivante / précédente)</td></tr>
+<tr><td><kbd>1</kbd>…<kbd>6</kbd></td><td>un seul indice, en grand, pour toute la page (les exemples d'une valeur se rangent côte à côte) · <kbd>0</kbd> = tous les indices</td></tr>
+<tr><td><kbd>A</kbd></td><td>afficher / masquer les annotations</td></tr>
+<tr><td><kbd>+</kbd> <kbd>-</kbd></td><td>taille des images</td></tr>
+<tr><td>clic · <kbd>Entrée</kbd></td><td>agrandir un exemple (Entrée : le 1er de la valeur courante)</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>vue agrandie : indice précédent / suivant</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>vue agrandie : exemple précédent / suivant (références comprises)</td></tr>
+<tr><td><kbd>P</kbd></td><td>vue agrandie : épingler l'exemple à gauche pour le comparer aux suivants (une référence, par exemple)</td></tr>
+<tr><td>clic sur l'image</td><td>vue agrandie : zoom ×2,5 à l'endroit cliqué</td></tr>
+<tr><td><kbd>G</kbd> <kbd>I</kbd> <kbd>N</kbd></td><td>décision de la valeur courante (liseré bleu) : garder la proposition / ignorer / nouvelle classe</td></tr>
+<tr><td><kbd>/</kbd></td><td>filtrer la liste des valeurs (nom ou proposition)</td></tr>
+<tr><td><kbd>Échap</kbd> · <kbd>?</kbd></td><td>fermer · cette aide</td></tr></table>
+<p class="vide">Décisions, commentaires et réglages restent dans ce navigateur (localStorage) ; « décisions » en donne le récapitulatif à copier.</p>
+<form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="exp"><h2>Décisions</h2><textarea readonly></textarea><form method="dialog"><button type="button" id="eff">Tout effacer</button><button type="button" id="cop">Copier</button><button>Fermer</button></form></dialog>
+<dialog id="lb"><div id="lh"><span class="seg" id="li"></span><span id="ln"></span><button id="lp">épingler <kbd>P</kbd></button><span><kbd>←</kbd><kbd>→</kbd> indice · <kbd>↑</kbd><kbd>↓</kbd> exemple · <kbd>J</kbd><kbd>K</kbd> valeur · <kbd>A</kbd> annotations</span><form method="dialog" class="x"><button>Fermer <kbd>Échap</kbd></button></form></div><div id="lz"></div></dialog>
+<button id="haut" title="haut de page">↑</button>"""
+
+JS = r"""const D=document,B=D.body,$=(s,r)=>(r||D).querySelector(s),$$=(s,r)=>[...(r||D).querySelectorAll(s)];
+const CLE='galerie_audit:'+location.pathname;let etat={};
+try{etat=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
+etat.dec=etat.dec||{};
+const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(etat))}catch(e){}};
+const ca=$('#ann'),S=$$('main>section'),SV=S.filter(s=>s.dataset.v!==undefined),EX=$$('.ex'),tl=$$('.toc a'),lb=$('#lb');
+const IND=[],TIT={};$$('.p').forEach(p=>{if(!TIT[p.dataset.i]){IND.push(p.dataset.i);TIT[p.dataset.i]=$('.t',p).textContent}});
+let cur=-1,li=0,lind='',pin=null;
+function seg(el,sel,tous){el.replaceChildren(...(tous?['']:[]).concat(IND).map(i=>{const b=D.createElement('button');b.dataset.i=i;
+  b.textContent=i?(IND.indexOf(i)+1)+' '+TIT[i]:'0 tous';b.setAttribute('aria-pressed',i===sel);return b}))}
+function mode(i,recaler){etat.ind=IND.includes(i)?i:'';B.classList.toggle('seul',!!etat.ind);
+  EX.forEach(x=>{const ps=$$('.p',x),ok=ps.some(p=>p.dataset.i===etat.ind);ps.forEach((p,k)=>p.hidden=!!etat.ind&&(ok?p.dataset.i!==etat.ind:k>0))});
+  seg($('#seg'),etat.ind,1);sauver();if(recaler&&S[cur])S[cur].scrollIntoView()}
+function ann(v){ca.checked=v;B.classList.toggle('sans-ann',!v);etat.ann=v;sauver()}
+function taille(v,recaler){v=Math.max(200,Math.min(900,+v||380));$('#taille').value=v;B.style.setProperty('--t',v+'px');etat.t=v;sauver();if(recaler&&S[cur])S[cur].scrollIntoView()}
+function espion(){const h=$('header').offsetHeight;B.style.setProperty('--hh',h+'px');let c=0;S.forEach((s,k)=>{if(s.getBoundingClientRect().top<=h+60)c=k});
+  if(c===cur)return;cur=c;S.forEach((s,k)=>s.classList.toggle('ici',k===c));
+  tl.forEach(a=>a.classList.toggle('ici',a.hash==='#'+S[c].id));const a=$('.toc a.ici'),n=$('.toc');if(a)n.scrollTop=a.offsetTop-n.clientHeight/2}
+function aller(k){if(S[k]){S[k].scrollIntoView();espion()}}
+// ---- décisions par valeur (localStorage, clé = la valeur)
+const LIB={garder:'garder',ignorer:'ignorer',nouvelle:'nouvelle classe'};
+function decider(s,d){let o=etat.dec[s.dataset.v]||{};if(d!==undefined){o=etat.dec[s.dataset.v]=o;o.d=o.d===d?'':d;sauver()}
+  $$('.dec button',s).forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===o.d));const a=tl.find(a=>a.hash==='#'+s.id);if(a)a.dataset.d=o.d||'';
+  $('#bexp').textContent='décisions '+SV.filter(s=>(etat.dec[s.dataset.v]||{}).d).length+'/'+SV.length}
+SV.forEach(s=>{const d=D.createElement('div');d.className='dec';d.append('décision :');
+  Object.keys(LIB).forEach(c=>{const b=D.createElement('button');b.dataset.d=c;b.textContent=LIB[c];b.onclick=()=>decider(s,c);d.append(b)});
+  const i=D.createElement('input');i.placeholder='commentaire';i.value=(etat.dec[s.dataset.v]||{}).c||'';
+  i.oninput=()=>{(etat.dec[s.dataset.v]=etat.dec[s.dataset.v]||{}).c=i.value;sauver()};d.append(i);$('h2',s).after(d);decider(s)});
+function recap(){return D.title+'\n'+SV.map(s=>{const o=etat.dec[s.dataset.v]||{};
+  return s.dataset.v+' ('+s.dataset.n+')'+(s.dataset.p?' → '+s.dataset.p:'')+' : '+(LIB[o.d]||'—')+(o.c?' — '+o.c:'')}).join('\n')}
+$('#bexp').onclick=()=>{$('#exp textarea').value=recap();$('#exp').showModal()};
+$('#cop').onclick=()=>{const t=$('#exp textarea');(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>{t.select();D.execCommand('copy')});$('#cop').textContent='Copié'};
+$('#eff').onclick=()=>{if(confirm('Effacer toutes les décisions et tous les commentaires de cette galerie ?')){etat.dec={};sauver();location.reload()}};
+// ---- vue agrandie
+function vue(x){const ps=$$('.p',x),p=(ps.find(p=>p.dataset.i===lind)||ps[0]).cloneNode(true),d=D.createElement('div'),t=D.createElement('div'),w=D.createElement('div'),
+  r=x.classList.contains('refer'),h=x.previousElementSibling||x.parentNode.previousElementSibling;
+  d.className='lv'+(r?' refer':'');t.className='lt';w.className='lp';p.hidden=false;
+  t.textContent=(x.closest('section').dataset.v||(h&&h.tagName==='H3'?h.textContent:'ensembles'))+(r?' — référence':'')+' · '+TIT[p.dataset.i];
+  w.append(p);d.append(t,w,$('.cap',x).cloneNode(true));return d}
+function lmaj(){const z=$('#lz');z.replaceChildren(...(pin!==null&&pin!==li?[vue(EX[pin]),vue(EX[li])]:[vue(EX[li])]));z.classList.toggle('deux',z.children.length>1);
+  seg($('#li'),lind);$('#ln').textContent='exemple '+(li+1)+' / '+EX.length;$('#lp').setAttribute('aria-pressed',pin!==null)}
+function ouvrir(x,i){li=EX.indexOf(x);lind=i||etat.ind||IND[0];lmaj();if(!lb.open)lb.showModal()}
+function lpas(d){if(EX[li+d]){li+=d;lmaj()}}
+function lsec(d){const s=x=>x.closest('section');let k=li;while(EX[k]&&s(EX[k])===s(EX[li]))k+=d;if(!EX[k])return;
+  if(d<0)while(EX[k-1]&&s(EX[k-1])===s(EX[k]))k--;li=k;lmaj()}
+function epingler(){pin=pin===null?li:null;lmaj()}
+$('main').addEventListener('click',e=>{const p=e.target.closest('.p');if(p)ouvrir(p.closest('.ex'),p.dataset.i)});
+$('#li').onclick=e=>{const b=e.target.closest('button');if(b){lind=b.dataset.i;lmaj()}};
+$('#lp').onclick=epingler;
+$('#lz').onclick=e=>{const p=e.target.closest('.p');if(!p)return;if(!p.classList.contains('zoom')){const r=p.getBoundingClientRect();
+  p.style.transformOrigin=(e.clientX-r.left)/r.width*100+'% '+(e.clientY-r.top)/r.height*100+'%'}p.classList.toggle('zoom')};
+lb.addEventListener('close',()=>{pin=null;EX[li].scrollIntoView({block:'center'})});
+// ---- commandes
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(b)mode(b.dataset.i,1)};
+ca.onchange=()=>ann(ca.checked);$('#taille').oninput=e=>taille(e.target.value,1);
+$('#baide').onclick=()=>$('#aide').showModal();$('#haut').onclick=()=>scrollTo(0,0);
+$('#filtre').oninput=e=>{const q=e.target.value.toLowerCase();tl.forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q))};
+D.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(/^(INPUT|TEXTAREA)$/.test(t.tagName)&&t.type!=='checkbox'&&t.type!=='range'){if(k==='Escape')t.blur();return}
+  if($('#aide').open||$('#exp').open)return;
+  const n=IND[+k-1];let f=1;
+  if(k==='a')ann(!ca.checked);else if(k==='?')$('#aide').showModal();
+  else if(lb.open){const j=IND.indexOf(lind),m=IND.length;
+    if(k==='ArrowRight'){lind=IND[(j+1)%m];lmaj()}else if(k==='ArrowLeft'){lind=IND[(j+m-1)%m];lmaj()}
+    else if(k==='ArrowDown')lpas(1);else if(k==='ArrowUp')lpas(-1);else if(k==='j')lsec(1);else if(k==='k')lsec(-1);
+    else if(k==='p')epingler();else if(n){lind=n;lmaj()}else f=0}
+  else if(k==='j')aller(cur+1);else if(k==='k')aller(cur-1);else if(k==='0')mode('',1);else if(n)mode(n,1);
+  else if(k==='+'||k==='=')taille((etat.t||380)+60,1);else if(k==='-')taille((etat.t||380)-60,1);
+  else if(k==='/')$('#filtre').focus();
+  else if(k==='Enter'&&t.tagName!=='BUTTON'&&t.tagName!=='A'){const x=S[cur]&&$('.ex',S[cur]);if(x)ouvrir(x)}
+  else if({g:'garder',i:'ignorer',n:'nouvelle'}[k]&&S[cur]&&S[cur].dataset.v!==undefined)decider(S[cur],{g:'garder',i:'ignorer',n:'nouvelle'}[k]);
+  else f=0;
+  if(f)e.preventDefault()});
+addEventListener('scroll',espion,{passive:true});addEventListener('resize',espion);
+ann(etat.ann!==false);taille(etat.t);mode(etat.ind);espion();
+if(location.hash&&$(location.hash))$(location.hash).scrollIntoView();"""
 
 
 def ex_html(e: dict, ref: bool = False) -> str:
@@ -372,19 +493,22 @@ def ex_html(e: dict, ref: bool = False) -> str:
     if e.get("vois"):
         det = ", ".join(f"{escape(k)} {n}" for k, n in e.get("vois_types", {}).items())
         leg.append(f'<span style="color:#f0a020">┅ tireté orange = {e["vois"]} autre(s) annotation(s) dans la vue' + (f" ({det})" if det else "") + "</span>")
-    cap += '<br>' + " · ".join(leg)
+    cap = f'<div class="c1">{cap}</div><div class="c2">{" · ".join(leg)}</div>'
     W, H, bar = e["W"], e["H"], e["bar_px"]
     pans = "".join(
-        f'<div class="p{" refer" if ref else ""}" data-i="{p["indice"]}"><img loading="lazy" src="{escape(p["img"])}" alt="">'
+        f'<div class="p{" refer" if ref else ""}" data-i="{p["indice"]}"><img loading="lazy" width="{W}" height="{H}" src="{escape(p["img"])}" alt="">'
         f'<svg class="ann" viewBox="0 0 {W} {H}">{e["svg"]}</svg>'
         f'<svg class="sc" viewBox="0 0 {W} {H}"><rect x="6" y="{H - 10}" width="{bar:.0f}" height="4" fill="#111"/><text x="{6 + bar / 2:.0f}" y="{H - 14}" font-size="11" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="2" paint-order="stroke">50 m</text></svg>'
         f'<span class="t">{escape(TITRES.get(p["indice"], p["indice"]))}</span></div>' for p in e["panneaux"])
-    return f'<div class="ex"><div class="cap">{cap}</div><div class="panels">{pans}</div></div>'
+    return f'<div class="ex{" refer" if ref else ""}"><div class="cap">{cap}</div><div class="panels">{pans}</div></div>'
 
 
 def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict, indices: list[str],
          ens: list[dict] | None = None, distance: float = 0) -> None:
-    toc = ('<a href="#ensembles"><b>ensembles</b></a>' if ens else "") + "".join(f'<a href="#{s["id"]}">{escape(s["valeur"])} <span style="color:#898781">{s["effectif"]}</span></a>' for s in sections)
+    # présentation (2026-12-03) : sommaire latéral, un indice à la fois (1-6) ou tous (0), vue agrandie, décisions — tout
+    # est dans CSS/JS/AIDE, la page reste autonome (file://, aucun appel réseau)
+    exs_html = lambda l, ref=False: f'<div class="exs">{"".join(ex_html(x, ref) for x in l)}</div>'
+    toc = f'<a href="#ensembles"><span class="v"><b>ensembles</b></span><span class="n">{len(ens)}</span></a>' if ens else ""
     body = []
     if ens:
         lignes = "".join(f'<tr><td class="a"><a href="#e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])}</a></td><td class="bb">{escape(e["b"])}</td><td>{e["n"]} paire(s)</td><td>{e["suit"]} où l&#39;un suit le contour de l&#39;autre (&gt; 80 %, doublon probable)</td></tr>' for e in ens)
@@ -394,28 +518,36 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
             if e["exemples"]:
                 sens = SENS_PAIRES.get(frozenset((normalize(e["a"]), normalize(e["b"]))), "")
                 html += (f'<h3 id="e-{normalize(e["a"])}-{normalize(e["b"])}">{escape(e["a"])} + {escape(e["b"])} ({e["n"]})'
-                         + (f' — <span style="text-transform:none">{escape(sens)}</span>' if sens else "") + '</h3>') + "".join(ex_html(x) for x in e["exemples"])
+                         + (f' — <span style="text-transform:none">{escape(sens)}</span>' if sens else "") + '</h3>') + exs_html(e["exemples"])
         body.append(html + "</section>")
     for s in sections:
         prop = props.get(s["valeur"], "")
         ids = [p.strip() for p in prop.split("|") if p.strip()] if prop else []
         badge = f'<span class="prop">→ {escape(ids[0])}</span>' if ids else ""
-        exs = "".join(ex_html(e) for e in s["exemples"]) or '<p class="vide">aucun exemple lisible (hors MNT ?)</p>'
-        html = f'<section id="{s["id"]}"><h2>{escape(s["valeur"])} <span class="n">{s["effectif"]} entité(s)</span>{badge}</h2>{exs}'
+        toc += (f'<a href="#{s["id"]}"><span class="v">{escape(s["valeur"])}'
+                + (f'<span class="pr{" ign" if ids[0] == "ignorer" else ""}">→ {escape(ids[0])}</span>' if ids else "")
+                + f'</span><span class="n">{s["effectif"]}</span></a>')
+        exs = exs_html(s["exemples"]) if s["exemples"] else '<p class="vide">aucun exemple lisible (hors MNT ?)</p>'
+        html = (f'<section id="{s["id"]}" data-v="{escape(s["valeur"])}" data-n="{s["effectif"]}" data-p="{escape(" | ".join(ids))}">'
+                f'<h2>{escape(s["valeur"])} <span class="n">{s["effectif"]} entité(s)</span>{badge}</h2>{exs}')
         for ent in ids:
             if ent == "ignorer":
                 continue
             ex = refs.get(ent) or []
             html += f'<h3>référence : {escape(ent)}' + (f' <span class="ref">{", ".join(sorted({escape(e["zone"]) for e in ex}))}</span>' if ex else "") + "</h3>"
-            html += "".join(ex_html(e, True) for e in ex) if ex else '<p class="vide">aucune zone n\'a de couche de ce nom avec un MNT (nouvelle catégorie ?)</p>'
+            html += exs_html(ex, True) if ex else '<p class="vide">aucune zone n\'a de couche de ce nom avec un MNT (nouvelle catégorie ?)</p>'
         body.append(html + "</section>")
-    cases = "".join(f'<label><input type="checkbox" data-i="{i}" checked> {escape(TITRES[i])}</label>' for i in indices if rvt is not None or i in ("ombrage", "relief"))
     html = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Galerie {escape(champ)} — {escape(Path(vecteur).name)}</title><style>{CSS}</style></head><body>'
             f'<header><h1>Galerie de jugement — champ {escape(champ)}</h1><div class="m">{escape(Path(vecteur).name)} · {len(sections)} valeurs · jusqu\'à {n} exemples par valeur · '
             f'contour rouge = entité (touche A) · cadre vert = référence d\'une autre zone · échelle 50 m</div>'
-            f'<label><input type="checkbox" id="ann" checked> annotations</label>{cases}</header>'
-            f'<div class="toc">{toc}</div><main>{"".join(body)}</main><script>{JS}</script></body></html>')
+            f'<div class="outils"><span class="seg" id="seg" title="indice affiché : touches 1 à 6, 0 = tous"></span>'
+            f'<label><input type="checkbox" id="ann" checked> annotations <kbd>A</kbd></label>'
+            f'<label>taille <input type="range" id="taille" min="200" max="900" step="20" value="380"></label>'
+            f'<span><kbd>J</kbd><kbd>K</kbd> valeur suivante / précédente</span>'
+            f'<button id="bexp">décisions</button><button id="baide" title="raccourcis clavier">? raccourcis</button></div></header>'
+            f'<div class="page"><nav class="toc"><input id="filtre" placeholder="filtrer les valeurs ( / )">{toc}</nav><main>{"".join(body)}</main></div>'
+            f'{AIDE}<script>{JS}</script></body></html>')
     (out / "index.html").write_text(html, encoding="utf-8")
 
 

@@ -74,6 +74,9 @@ def main() -> None:
         assert (out / "index.html").read_text(encoding="utf-8") == html1
         assert html.count("<section") == 2 and "→ tumulus" in html and "Doute : oui" in html
         assert 'class="ann"' in html and "<path d=" in html and 'id="ann"' in html  # calque annotation masquable
+        # nouvelle présentation (2026-12-03) : sommaire latéral, sélecteur d'indice, vue agrandie, décisions par valeur
+        assert all(x in html for x in ('<nav class="toc">', 'id="seg"', '<dialog id="lb">', 'id="bexp"')) and 'data-v="butte"' in html
+        assert "http://" not in html.replace("http://www.w3.org", "") and "https://" not in html, "page autonome : aucun appel réseau"
         assert "aucune zone n'a de couche" in html  # butte : référence 'butte' non fournie dans refs.json
         assert "référence : ignorer" not in html
         assert 'id="ensembles"' not in html
