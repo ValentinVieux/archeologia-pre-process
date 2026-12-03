@@ -34,7 +34,9 @@ entities:
     plugin_entity_id: chemin_creux
     roboflow_classes: ["chemin creux"]
   - id: parcellaire
-    label_fr: Parcellaire
+    # 2026-12-03 : libellé aligné sur le plugin (data/entities_catalog.json, « Parcellaire ancien » : le parcellaire
+    # moderne RPG arrive au Catalogue des flux) ; l'id reste `parcellaire` (modèles, plugin_entity_id inchangés)
+    label_fr: Parcellaire ancien
     morphology: lineaire
     status: canonical
     plugin_entity_id: parcellaire
