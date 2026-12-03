@@ -77,7 +77,9 @@ LIGNES_REFERENCE = 2000  # entités lues par couche de référence (Verdun : 731
 ANNEAU_LD_M = (5.0, 10.0)  # generer_ld.ANNEAU_M
 ETIREMENT_LD = (0.5, 1.8)  # generer_ld.ETIREMENT
 INDICES = ["ombrage", "relief", "svf", "ld", "cvat"]
-TITRES = {"ombrage": "ombrage 315°/45°", "relief": "relief local ±0,5 m", "svf": "SVF r10 m", "ld": "LD 5-10 m", "cvat": "VAT combiné", "ld_livre": "LD livré"}
+INDICES_OPTION = ["mstp"]  # --indices ... mstp : MSTP du PLUGIN (generer_ld.mstp_plugin), lu avec MARGE_MSTP_M de marge
+MARGE_MSTP_M = 200.0  # échelle large du MSTP du plugin = 50-200 m : sans cette marge, le bord de la vignette est faux
+TITRES = {"ombrage": "ombrage 315°/45°", "relief": "relief local ±0,5 m", "svf": "SVF r10 m", "ld": "LD 5-10 m", "cvat": "VAT combiné", "mstp": "MSTP (plugin)", "ld_livre": "LD livré"}
 LARGEUR_PANNEAU = 420
 
 
@@ -230,7 +232,10 @@ def planche(z: np.ndarray, src: SourceMNT, indices: list[str]) -> list[tuple[str
 
 
 def png(img01: np.ndarray, sortie: Path) -> tuple[int, int]:
-    im = Image.fromarray((np.nan_to_num(img01, nan=0.5) * 255).round().astype(np.uint8), mode="L")
+    if img01.ndim == 3:  # MSTP : 3 bandes 8 bits déjà normalisées par la chaîne du plugin
+        im = Image.fromarray(np.moveaxis(img01, 0, -1).astype(np.uint8), mode="RGB")
+    else:
+        im = Image.fromarray((np.nan_to_num(img01, nan=0.5) * 255).round().astype(np.uint8), mode="L")
     if im.width > LARGEUR_PANNEAU:
         im = im.resize((LARGEUR_PANNEAU, int(round(im.height * LARGEUR_PANNEAU / im.width))), Image.LANCZOS)
     im.save(sortie, optimize=True)
@@ -426,7 +431,8 @@ def main(argv=None) -> int:
     ap.add_argument("--ref-zones", type=int, default=2, help="zones de référence par entité")
     ap.add_argument("--fenetre", type=float, default=300.0, help="côté minimal de la fenêtre (m)")
     ap.add_argument("--fenetre-max", type=float, default=1000.0, help="côté maximal ; entités plus larges écartées")
-    ap.add_argument("--indices", nargs="*", default=INDICES, choices=INDICES, help="planche, dans l'ordre standard")
+    ap.add_argument("--indices", nargs="*", default=INDICES, choices=INDICES + INDICES_OPTION,
+                    help="planche, dans l'ordre standard ; « mstp » en plus = MSTP de la chaîne du plugin (lu avec 200 m de marge)")
     ap.add_argument("--couche", default=None)
     ap.add_argument("--legende", nargs="*", default=[], help="champs affichés en légende")
     ap.add_argument("--propositions", default=None, help="JSON {valeur: 'entite[|entite_ref ...]'}")
@@ -443,7 +449,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if rvt is None and any(i in a.indices for i in ("svf", "ld", "cvat")):
         print("ATTENTION : rvt introuvable (plugin rvt-qgis absent) : planche limitée à ombrage + relief local", flush=True)
-    indices = [i for i in INDICES if i in a.indices]
+    indices = [i for i in INDICES + INDICES_OPTION if i in a.indices]
 
     g = gpd.read_file(a.vecteur, layer=a.couche) if a.couche else gpd.read_file(a.vecteur)
     if a.champ not in g.columns:
@@ -509,13 +515,23 @@ def main(argv=None) -> int:
         if base is not None:
             try:
                 z = src_.lire(*emp)
+                if "mstp" in indices and z is not None and not src_.est_ld:
+                    m = MARGE_MSTP_M
+                    zg = src_.lire(emp[0] - m, emp[1] - m, emp[2] + m, emp[3] + m)
             except OSError as e:  # DriveFS qui meurt en cours de route : on signale, on continue
                 print(f"  lecture MNT impossible pour fid {fid} ({str(e)[:60]})", flush=True)
                 return None
             if z is None:  # pas de mise en cache du vide : des dalles peuvent arriver ensuite (vécu 2026-11-26, mines)
                 return None
             pans, W, H = [], 0, 0
-            for ind, img in planche(z, src_, indices):
+            rendus = planche(z, src_, [i for i in indices if i != "mstp"])
+            if "mstp" in indices and not src_.est_ld and zg is not None:
+                import generer_ld  # MSTP = chaîne du plugin chargée telle quelle (parité tests/test_mstp_vs_plugin.py)
+                nd = -99999.0
+                bloc, _ = generer_ld.mstp_plugin(np.where(np.isnan(zg), nd, zg).astype("float32"), nd, src_.res)
+                c = int(round(MARGE_MSTP_M / src_.res))
+                rendus.append(("mstp", bloc[:, c:c + z.shape[0], c:c + z.shape[1]]))
+            for ind, img in rendus:
                 W, H = png(img, out / "img" / f"c_{cle}_{ind}.png")
                 pans.append({"indice": ind, "img": f"img/c_{cle}_{ind}.png"})
             meta.write_text(json.dumps({"indices": [p["indice"] for p in pans], "W": W, "H": H}), encoding="utf-8")
