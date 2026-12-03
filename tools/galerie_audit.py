@@ -80,7 +80,8 @@ ETIREMENT_LD = (0.5, 1.8)  # generer_ld.ETIREMENT
 INDICES = ["ombrage", "relief", "svf", "ld", "cvat"]
 INDICES_OPTION = ["mstp"]  # --indices ... mstp : MSTP du PLUGIN (generer_ld.mstp_plugin), lu avec MARGE_MSTP_M de marge
 MARGE_MSTP_M = 200.0  # échelle large du MSTP du plugin = 50-200 m : sans cette marge, le bord de la vignette est faux
-TITRES = {"ombrage": "ombrage 315°/45°", "relief": "relief local ±0,5 m", "svf": "SVF r10 m", "ld": "LD 5-10 m", "cvat": "VAT combiné", "mstp": "MSTP (plugin)", "ld_livre": "LD livré"}
+TITRES = {"ombrage": "ombrage 315°/45°", "relief": "relief local ±0,5 m", "svf": "SVF r10 m", "ld": "LD 5-10 m", "cvat": "VAT combiné", "mstp": "MSTP (plugin)", "ld_livre": "LD livré",
+          "couverture": "couverture LiDAR (plugin) — rouge < 30 %"}
 LARGEUR_PANNEAU = 420
 
 
@@ -241,6 +242,26 @@ def png(img01: np.ndarray, sortie: Path) -> tuple[int, int]:
         im = im.resize((LARGEUR_PANNEAU, int(round(im.height * LARGEUR_PANNEAU / im.width))), Image.LANCZOS)
     im.save(sortie, optimize=True)
     return im.width, im.height
+
+
+def png_couverture(chemin: str, emp: tuple, W: int, H: int, sortie: Path) -> bool:
+    """Panneau COUVERTURE (demande utilisateur 2026-12-03) : produit COUVERTURE du plugin (tools/couverture_lidar.py,
+    % de cellules 1 m à >= 1 point sol, uint8, NoData 255) lu sur la fenêtre et rééchantillonné à la taille W x H de la
+    planche : gris = pourcentage (blanc = 100 %), rouge = < 30 % (seuil des zones mal couvertes du plugin), bleu nuit =
+    hors couverture calculée. Faux si la fenêtre est entièrement hors du raster (rien à montrer)."""
+    from rasterio.enums import Resampling
+    with rasterio.open(chemin) as r:
+        v = r.read(1, window=from_bounds(*emp, transform=r.transform), out_shape=(H, W), boundless=True,
+                   fill_value=255, resampling=Resampling.nearest)
+    nd = v > 100
+    if nd.all():
+        return False
+    g = (v.clip(0, 100) * 2.55).astype(np.uint8)
+    rgb = np.stack([g, g, g], -1)
+    rgb[(v < 30) & ~nd] = (220, 40, 40)
+    rgb[nd] = (25, 30, 60)
+    Image.fromarray(rgb, mode="RGB").save(sortie, optimize=True)
+    return True
 
 
 def svg_geom(geom, emp: tuple, W: int, H: int) -> str:
@@ -573,7 +594,8 @@ def ex_html(e: dict, ref: bool = False) -> str:
 
 
 def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict, indices: list[str],
-         ens: list[dict] | None = None, distance: float = 0, carte: dict | None = None, defs: dict | None = None) -> None:
+         ens: list[dict] | None = None, distance: float = 0, carte: dict | None = None, defs: dict | None = None,
+         couverture: bool = False) -> None:
     # présentation (2026-12-03) : sommaire latéral, un indice à la fois (1-6) ou tous (0), vue agrandie, décisions — tout
     # est dans CSS/JS/AIDE, la page reste autonome (file://, aucun appel réseau)
     # « i » par valeur (demande utilisateur 2026-12-03) : définition + composition, depuis --definitions
@@ -629,7 +651,11 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
     html = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Galerie {escape(champ)} — {escape(Path(vecteur).name)}</title><style>{CSS}</style></head><body>'
             f'<header><h1>Galerie de jugement — champ {escape(champ)}</h1><div class="m">{escape(Path(vecteur).name)} · {len(sections)} valeurs · jusqu\'à {n} exemples par valeur · '
-            f'contour rouge = entité (touche A) · bandeau bleu = zone étudiée, vert = référence d\'une autre zone · échelle 50 m</div>'
+            f'contour rouge = entité (touche A) · bandeau bleu = zone étudiée, vert = référence d\'une autre zone · échelle 50 m · '
+            + ('panneau « couverture » = qualité du LiDAR (produit COUVERTURE du plugin ; rouge = moins de 30 % de cellules 1 m '
+               'avec un point sol, bleu nuit = hors calcul), zone étudiée seulement' if couverture else
+               '<b>couverture LiDAR non disponible</b> pour cette zone (pas de nuage de points classé, ou pas encore calculée)')
+            + '</div>'
             f'<div class="outils"><span class="seg" id="seg" title="indice affiché : touches 1 à 6, 0 = tous"></span>'
             f'<label><input type="checkbox" id="ann" checked> annotations <kbd>A</kbd></label>'
             f'<label>taille <input type="range" id="taille" min="200" max="900" step="20" value="380"></label>'
@@ -664,6 +690,9 @@ def main(argv=None) -> int:
     ap.add_argument("--zone", default=None, help="id de la zone auditée : exclue des références automatiques")
     ap.add_argument("--ensembles", type=float, default=20.0, metavar="M",
                     help="section des paires de valeurs différentes à moins de M m (0 = sans)")
+    ap.add_argument("--couverture", default=None, help="raster COUVERTURE du plugin (couverture.vrt de tools/couverture_lidar.py, "
+                    "même CRS que le vecteur) : panneau « couverture » sur les exemples de la zone étudiée ; absent = la page dit "
+                    "« couverture non disponible »")
     ap.add_argument("--paralleles", type=int, default=4)
     ap.add_argument("--max-index", type=int, default=MAX_INDEX_OUVERTURE,
                     help="rasters sans grille dans le nom indexés au plus (fenêtres MNT locales d'une galerie multi-pays : relever)")
@@ -759,6 +788,11 @@ def main(argv=None) -> int:
                 W, H = png(img, out / "img" / f"c_{cle}_{ind}.png")
                 pans.append({"indice": ind, "img": f"img/c_{cle}_{ind}.png"})
             meta.write_text(json.dumps({"indices": [p["indice"] for p in pans], "W": W, "H": H}), encoding="utf-8")
+        if a.couverture and g_ is g:  # zone étudiée seulement ; cache à part : ajouter la couverture ne refait pas les indices
+            cv = hashlib.sha1(f"{os.path.abspath(a.couverture)}|{','.join(f'{v:.1f}' for v in emp)}|{W}x{H}".encode()).hexdigest()[:16]
+            fc = out / "img" / f"v_{cv}_couverture.png"
+            if fc.exists() or png_couverture(a.couverture, emp, W, H, fc):
+                pans = pans + [{"indice": "couverture", "img": f"img/{fc.name}"}]
         leg = {k: str(row[k]) for k in legende if k in row.index and str(row[k]) not in ("None", "nan")}
         # voisines dans la fenêtre : 2 enclos proches = UNE vignette qui montre les deux (demande utilisateur 2026-11-24)
         ivois = [k for k in g_.index[g_.sindex.query(box(*emp))]
@@ -816,7 +850,7 @@ def main(argv=None) -> int:
                      "ex": [[*e["ll"], s["valeur"], e["fid"], s["id"]] for s in sections for e in s["exemples"] if e.get("ll")],
                      "refs": [[*e["ll"], e["zone"], ent, e["fid"]] for ent, l in refs.items() for e in l if e.get("ll")]}
     page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices, ens, a.ensembles, carte,
-         json.load(open(a.definitions, encoding="utf-8")) if a.definitions else None)
+         json.load(open(a.definitions, encoding="utf-8")) if a.definitions else None, bool(a.couverture))
     n_img = sum(len(s["exemples"]) for s in sections)
     n_ref = sum(len(v) for v in refs.values())
     print(f"galerie : {out / 'index.html'}\n  {len(sections)} valeurs, {n_img} planches ({len(taches) - n_img} hors MNT), "

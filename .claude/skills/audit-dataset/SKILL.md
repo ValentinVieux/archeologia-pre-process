@@ -102,6 +102,11 @@ pris dans les autres zones. Procédure standard :
    de tel service, les indices sont CALCULÉS PAR NOUS (galerie_audit, rvt) avec des recettes fixes communes à toutes
    les galeries — pour le jugement, pas la chaîne du plugin (l'entraînement recalculera avec elle) — ; un indice
    LIVRÉ par la source (LD, SVF…) se signale comme tel. Le lien vient APRÈS ce résumé, puis les questions.
+   **Couverture LiDAR** (demande utilisateur 2026-12-03, juger la qualité de la donnée) : zone FRANÇAISE (LiDAR HD IGN)
+   = copier les seules dalles MNT sous les fenêtres d'exemples (gabarit `D:\brouillons\bretagne_35_audit\dalles_couverture.py`),
+   `tools\couverture_lidar.py` dessus EN FOND, puis `galerie_audit --couverture <sortie>\couverture.vrt` (panneau en plus,
+   les indices en cache ne sont pas refaits). Zone sans nuage de points classé (MNT étrangers livrés en raster) :
+   la page affiche d'elle-même « couverture LiDAR non disponible » — le dire dans le résumé.
 7. Les questions de l'Étape 5 citent la section de la galerie (`#v-<k>-<valeur>`) et se posent
    avec la galerie ouverte ; l'utilisateur peut regrouper ou scinder au vu des vignettes.
 

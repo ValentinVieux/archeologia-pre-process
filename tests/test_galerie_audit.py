@@ -15,6 +15,7 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 import rasterio
+from PIL import Image
 from rasterio.transform import from_origin
 from shapely.geometry import Polygon, box
 
@@ -92,6 +93,24 @@ def main() -> None:
         assert 'id="ensembles"' not in html
         assert "1 autre(s) annotation(s) dans la vue (butte 1)" in html and 'class="c"' in html
         assert "rouge = butte (fid" in html and "rouge = tumulus (référence zone_test)" in html  # légende de chaque image  # voisine dessinée sur la vignette de la 1re  # aucune paire de valeurs différentes à moins de 20 m
+        assert "couverture LiDAR non disponible" in html and 'data-i="couverture"' not in html
+
+        # couverture (2026-12-03) : raster du plugin (uint8 %, NoData 255), 10 % à l'ouest de x = 500 300 -> panneau en plus
+        # sur la zone étudiée seulement, rouge sous 30 %, indices NON recalculés (cache à part)
+        cv = np.full((1000, 2000), 80, dtype=np.uint8)
+        cv[:, :300] = 10
+        with rasterio.open(t / "couv.tif", "w", driver="GTiff", width=2000, height=1000, count=1, dtype="uint8", nodata=255,
+                           crs="EPSG:2154", transform=from_origin(500_000, 6_701_000, 1.0, 1.0)) as d:
+            d.write(cv, 1)
+        ga.main([str(vec), "--champ", "Type", "--mnt", str(t / "dalles"), "--n", "2", "--ref-n", "1", "--fenetre", "100",
+                 "--legende", "Doute", "--propositions", str(props), "--references", str(refs), "--out", str(out),
+                 "--couverture", str(t / "couv.tif")])
+        hc = (out / "index.html").read_text(encoding="utf-8")
+        assert hc.count('data-i="couverture"') == 3 and "non disponible" not in hc, "3 exemples étudiés, pas la référence"
+        assert all(t_ == avant[k] for k, t_ in ((p.name, p.stat().st_mtime_ns) for p in (out / "img").glob("c_*.png")))
+        couv = [np.asarray(Image.open(p)) for p in (out / "img").glob("v_*_couverture.png")]
+        assert len(couv) == 3
+        assert sum(bool(((c[..., 0] > 200) & (c[..., 1] < 60)).any()) for c in couv) == 1, "seule la gare (x < 500 300) est < 30 %"
 
         # ensembles : motte + enceinte à 2 m l'une de l'autre (château à motte en 2 couches), tumulus isolé
         g2 = gpd.GeoDataFrame({"Type": ["motte", "enceinte", "tumulus"]},
