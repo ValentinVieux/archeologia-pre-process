@@ -946,6 +946,107 @@ aliases:
   - {context: 'MONUMENT_TYPE (tracés EARTHWORK), 3 occurrences', decided: '2026-12-03', entity_id: charbonniere, raw: CHARCOAL BURNERS SITE, source_dataset: gb_eng_aim_historic_england}
   - {context: 'MONUMENT_TYPE (tracés EARTHWORK), 2 occurrences', decided: '2026-12-03', entity_id: charbonniere, raw: CHARCOAL BURNERS HUT, source_dataset: gb_eng_aim_historic_england}
   - {context: 'MONUMENT_TYPE (tracés EARTHWORK), 1 occurrences', decided: '2026-12-03', entity_id: charbonniere, raw: CHARCOAL PRODUCTION SITE, source_dataset: gb_eng_aim_historic_england}
+  # de_sh_denkmalliste — audit 2026-12-03 (galerie audits/de_sh_denkmalliste/galerie_groupe + réponses en chat) : un alias par terme de objektbezeichnung
+  - {context: 'objektbezeichnung (terme), 2651 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 228 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Megalithgrab (Langbett), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 151 occurrences, groupe galerie megalithe_rundhuegel — libellé tronqué à la source (« Megalithgrab (Rundhügel »)', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Megalithgrab (Rundhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 138 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Turmhügelburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 72 occurrences, groupe galerie warft — butte d''habitat des marais côtiers ; Fething = mare sur la Warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Warft, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 57 occurrences, groupe galerie grabhuegelfeld — groupe de tumulus : UN polygone pour plusieurs tertres, à redécouper à la vectorisation', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügelfeld, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 42 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Ringwall, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 30 occurrences, groupe galerie warft — butte d''habitat des marais côtiers ; Fething = mare sur la Warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Fething, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 28 occurrences, groupe galerie voie', decided: '2026-12-03', entity_id: voie, raw: Weg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 28 occurrences, groupe galerie voie', decided: '2026-12-03', entity_id: voie, raw: Straße, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 26 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Burg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 20 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: befestigter Herrensitz, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 17 occurrences, groupe galerie digue', decided: '2026-12-03', entity_id: digue, raw: Deich, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 16 occurrences, groupe galerie habitat — habitat -> batiment (décision galerie)', decided: '2026-12-03', entity_id: batiment, raw: Siedlung (gesichert), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 12 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Vorburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 11 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Schanze (neuzeitlich), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 11 occurrences, groupe galerie parcellaire', decided: '2026-12-03', entity_id: parcellaire, raw: Altacker, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 8 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Abschnittswall, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 7 occurrences, groupe galerie a_classer', decided: '2026-12-03', entity_id: enclos, raw: Ringdeichtränke, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 7 occurrences, groupe galerie rempart', decided: '2026-12-03', entity_id: rempart, raw: lineare Befestigung (unbestimmt), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 5 occurrences, groupe galerie rempart', decided: '2026-12-03', entity_id: rempart, raw: Grenzbefestigung, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 4 occurrences, groupe galerie rempart', decided: '2026-12-03', entity_id: rempart, raw: Landwehr, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 3 occurrences, groupe galerie fosse', decided: '2026-12-03', entity_id: fosse, raw: Kanal, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 3 occurrences, groupe galerie extraction', decided: '2026-12-03', entity_id: extraction, raw: Ziegelei, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 3 occurrences, groupe galerie voie', decided: '2026-12-03', entity_id: voie, raw: Furt, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 2 occurrences, groupe galerie digue', decided: '2026-12-03', entity_id: digue, raw: Wehle, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 2 occurrences, groupe galerie warft — butte d''habitat des marais côtiers ; Fething = mare sur la Warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Späthing, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 2 occurrences, groupe galerie amenagement_militaire', decided: '2026-12-03', entity_id: amenagement_militaire, raw: Panzergraben, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 2 occurrences, groupe galerie voie', decided: '2026-12-03', entity_id: voie, raw: Wegestein, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 2 occurrences, groupe galerie habitat — habitat -> batiment (décision galerie)', decided: '2026-12-03', entity_id: batiment, raw: Ortswüstung (ab Hochmittelalter), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 1 occurrences, groupe galerie a_classer', decided: '2026-12-03', entity_id: rempart, raw: Stadtmauer, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 1 occurrences, groupe galerie a_classer', decided: '2026-12-03', entity_id: extraction, raw: Raseneisenerz (Lagerstätte), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 1 occurrences, groupe galerie megalithe_rundhuegel — libellé tronqué à la source (« Megalithgrab (Rundhügel »)', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Megalithgrab, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 1 occurrences, groupe galerie a_classer', decided: '2026-12-03', entity_id: tas, raw: Schlackenhalde, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (terme), 1 occurrences, groupe galerie a_classer', decided: '2026-12-03', entity_id: enceinte, raw: Festung (neuzeitlich), source_dataset: de_sh_denkmalliste}
+  # de_sh_denkmalliste — libellés combinés (entité du groupe décidé en galerie)
+  - {context: 'objektbezeichnung (libellé combiné), 28 occurrences, groupe galerie voie', decided: '2026-12-03', entity_id: voie, raw: Weg | Straße, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 8 occurrences, groupe galerie megalithe_rundhuegel', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Megalithgrab (Rundhügel | Schalenstein, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 7 occurrences, groupe galerie megalithe_rundhuegel', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Grabhügel | Megalithgrab (Rundhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 6 occurrences, groupe galerie megalithe_rundhuegel', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Megalithgrab (Rundhügel | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 6 occurrences, groupe galerie megalithe_rundhuegel', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Schalenstein | Megalithgrab (Rundhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 6 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Vorburg | Turmhügelburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 5 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Megalithgrab (Langbett) | Schalenstein, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 4 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel | Richtstätte, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 4 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Schalenstein | Megalithgrab (Langbett), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 4 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Turmhügelburg  | befestigter Herrensitz, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 3 occurrences, groupe galerie voie', decided: '2026-12-03', entity_id: voie, raw: Furt | Weg | Straße, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 3 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Grabhügel | Megalithgrab (Langbett), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 3 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügelfeld | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 2 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Abschnittswall | Ringwall, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 2 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Burg | Vorburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 2 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel | Kriegsgrab, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 2 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Schalenstein | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 2 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Turmhügelburg  | Ringwall, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 2 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Turmhügelburg  | Vorburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 2 occurrences, groupe galerie warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Warft | Fething, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Altacker | Grabhügel | Megalithgrab (Langbett), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Brandgräberfeld | Grabhügelfeld, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Brandgräberfeld | Körpergräberfeld | Burg | Hafen | Grenzbefestigung | Grabhügelfeld | Schanze (neuzeitlich) | Siedlung (gesichert), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie habitat', decided: '2026-12-03', entity_id: batiment, raw: Brandgräberfeld | Siedlung (gesichert), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Burg | Festung (neuzeitlich) | Vorburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Burg | Grenzbefestigung | Hafen | Brandgräberfeld | Körpergräberfeld | Schanze (neuzeitlich) | Grabhügelfeld | Siedlung (gesichert), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Burg | befestigter Herrensitz, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Burg | befestigter Herrensitz  | Vorburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Deich | Späthing, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie digue', decided: '2026-12-03', entity_id: digue, raw: Deich | Wehle, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Gedenkstein | Burg | Schanze (neuzeitlich), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel | Brandgräberfeld | Steinsetzung (kreisförmig), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel | Brandgräberfeld | Steinsetzung (rechteckig) | Steinsetzung (kreisförmig), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie megalithe_rundhuegel', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Grabhügel | Grabhügelfeld | Megalithgrab (Rundhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Grabhügel | Megalithgrab (Rundhügel | Megalithgrab (Langbett), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel | Schalenstein, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel | Schanze (neuzeitlich), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Grabhügel | Steinsetzung (rechteckig), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Grabhügel | Turmhügelburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Grenzbefestigung | Brandgräberfeld | Körpergräberfeld | Hafen | Schanze (neuzeitlich) | Grabhügelfeld | Siedlung (gesichert) | Burg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Kriegsgrab | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Körpergräberfeld | Grabhügel | Ringwall, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Körpergräberfeld | Grenzbefestigung | Siedlung (gesichert) | Grabhügelfeld | Brandgräberfeld | Schanze (neuzeitlich) | Hafen | Burg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Megalithgrab (Langbett) | Megalithgrab (Rundhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie megalithe_langbett', decided: '2026-12-03', entity_id: tertre_megalithique_allonge, raw: Megalithgrab (Rundhügel | Megalithgrab (Langbett), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Richtstätte | Warft, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Ringwall | Abschnittswall, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Ringwall | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie megalithe_rundhuegel', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Schalenstein | Megalithgrab (Rundhügel | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Siedlung (gesichert) | Brandgräberfeld | Körpergräberfeld | Hafen | Schanze (neuzeitlich) | Grabhügelfeld | Grenzbefestigung | Burg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Siedlung (gesichert) | Burg | Grenzbefestigung | Grabhügelfeld | Schanze (neuzeitlich) | Hafen | Körpergräberfeld | Brandgräberfeld, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Siedlung (gesichert) | Grenzbefestigung | Burg | Grabhügelfeld | Schanze (neuzeitlich) | Hafen | Körpergräberfeld | Brandgräberfeld, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie megalithe_rundhuegel', decided: '2026-12-03', entity_id: tertre_megalithique_rond, raw: Siedlung (gesichert) | Megalithgrab (Rundhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Steinsetzung (rechteckig) | Brandgräberfeld | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: Thingplatz | Burg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Thingplatz | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie tumulus', decided: '2026-12-03', entity_id: tumulus, raw: Totenhaus  | Grabhügel, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Turmhügelburg  | Abschnittswall, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: Turmhügelburg  | Burg | Vorburg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Warft | Siedlung (gesichert), source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie grabhuegelfeld', decided: '2026-12-03', entity_id: tumulus, raw: Weg | Straße | Grabhügelfeld, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Wehle | Deich | Späthing, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: befestigter Herrensitz  | Burg, source_dataset: de_sh_denkmalliste}
+  - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: befestigter Herrensitz  | Turmhügelburg, source_dataset: de_sh_denkmalliste}
 
 ignored:
   # champ 'type' — fourre-tout et objets sans signature LiDAR
@@ -2745,3 +2846,253 @@ ignored:
   - {decided: '2026-12-03', raw: MILL DAM, source_dataset: gb_eng_aim_historic_england}
   - {decided: '2026-12-03', raw: SEA WALL, source_dataset: gb_eng_aim_historic_england}
   - {decided: '2026-12-03', raw: FLOOD LOCK, source_dataset: gb_eng_aim_historic_england}
+  # de_sh_denkmalliste — audit 2026-12-03 : termes ignorés
+  - {decided: '2026-12-03', raw: Schalenstein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Kriegsgrab, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Jagdstein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Grenzstein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Brandgräberfeld, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Richtstätte, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Wrack (Boot, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Schiff), source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Gedenkstein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Thingplatz, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Steinsetzung (kreisförmig), source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Steinsetzung (rechteckig), source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Körpergräberfeld, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Schlachtfeld, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Sühnestein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Totenhaus, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Freilandstation, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Quellheiligtum, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Koog, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Zwangsarbeitergrab, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Darre, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Absturzstelle, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Hafen, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Fundstreuung, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Verhüttungsplatz, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Opferplatz (Kriegsbeute), source_dataset: de_sh_denkmalliste}
+  # de_sh_denkmalliste — valeurs non typologiques (dates, Kreis, autorités, statut) et combinés ignorés
+  - {decided: '2026-12-03', raw: in Denkmalliste eingetragen, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2015-07-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Substanzerhalt des kompletten Objektes sowie Umgebungsschutz (Einzelfallprüfung), source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Rendsburg-Eckernförde, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Rendsburg-Eckernförde, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Nordfriesland, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Nordfriesland, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Ostholstein, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Ostholstein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Hzgt. Lauenburg, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Herzogtum Lauenburg, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Dithmarschen, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Dithmarschen, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Segeberg, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Segeberg, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Plön, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Plön, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Schleswig-Flensburg, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Schleswig-Flensburg, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Steinburg, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Steinburg, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Stormarn, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Stormarn, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Substanzerhalt des kompletten Objektes, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-02T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-02T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-15T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-13T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-13T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-03T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-02T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-26T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-31T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-15T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2017-03-27T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-16T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-04T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-09T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-23T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-22T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-31T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-21T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-23T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-08T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-30T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-23T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-30T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-19T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-29T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-06T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-14T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-13T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-15T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-25T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-26T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-25T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-02T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-04T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-22T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-31T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-07T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-11T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-05T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-12T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-26T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Landrätin/Der Landrat des Kreises Pinneberg, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Pinneberg, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-15T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-12T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-22T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-29T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-14T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-30T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-26T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-16T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-23T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-29T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-13T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-27T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-02T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-19T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-07T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-21T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-14T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-16T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-12T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-28T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2017-03-28T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-07T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-11T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-14T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-08T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-19T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-21T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-14T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-04T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-14T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-19T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-31T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-03T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-25T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-08T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Substanzerhalt des kompletten Objektes sowie Umgebungsschutz (Einzelfallprüfung)., source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-21T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-09T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-15T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-07T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-08T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-10T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-19T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-25T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-10T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-19T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-05T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-03-08T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-04T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-30T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2017-03-29T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2013-04-21T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-22T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Oberbürgermeisterin/Der Oberbürgermeister der Stadt Neumünster, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: kreisfreie Stadt Neumünster, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-16T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-05T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-22T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-06T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-16T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2021-09-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-28T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-29T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2021-09-21T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2015-09-03T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-09T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-03T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-09-27T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-16T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2017-06-20T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Küstengewässer in der Zuständigkeit des Archäologischen Landesamtes Schleswig-Holstein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Wrack (Boot | Schiff), source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: marin, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-19T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-03T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-10-27T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2017-03-22T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Oberbürgermeisterin/Der Oberbürgermeister der Stadt Flensburg, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: kreisfreie Stadt Flensburg, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-02-11T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-07-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-08-02T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2021-09-30T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2015-03-17T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-10T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-06-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-11T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-15T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-12-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-12-12T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2017-03-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2024-09-18T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Schalenstein | Gedenkstein, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '01060053', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2013-05-25T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2013-06-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2013-10-31T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2015-03-16T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2015-08-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2015-12-01T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-04-06T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-11T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-05-12T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-09T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2016-11-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2019-05-22T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2021-10-11T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2022-04-14T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2022-07-29T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2022-08-24T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2023-01-11T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2026-06-12T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: '2026-08-13T00:00:00Z', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Die Oberbürgermeisterin/Der Oberbürgermeister der Stadt Kiel, Untere Denkmalschutzbehörde', source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: In der redaktionellen Bearbeitung, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Leezen, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Steinsetzung (kreisförmig) | Brandgräberfeld, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Substanzerhalt der komplett erhaltenen Teilabschnitte des Objektes sowie Umgebungsschutz (Einzelfallprüfung)., source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Substanzerhalt und eingeschränkter Umgebungsschutz (Einzelfallprüfung), source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: Wrack (Boot | Schiff) | Schlachtfeld, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: aKD-ALSH-004457, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: aus Denkmalliste gelöscht, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: de_sh_denkmalliste, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: kreisfreie Stadt Kiel, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: monuments_polygones, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: monuments_sans_geometrie, source_dataset: de_sh_denkmalliste}
+  - {decided: '2026-12-03', raw: 'Überpflügter vorgeschichtlicher Grabhügel; Hügeldurchmesser 20 m, Höhe 0,25 m.', source_dataset: de_sh_denkmalliste}

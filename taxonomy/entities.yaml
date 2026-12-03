@@ -331,3 +331,25 @@ entities:
     status: candidate
     plugin_entity_id: null
     roboflow_classes: []
+  # Audit de_sh_denkmalliste du 2026-12-03 (décisions utilisateur sur galerie de jugement) : 3 entités candidates
+  # Megalithgrab (Langbett) : tombe mégalithique sous tertre allongé (néolithique), 20 à plus de 100 m de long
+  - id: tertre_megalithique_allonge
+    label_fr: Tertres mégalithiques allongés
+    morphology: zone
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # Megalithgrab (Rundhügel) : tombe mégalithique sous tertre rond ; pourra rejoindre tumulus à l'entraînement
+  - id: tertre_megalithique_rond
+    label_fr: Tertres mégalithiques ronds
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # Warft / Wurt (SH), terp / wierde (NL) : butte d'habitat artificielle des marais côtiers
+  - id: tertre_habitat
+    label_fr: Tertres d'habitat (Warft, terp)
+    morphology: zone
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
