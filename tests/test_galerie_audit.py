@@ -76,7 +76,17 @@ def main() -> None:
         assert 'class="ann"' in html and "<path d=" in html and 'id="ann"' in html  # calque annotation masquable
         # nouvelle présentation (2026-12-03) : sommaire latéral, sélecteur d'indice, vue agrandie, décisions par valeur
         assert all(x in html for x in ('<nav class="toc">', 'id="seg"', '<dialog id="lb">', 'id="bexp"')) and 'data-v="butte"' in html
-        assert "http://" not in html.replace("http://www.w3.org", "") and "https://" not in html, "page autonome : aucun appel réseau"
+        # page autonome : aucune ressource externe dans le balisage (Leaflet est incrusté ; seul le fond de carte est en ligne)
+        import re
+        assert not re.search(r'<(script|link|img|iframe)[^>]*(src|href)="(https?:)?//', html), "ressource externe dans la page"
+        # origine des exemples : étiquette ZONE ÉTUDIÉE / RÉFÉRENCE — <zone> (légende + image)
+        assert html.count('<span class="org et">ZONE ÉTUDIÉE</span>') == 3 and '<span class="org rf">RÉFÉRENCE — zone_test</span>' in html
+        assert '<span class="o">RÉF. zone_test</span>' in html and "1 référence(s)" in html
+        # carte de situation : repliable, emprise WGS84 (France), un point par exemple et par référence, Leaflet incrusté
+        carte = json.loads(re.search(r"<script>const CARTE=(.*?)</script>", html).group(1))
+        assert '<details id="carte" open>' in html and "L.map('cmap'" in html and "tileerror" in html
+        assert len(carte["ex"]) == 3 and len(carte["refs"]) == 1 and carte["refs"][0][2] == "zone_test", carte
+        assert -6 < carte["emprise"][0] < carte["emprise"][2] < 10 and 41 < carte["emprise"][1] < carte["emprise"][3] < 52, carte["emprise"]
         assert "aucune zone n'a de couche" in html  # butte : référence 'butte' non fournie dans refs.json
         assert "référence : ignorer" not in html
         assert 'id="ensembles"' not in html

@@ -53,6 +53,7 @@ import numpy as np
 import rasterio
 from PIL import Image
 from rasterio.windows import from_bounds
+from pyproj import Transformer
 from shapely.geometry import box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -329,7 +330,16 @@ def references_auto(racine: str, entites: set[str], ref_zones: int, exclure: str
     return out
 
 
+def vers_wgs84(crs, x: float, y: float):
+    """(lat, lon) d'un point du CRS donné, pour la carte de situation ; None sans CRS."""
+    if crs is None:
+        return None
+    lon, lat = Transformer.from_crs(crs, 4326, always_xy=True).transform(x, y)
+    return [round(lat, 5), round(lon, 5)] if math.isfinite(lat) and math.isfinite(lon) else None
+
+
 # ---------------------------------------------------------------- page
+LEAFLET = Path(__file__).with_name("vendor") / "leaflet-1.9.4"  # incrusté dans la page, comme build_site_donnees (BSD-2)
 CSS = """:root{--bg:#f6f6f3;--pan:#fdfdfc;--bd:#e1e0d9;--tx:#0b0b0b;--tx2:#52514e;--tx3:#898781;--ac:#2a78d6;--acbg:#dfeafb;--ok:#1baf7a;--okbg:#dbf3ea;--hh:60px;--t:380px;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0d0d0d;--pan:#1a1a19;--bd:#33332f;--tx:#f0efec;--tx2:#c3c2b7;--tx3:#8d8c85;--ac:#4f93e6;--acbg:#16304f;--ok:#35c592;--okbg:#123a2c}}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -358,19 +368,24 @@ h3{font-size:13px;margin:12px 0 4px;color:var(--tx2);text-transform:uppercase;le
 .ref{display:inline-block;background:var(--okbg);border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px;text-transform:none;letter-spacing:0}
 .dec{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--tx3)}.dec input{flex:1;min-width:160px;max-width:520px}
 .dec button[data-d=garder][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.dec button[data-d=ignorer][aria-pressed=true]{background:#e34948;border-color:#e34948}.dec button[data-d=nouvelle][aria-pressed=true]{background:#f0a020;border-color:#f0a020;color:#111}
-.ex{margin:6px 0 12px;min-width:0;display:flex;flex-direction:column}.ex.refer{border-left:3px solid var(--ok);padding-left:8px}
+.ex{margin:6px 0 12px;min-width:0;display:flex;flex-direction:column;border-left:4px solid var(--ac);padding:2px 0 2px 8px}.ex.refer{border-left-color:var(--ok);background:var(--okbg);padding:6px 8px;border-radius:0 6px 6px 0}
+.org{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;border-radius:3px;padding:0 6px;margin-right:6px;color:#fff;background:var(--ac);vertical-align:1px}.org.rf{background:var(--ok);color:#04261a}
+h3.hr{color:var(--ok);border-top:2px solid var(--ok);padding-top:6px;margin-top:16px}
+.toc .rf{display:block;color:var(--ok);font-weight:400;font-size:11px}
 .cap{font-size:12px;color:var(--tx2);margin:0 0 3px}.cap b{color:var(--tx)}.cap .c2{font-size:11px}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--t)*.55)),1fr));gap:6px}
 .p{position:relative;max-width:640px;cursor:zoom-in}.p[hidden]{display:none}
 .p img{width:100%;height:auto;display:block;border:1px solid var(--bd);border-radius:3px;box-sizing:border-box}
-.p.refer img{border-color:var(--ok)}.p svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.p.refer img{border:2px solid var(--ok)}body.seul .p .o{display:block}body .lv .p .o{display:none}.p .o{display:none;position:absolute;right:4px;top:3px;font-size:10px;font-weight:700;letter-spacing:.04em;background:var(--ok);color:#04261a;padding:0 5px;border-radius:3px}.p svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .p .t{position:absolute;left:4px;top:3px;font-size:11px;background:rgba(252,252,251,.82);padding:0 4px;border-radius:3px;color:#0b0b0b}
 .ann path,.ann circle{fill:none;stroke:#e34948;stroke-width:1.5;vector-effect:non-scaling-stroke}.ann .b path,.ann .b circle{stroke:#2a78d6}.ann .c path,.ann .c circle{stroke:#f0a020;stroke-width:1;stroke-dasharray:4 3}
 body.seul .exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--t)),1fr));gap:12px;align-items:start}
-body.seul .ex{margin:0}body.seul .panels{display:block}body.seul .p{max-width:none}body.seul .cap{order:2;margin:3px 0 0}body.seul .p .t{display:none}
+body.seul .ex{margin:0}body.seul .ex:not(.refer){padding:0 0 0 8px}body.seul .panels{display:block}body.seul .p{max-width:none}body.seul .cap{order:2;margin:3px 0 0}body.seul .p .t{display:none}
 .ens td{padding:1px 8px;font-size:13px}.ens .a,.ens .a a{color:#e34948}.ens .bb{color:#2a78d6}
 body.sans-ann .ann{display:none}
 .vide{color:var(--tx3);font-size:12px}
+#carte{margin:0 0 14px;background:var(--pan);border:1px solid var(--bd);border-radius:8px;padding:6px 14px}#carte summary{cursor:pointer;font-weight:600;font-size:13px}#carte summary span{font-weight:400;color:var(--tx2);font-size:12px}
+.cw{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px}#cmap{flex:1 1 380px;max-width:640px;height:250px;border:1px solid var(--bd);border-radius:4px;background:var(--bg);z-index:0}.cl{flex:1 1 220px;font-size:12px;color:var(--tx2)}.cl p{margin:0 0 6px}.cl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--ac)}.cl i.rf{background:var(--ok)}.cl i.em{border-radius:0;background:none;border:2px solid var(--ac);box-sizing:border-box}#cmsg{color:#c0392b}
 #haut{position:fixed;right:14px;bottom:14px;z-index:4;font-size:16px;padding:4px 11px;opacity:.85}
 dialog{border:1px solid var(--bd);border-radius:10px;background:var(--pan);color:var(--tx);padding:14px 18px;max-width:min(760px,92vw)}dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{margin-bottom:8px}dialog td{padding:2px 12px 2px 0;font-size:13px;vertical-align:top}dialog form{margin-top:10px;display:flex;gap:8px;justify-content:flex-end}
@@ -379,7 +394,7 @@ dialog h2{margin-bottom:8px}dialog td{padding:2px 12px 2px 0;font-size:13px;vert
 #lh{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--tx2)}#lh .x{margin-left:auto}
 #lz{flex:1;min-height:0;overflow:auto;display:flex;gap:14px;justify-content:center;align-items:flex-start}
 .lv{width:min(calc(100vh - 150px),calc(100vw - 40px))}#lz.deux .lv{width:min(calc(100vh - 150px),calc(50vw - 30px))}
-.lv .lt{font-weight:600;font-size:14px}.lv.refer .lt{color:var(--ok)}.lv .lp{overflow:hidden;border-radius:3px}
+.lv{border-top:5px solid var(--ac);padding:4px 8px 6px;box-sizing:border-box}.lv.refer{border-top-color:var(--ok);background:var(--okbg)}.lv .lt{font-weight:600;font-size:14px}.lv .cap .org{display:none}.lv .lp{overflow:hidden;border-radius:3px}
 .lv .p{max-width:none;transition:transform .15s}.lv .p.zoom{transform:scale(2.5);cursor:zoom-out}.lv .p .t{display:none}.lv .cap{margin-top:4px}
 @media(max-width:900px){.page{display:block}.toc{position:relative;top:0;height:auto;max-height:28vh;border-right:0;border-bottom:1px solid var(--bd)}header .m{display:none}}"""
 
@@ -439,7 +454,7 @@ $('#eff').onclick=()=>{if(confirm('Effacer toutes les décisions et tous les com
 function vue(x){const ps=$$('.p',x),p=(ps.find(p=>p.dataset.i===lind)||ps[0]).cloneNode(true),d=D.createElement('div'),t=D.createElement('div'),w=D.createElement('div'),
   r=x.classList.contains('refer'),h=x.previousElementSibling||x.parentNode.previousElementSibling;
   d.className='lv'+(r?' refer':'');t.className='lt';w.className='lp';p.hidden=false;
-  t.textContent=(x.closest('section').dataset.v||(h&&h.tagName==='H3'?h.textContent:'ensembles'))+(r?' — référence':'')+' · '+TIT[p.dataset.i];
+  t.textContent=(x.closest('section').dataset.v||(h&&h.tagName==='H3'?h.textContent:'ensembles'))+' · '+TIT[p.dataset.i];t.prepend($('.org',x).cloneNode(true));
   w.append(p);d.append(t,w,$('.cap',x).cloneNode(true));return d}
 function lmaj(){const z=$('#lz');z.replaceChildren(...(pin!==null&&pin!==li?[vue(EX[pin]),vue(EX[li])]:[vue(EX[li])]));z.classList.toggle('deux',z.children.length>1);
   seg($('#li'),lind);$('#ln').textContent='exemple '+(li+1)+' / '+EX.length;$('#lp').setAttribute('aria-pressed',pin!==null)}
@@ -476,6 +491,25 @@ D.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const 
   else if({g:'garder',i:'ignorer',n:'nouvelle'}[k]&&S[cur]&&S[cur].dataset.v!==undefined)decider(S[cur],{g:'garder',i:'ignorer',n:'nouvelle'}[k]);
   else f=0;
   if(f)e.preventDefault()});
+// ---- carte de situation : Leaflet incrusté, fond en ligne sans clé (Esri, comme le site des zones) ; hors ligne il reste
+// les contours et un message — rien ici ne doit pouvoir casser la page
+(function(){const c=$('#carte');if(!c)return;const msg=$('#cmsg');
+  try{const tx=s=>{const e=D.createElement('span');e.textContent=s;return e},cs=n=>getComputedStyle(D.documentElement).getPropertyValue(n).trim();
+    const m=L.map('cmap',{keyboard:false,scrollWheelZoom:false,zoomSnap:.5});m.attributionControl.setPrefix(false);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'fond © Esri, HERE, Garmin, © OpenStreetMap'})
+      .on('tileerror',()=>{msg.hidden=false}).addTo(m);
+    const e=CARTE.emprise,bb=L.latLngBounds([[e[1],e[0]],[e[3],e[2]]]),tout=L.latLngBounds(bb.getSouthWest(),bb.getNorthEast());
+    L.rectangle(bb,{color:cs('--ac'),weight:2,fillOpacity:.06,interactive:false}).addTo(m);
+    const pt=(x,coul,txt)=>{tout.extend([x[0],x[1]]);return L.circleMarker([x[0],x[1]],{radius:5,color:'#fff',weight:1.5,fillColor:coul,fillOpacity:1}).addTo(m).bindTooltip(tx(txt))};
+    CARTE.refs.forEach(x=>pt(x,cs('--ok'),'RÉFÉRENCE — '+x[2]+' · '+x[3]+' · fid '+x[4]));
+    CARTE.ex.forEach(x=>pt(x,cs('--ac'),'ZONE ÉTUDIÉE · '+x[2]+' · fid '+x[3]+' (clic : aller à la valeur)').on('click',()=>{location.hash=x[4]}));
+    const cadrer=b=>m.fitBounds(b,{padding:[20,20],maxZoom:11});let pret=false;
+    const ouvrir=()=>{m.invalidateSize();if(!pret){pret=true;cadrer(bb)}};
+    $('#czone').onclick=()=>cadrer(bb);$('#ctout').onclick=()=>cadrer(tout);$('#ctout').hidden=!CARTE.refs.length;
+    m.on('click',()=>m.scrollWheelZoom.enable());m.on('mouseout',()=>m.scrollWheelZoom.disable());
+    c.addEventListener('toggle',()=>{etat.carte=c.open;sauver();if(c.open)ouvrir()});
+    if(etat.carte===false)c.open=false;else ouvrir();
+  }catch(err){msg.hidden=false;msg.textContent='carte indisponible ('+err.message+')'}})();
 addEventListener('scroll',espion,{passive:true});addEventListener('resize',espion);
 ann(etat.ann!==false);taille(etat.t);mode(etat.ind);espion();
 if(location.hash&&$(location.hash))$(location.hash).scrollIntoView();"""
@@ -494,18 +528,21 @@ def ex_html(e: dict, ref: bool = False) -> str:
     if e.get("vois"):
         det = ", ".join(f"{escape(k)} {n}" for k, n in e.get("vois_types", {}).items())
         leg.append(f'<span style="color:#f0a020">┅ tireté orange = {e["vois"]} autre(s) annotation(s) dans la vue' + (f" ({det})" if det else "") + "</span>")
-    cap = f'<div class="c1">{cap}</div><div class="c2">{" · ".join(leg)}</div>'
+    # origine évidente au premier coup d'œil (demande utilisateur 2026-12-03) : bleu = zone étudiée, vert = référence d'une autre zone
+    org = f'<span class="org rf">RÉFÉRENCE — {escape(e.get("zone", ""))}</span>' if ref else '<span class="org et">ZONE ÉTUDIÉE</span>'
+    cap = f'<div class="c1">{org}{cap}</div><div class="c2">{" · ".join(leg)}</div>'
     W, H, bar = e["W"], e["H"], e["bar_px"]
     pans = "".join(
         f'<div class="p{" refer" if ref else ""}" data-i="{p["indice"]}"><img loading="lazy" width="{W}" height="{H}" src="{escape(p["img"])}" alt="">'
         f'<svg class="ann" viewBox="0 0 {W} {H}">{e["svg"]}</svg>'
         f'<svg class="sc" viewBox="0 0 {W} {H}"><rect x="6" y="{H - 10}" width="{bar:.0f}" height="4" fill="#111"/><text x="{6 + bar / 2:.0f}" y="{H - 14}" font-size="11" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="2" paint-order="stroke">50 m</text></svg>'
-        f'<span class="t">{escape(TITRES.get(p["indice"], p["indice"]))}</span></div>' for p in e["panneaux"])
+        f'<span class="t">{escape(TITRES.get(p["indice"], p["indice"]))}</span>'
+        + (f'<span class="o">RÉF. {escape(e.get("zone", ""))}</span>' if ref else "") + '</div>' for p in e["panneaux"])
     return f'<div class="ex{" refer" if ref else ""}"><div class="cap">{cap}</div><div class="panels">{pans}</div></div>'
 
 
 def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict, indices: list[str],
-         ens: list[dict] | None = None, distance: float = 0) -> None:
+         ens: list[dict] | None = None, distance: float = 0, carte: dict | None = None) -> None:
     # présentation (2026-12-03) : sommaire latéral, un indice à la fois (1-6) ou tous (0), vue agrandie, décisions — tout
     # est dans CSS/JS/AIDE, la page reste autonome (file://, aucun appel réseau)
     exs_html = lambda l, ref=False: f'<div class="exs">{"".join(ex_html(x, ref) for x in l)}</div>'
@@ -525,8 +562,10 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
         prop = props.get(s["valeur"], "")
         ids = [p.strip() for p in prop.split("|") if p.strip()] if prop else []
         badge = f'<span class="prop">→ {escape(ids[0])}</span>' if ids else ""
+        n_ref = sum(len(refs.get(ent) or []) for ent in ids if ent != "ignorer")
         toc += (f'<a href="#{s["id"]}"><span class="v">{escape(s["valeur"])}'
                 + (f'<span class="pr{" ign" if ids[0] == "ignorer" else ""}">→ {escape(ids[0])}</span>' if ids else "")
+                + (f'<span class="rf">{n_ref} référence(s)</span>' if n_ref else "")
                 + f'</span><span class="n">{s["effectif"]}</span></a>')
         exs = exs_html(s["exemples"]) if s["exemples"] else '<p class="vide">aucun exemple lisible (hors MNT ?)</p>'
         html = (f'<section id="{s["id"]}" data-v="{escape(s["valeur"])}" data-n="{s["effectif"]}" data-p="{escape(" | ".join(ids))}">'
@@ -535,20 +574,35 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
             if ent == "ignorer":
                 continue
             ex = refs.get(ent) or []
-            html += f'<h3>référence : {escape(ent)}' + (f' <span class="ref">{", ".join(sorted({escape(e["zone"]) for e in ex}))}</span>' if ex else "") + "</h3>"
+            html += f'<h3 class="hr">référence (autres zones) : {escape(ent)}' + (f' <span class="ref">{", ".join(sorted({escape(e["zone"]) for e in ex}))}</span>' if ex else "") + "</h3>"
             html += exs_html(ex, True) if ex else '<p class="vide">aucune zone n\'a de couche de ce nom avec un MNT (nouvelle catégorie ?)</p>'
         body.append(html + "</section>")
+    bloc_carte = scripts = ""
+    if carte:  # carte de situation : Leaflet incrusté (aucun fichier à côté), seul le fond de carte demande une connexion
+        ljs = (LEAFLET / "leaflet.js").read_text(encoding="utf-8")
+        lcss = (LEAFLET / "leaflet.css").read_text(encoding="utf-8")
+        assert "</script" not in ljs.lower() and "</style" not in lcss.lower(), "Leaflet : balise fermante dans la bibliothèque incrustée"
+        w, s_, e_, n_ = carte["emprise"]
+        bloc_carte = (f'<details id="carte" open><summary>Carte de situation <span>— zone étudiée : {(s_ + n_) / 2:.3f}° N, {(w + e_) / 2:.3f}° E'
+                      f' · {len(carte["ex"])} exemple(s) · {len(carte["refs"])} référence(s)</span></summary><div class="cw"><div id="cmap"></div><div class="cl">'
+                      '<p><i class="em"></i>emprise des entités de la zone étudiée</p><p><i></i>exemples montrés (zone étudiée) — clic : aller à la valeur</p>'
+                      '<p><i class="rf"></i>exemples de référence (autres zones du corpus)</p>'
+                      '<p><button id="czone">zone étudiée</button> <button id="ctout">tout, références comprises</button></p>'
+                      '<p class="vide">Clic dans la carte pour zoomer à la molette.</p>'
+                      '<p id="cmsg" hidden>Fond de carte indisponible (hors ligne ?) : seuls les contours et les points sont affichés.</p></div></div></details>')
+        scripts = (f'<style>{lcss}</style><script>{ljs}</script>'
+                   f'<script>const CARTE={json.dumps(carte, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")}</script>')
     html = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Galerie {escape(champ)} — {escape(Path(vecteur).name)}</title><style>{CSS}</style></head><body>'
             f'<header><h1>Galerie de jugement — champ {escape(champ)}</h1><div class="m">{escape(Path(vecteur).name)} · {len(sections)} valeurs · jusqu\'à {n} exemples par valeur · '
-            f'contour rouge = entité (touche A) · cadre vert = référence d\'une autre zone · échelle 50 m</div>'
+            f'contour rouge = entité (touche A) · bandeau bleu = zone étudiée, vert = référence d\'une autre zone · échelle 50 m</div>'
             f'<div class="outils"><span class="seg" id="seg" title="indice affiché : touches 1 à 6, 0 = tous"></span>'
             f'<label><input type="checkbox" id="ann" checked> annotations <kbd>A</kbd></label>'
             f'<label>taille <input type="range" id="taille" min="200" max="900" step="20" value="380"></label>'
             f'<span>pavé num. <kbd>2</kbd><kbd>8</kbd> valeur suivante / précédente</span>'
             f'<button id="bexp">décisions</button><button id="baide" title="raccourcis clavier">? raccourcis</button></div></header>'
-            f'<div class="page"><nav class="toc"><input id="filtre" placeholder="filtrer les valeurs ( / )">{toc}</nav><main>{"".join(body)}</main></div>'
-            f'{AIDE}<script>{JS}</script></body></html>')
+            f'<div class="page"><nav class="toc"><input id="filtre" placeholder="filtrer les valeurs ( / )">{toc}</nav><main>{bloc_carte}{"".join(body)}</main></div>'
+            f'{AIDE}{scripts}<script>{JS}</script></body></html>')
     (out / "index.html").write_text(html, encoding="utf-8")
 
 
@@ -679,7 +733,7 @@ def main(argv=None) -> int:
                 v = str(g_.at[k, a.champ]).strip()
                 vt[v] = vt.get(v, 0) + 1
         ctx = f'<g class="c">{"".join(svg_geom(v, emp, W, H) for v in vois)}</g>' if vois else ""
-        return {"fid": int(fid), "panneaux": pans, "W": W, "H": H, "vois": len(vois), "vois_types": vt, "rouge": rouge, "bleu": bleu, "recadre": recadre,
+        return {"fid": int(fid), "ll": vers_wgs84(g_.crs, cx, cy), "panneaux": pans, "W": W, "H": H, "vois": len(vois), "vois_types": vt, "rouge": rouge, "bleu": bleu, "recadre": recadre,
                 "bar_px": 50.0 / cote * W,
                 "svg": ctx + svg_geom(geom, emp, W, H) + (f'<g class="b">{svg_geom(autre, emp, W, H)}</g>' if autre is not None else ""),
                 "taille": f"{b[2] - b[0]:.0f} × {b[3] - b[1]:.0f} m", "legende": leg}
@@ -716,7 +770,15 @@ def main(argv=None) -> int:
     for k, e in res_ens:
         if e:
             ens[k]["exemples"].append(e)
-    page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices, ens, a.ensembles)
+    carte = None
+    if g.crs is not None and len(g):  # carte de situation en tête de page : emprise des entités, exemples montrés, références
+        bx = g.total_bounds
+        coins = [vers_wgs84(g.crs, x, y) for x in (bx[0], bx[2]) for y in (bx[1], bx[3])]
+        if all(coins):
+            carte = {"emprise": [min(c[1] for c in coins), min(c[0] for c in coins), max(c[1] for c in coins), max(c[0] for c in coins)],
+                     "ex": [[*e["ll"], s["valeur"], e["fid"], s["id"]] for s in sections for e in s["exemples"] if e.get("ll")],
+                     "refs": [[*e["ll"], e["zone"], ent, e["fid"]] for ent, l in refs.items() for e in l if e.get("ll")]}
+    page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices, ens, a.ensembles, carte)
     n_img = sum(len(s["exemples"]) for s in sections)
     n_ref = sum(len(v) for v in refs.values())
     print(f"galerie : {out / 'index.html'}\n  {len(sections)} valeurs, {n_img} planches ({len(taches) - n_img} hors MNT), "
