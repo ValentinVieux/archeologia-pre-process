@@ -98,6 +98,8 @@ def main() -> None:
                               geometry=[box(0, 0, 10, 10), box(12, 0, 40, 30), box(500, 500, 510, 510)], crs="EPSG:2154")
         assert ga.ensembles(g2, "Type", 20.0) == [("enceinte", "motte", [(1, 0)])], ga.ensembles(g2, "Type", 20.0)
         assert ga.ensembles(g2, "Type", 1.0) == []
+        # ordre d'affichage : entraînée < en préparation < validée < générique < ignorée
+        assert [ga.palier(x) for x in ("charbonniere", "enclos", "tumulus", "talus", "batiment", "ignorer", None)] == [0, 0, 1, 2, 3, 4, 4]
         from shapely.geometry import LineString
         enclos = box(0, 0, 100, 100)
         assert ga.suit_contour(enclos, LineString([(0, 2), (100, 2)])) > 0.95  # fossé le long du bord = doublon
@@ -109,9 +111,12 @@ def main() -> None:
                               crs="EPSG:2154")
         v3 = t / "ens.gpkg"
         g3.to_file(v3, driver="GPKG")
-        ga.main([str(v3), "--champ", "Type", "--mnt", str(t / "dalles"), "--n", "1", "--fenetre", "100", "--out", str(t / "g3")])
+        (t / "defs.json").write_text(json.dumps({"champ": "Grand parcellaire : FIELD SYSTEM 12"}), encoding="utf-8")
+        ga.main([str(v3), "--champ", "Type", "--mnt", str(t / "dalles"), "--n", "1", "--fenetre", "100", "--out", str(t / "g3"),
+                 "--definitions", str(t / "defs.json")])
         h3 = (t / "g3" / "index.html").read_text(encoding="utf-8")
         assert 'id="ensembles"' in h3 and "vue centrée sur le plus petit" in h3, "recadrage sur le petit objet attendu"
+        assert h3.count('class="def"') == 1 and "Grand parcellaire : FIELD SYSTEM 12" in h3, "« i » de définition attendu sur la seule valeur définie"
 
         # références automatiques : la zone auditée est exclue
         zone = lambda zid: {"zone": f"r/{zid}", "zone_id": zid, "gpkg_courant": "e.gpkg",

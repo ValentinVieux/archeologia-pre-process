@@ -273,6 +273,35 @@ def choisir(g: gpd.GeoDataFrame, idx: list, n: int, fenetre_max: float) -> list:
     return list(dict.fromkeys(petits[int(round(j * (len(petits) - 1) / (k - 1)))] for j in range(k)))
 
 
+# ORDRE D'AFFICHAGE (demande utilisateur 2026-12-03) : d'abord les classes déjà entraînées, puis celles les plus
+# susceptibles de l'être, le reste ensuite ; à palier égal, par effectif décroissant
+EN_PREPARATION = {"tumulus", "motte"}          # chantier tumulus_648_v1 en cours
+ENTRAINEES_HORS_TAXO = {"enclos"}              # modèles enclos_fr/ie_seg_ld_v1 (entité plugin enclos_circulaire)
+GENERIQUES = {"batiment", "structure", "anomalie_relief", "anomalie_topographique", "gisement_de_surface", "indice_archeo",
+              "zone_perturbee", "zone_sableuse", "chaos_rocheux"}
+PALIERS = ["déjà entraînée", "en préparation", "à entraîner (classe validée)", "candidate / générique", "ignorée"]
+
+
+def palier(ent: str | None) -> int:
+    """Rang de la classe proposée dans l'ordre d'affichage (0 = déjà entraînée … 4 = ignorée / sans proposition)."""
+    if not ent or ent in ("ignorer", "a_classer"):
+        return 4
+    try:
+        tax = palier.tax
+    except AttributeError:
+        import yaml
+        f = Path(__file__).resolve().parents[1] / "taxonomy" / "entities.yaml"
+        tax = palier.tax = {e["id"]: e for e in yaml.safe_load(open(f, encoding="utf-8"))["entities"]}
+    e = tax.get(ent, {})
+    if e.get("plugin_entity_id") or ent in ENTRAINEES_HORS_TAXO:
+        return 0
+    if ent in EN_PREPARATION:
+        return 1
+    if e.get("status") == "canonical" and ent not in GENERIQUES:
+        return 2
+    return 3
+
+
 def exemples(g: gpd.GeoDataFrame, champ: str, n: int, fenetre_max: float, valeurs):
     col = g[champ].astype(str).str.strip()
     return [(val, int(eff), choisir(g, list(g.index[col == val]), n, fenetre_max))
@@ -364,6 +393,8 @@ section{margin:0 0 18px;background:var(--pan);border:1px solid var(--bd);border-
 section.ici{border-color:var(--ac)}h3[id]{scroll-margin-top:calc(var(--hh) + 8px)}
 h2{font-size:17px;margin:0 0 6px}h2 .n{color:var(--tx2);font-weight:400;font-size:13px}
 h3{font-size:13px;margin:12px 0 4px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.pal{margin-left:8px;font-size:12px;font-weight:400;opacity:.75;font-style:italic}
+.def{display:inline-block;margin-left:8px;font-size:13px;font-weight:400;vertical-align:middle}.def summary{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acbg);cursor:pointer;list-style:none;font-style:italic;font-weight:700}.def summary::-webkit-details-marker{display:none}.def[open] div{position:absolute;z-index:20;max-width:560px;margin-top:6px;padding:10px 12px;border:1px solid currentColor;border-radius:8px;background:Canvas;color:CanvasText;line-height:1.45;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .prop{display:inline-block;background:var(--acbg);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:400;margin-left:8px}
 .ref{display:inline-block;background:var(--okbg);border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px;text-transform:none;letter-spacing:0}
 .dec{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--tx3)}.dec input{flex:1;min-width:160px;max-width:520px}
@@ -542,9 +573,12 @@ def ex_html(e: dict, ref: bool = False) -> str:
 
 
 def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, props: dict, refs: dict, indices: list[str],
-         ens: list[dict] | None = None, distance: float = 0, carte: dict | None = None) -> None:
+         ens: list[dict] | None = None, distance: float = 0, carte: dict | None = None, defs: dict | None = None) -> None:
     # présentation (2026-12-03) : sommaire latéral, un indice à la fois (1-6) ou tous (0), vue agrandie, décisions — tout
     # est dans CSS/JS/AIDE, la page reste autonome (file://, aucun appel réseau)
+    # « i » par valeur (demande utilisateur 2026-12-03) : définition + composition, depuis --definitions
+    info = lambda v: (f'<details class="def"><summary title="définition de la classe">i</summary>'
+                      f'<div>{escape((defs or {}).get(v, "")).replace(chr(10), "<br>")}</div></details>') if (defs or {}).get(v) else ""
     exs_html = lambda l, ref=False: f'<div class="exs">{"".join(ex_html(x, ref) for x in l)}</div>'
     toc = f'<a href="#ensembles"><span class="v"><b>ensembles</b></span><span class="n">{len(ens)}</span></a>' if ens else ""
     body = []
@@ -569,7 +603,7 @@ def page(out: Path, vecteur: str, champ: str, sections: list[dict], n: int, prop
                 + f'</span><span class="n">{s["effectif"]}</span></a>')
         exs = exs_html(s["exemples"]) if s["exemples"] else '<p class="vide">aucun exemple lisible (hors MNT ?)</p>'
         html = (f'<section id="{s["id"]}" data-v="{escape(s["valeur"])}" data-n="{s["effectif"]}" data-p="{escape(" | ".join(ids))}">'
-                f'<h2>{escape(s["valeur"])} <span class="n">{s["effectif"]} entité(s)</span>{badge}</h2>{exs}')
+                f'<h2>{escape(s["valeur"])} <span class="n">{s["effectif"]} entité(s)</span>{badge}{info(s["valeur"])}<span class="pal">{PALIERS[palier(ids[0] if ids else None)]}</span></h2>{exs}')
         for ent in ids:
             if ent == "ignorer":
                 continue
@@ -623,6 +657,7 @@ def main(argv=None) -> int:
     ap.add_argument("--couche", default=None)
     ap.add_argument("--legende", nargs="*", default=[], help="champs affichés en légende")
     ap.add_argument("--propositions", default=None, help="JSON {valeur: 'entite[|entite_ref ...]'}")
+    ap.add_argument("--definitions", default=None, help="JSON {valeur: 'texte'} : définition affichée par un « i » à côté de chaque valeur")
     ap.add_argument("--references-auto", default=None, help="racine zones (lit inventaire.json)")
     ap.add_argument("--references", default=None, help="JSON {entite: [{vecteur, couche, mnt, zone}]}")
     ap.add_argument("--valeurs", nargs="*", default=None, help="ne traiter que ces valeurs")
@@ -648,6 +683,8 @@ def main(argv=None) -> int:
     (out / "img").mkdir(parents=True, exist_ok=True)
     props = json.load(open(a.propositions, encoding="utf-8")) if a.propositions else {}
     sel = exemples(g, a.champ, a.n, a.fenetre_max, a.valeurs)
+    prem = lambda v: ((props.get(v) or "").split("|")[0].strip() or None)
+    sel = sorted(sel, key=lambda s: (palier(prem(s[0])), -s[1]))  # tri stable : effectif décroissant à palier égal
 
     entites = {p.strip() for val, _, _ in sel for p in (props.get(val) or "").split("|") if p.strip() and p.strip() != "ignorer"}
     refs_def = json.load(open(a.references, encoding="utf-8")) if a.references else {}
@@ -778,7 +815,8 @@ def main(argv=None) -> int:
             carte = {"emprise": [min(c[1] for c in coins), min(c[0] for c in coins), max(c[1] for c in coins), max(c[0] for c in coins)],
                      "ex": [[*e["ll"], s["valeur"], e["fid"], s["id"]] for s in sections for e in s["exemples"] if e.get("ll")],
                      "refs": [[*e["ll"], e["zone"], ent, e["fid"]] for ent, l in refs.items() for e in l if e.get("ll")]}
-    page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices, ens, a.ensembles, carte)
+    page(out, a.vecteur, a.champ, sections, a.n, props, refs, indices, ens, a.ensembles, carte,
+         json.load(open(a.definitions, encoding="utf-8")) if a.definitions else None)
     n_img = sum(len(s["exemples"]) for s in sections)
     n_ref = sum(len(v) for v in refs.values())
     print(f"galerie : {out / 'index.html'}\n  {len(sections)} valeurs, {n_img} planches ({len(taches) - n_img} hors MNT), "
