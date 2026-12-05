@@ -1,0 +1,140 @@
+# Corpus tumulus « étranger » à 0,5 m par AGRANDISSEMENT — v1 (chantier tumulus 2026-12, bras de COMPARAISON).
+# Décisions (analyse D:/brouillons/tumulus_648_v2/analyse_entrainement/analyse_entrainement_tumulus.html, suivie telle quelle) :
+#   - UNE classe `tumulus` = tumulus CIRCULAIRES revus à la main ; les tumulus longs sont exclus (toute tuile qui en
+#     touche un est écartée), les propositions rejetées à la revue mais portant du relief sont en `ignorer` ;
+#   - annotation exhaustive dans des carrés de 5 km seulement : découpe par carré (tools/slice_carres.py), deux grilles
+#     de tuiles (NW et SE) en train ; en valid/test la grille SE ne garde que la bande que la grille NW ne couvre pas ;
+#   - split PAR CARRÉ ENTIER (jamais re-tiré) : test EN 415_140, 535_110, 355_90 / SH 565_5980, 605_5995, 515_6025 ;
+#     valid EN 405_165, 530_110 / SH 525_5995, 620_5945 ; les 16 autres carrés en train ;
+#   - morceaux d'objet < 40 % de l'objet non annotés ; négatifs train 150 %, valid/test toutes les tuiles ;
+#   - tuiles à 0,5 m = LD natif 1 m AGRANDI x2 (cv2 INTER_LINEAR, comme le plugin agrandit une fenêtre prise sur un MNT plus
+#     grossier que le modèle) : ce n est PAS du 0,5 m natif (netteté mesurée 19 contre 232 sur du LiDAR HD français) ;
+#   - LD 5-10 m 8 bits, chaîne du plugin, MNT natifs 1 m (EA DTM EPSG:27700, DGM1 SH EPSG:25832) — CRS natifs mélangés,
+#     GSD au sol homogène (1 m). Test France (Bretagne, Loire-Atlantique) HORS corpus.
+# Séries de découpe : configs/tumulus_carres_{gb_eng_aim,de_sh}_ld648_05m_v1.yaml.
+# Usage : .venv\Scripts\python.exe tools\build_corpus.py configs\corpus_tumulus_etr_648_05m_v1.yaml datasets   # JAMAIS --out corpus
+corpus: tumulus_etr_648_05m_v1
+classes: [tumulus]
+fusions: {}
+gsd_m: 0.5
+rvt: LD
+notes:
+  - "ATTENTION: 0,5 m obtenu par agrandissement x2 (INTER_LINEAR) du LD natif 1 m — mêmes carrés, mêmes splits, mêmes objets que tumulus_etr_648_1m_v1 ; seul le cadrage change (tuiles de 324 m)"
+  - "DÉCISION 2026-12-05: tumulus circulaires seuls (longs exclus, tuiles écartées) ; split par carré entier ; deux grilles par carré en train (un même objet peut y figurer deux fois, dans deux cadrages)"
+  - "ATTENTION: revue_auto_annotations Angleterre = 27 objets > 60 m (disc/bell barrows de Stonehenge 410_140, 415_140, 415_145, 365_85 — validés à la revue, max 111 m) ; Schleswig-Holstein RAS"
+  - "ATTENTION: exhaustivité de la revue dans les carrés non confirmée (négatifs possiblement porteurs de tumulus non inventoriés) : la précision mesurée est un plancher"
+datasets:
+- nom: tumulus_gb_eng_aim_ld648_05m_410_140_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_410_140_se_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_415_140_nw_v1
+  splits: [test]
+- nom: tumulus_gb_eng_aim_ld648_05m_415_140_se_v1
+  splits: [test]
+  tuiles: [en_05m_415_140_se_r0000_c0014.png, en_05m_415_140_se_r0001_c0014.png, en_05m_415_140_se_r0002_c0014.png, en_05m_415_140_se_r0003_c0014.png, en_05m_415_140_se_r0004_c0014.png, en_05m_415_140_se_r0005_c0014.png, en_05m_415_140_se_r0006_c0014.png, en_05m_415_140_se_r0007_c0014.png, en_05m_415_140_se_r0008_c0014.png, en_05m_415_140_se_r0009_c0014.png, en_05m_415_140_se_r0010_c0014.png, en_05m_415_140_se_r0011_c0014.png, en_05m_415_140_se_r0012_c0014.png, en_05m_415_140_se_r0013_c0014.png, en_05m_415_140_se_r0014_c0000.png, en_05m_415_140_se_r0014_c0001.png, en_05m_415_140_se_r0014_c0002.png, en_05m_415_140_se_r0014_c0003.png, en_05m_415_140_se_r0014_c0004.png, en_05m_415_140_se_r0014_c0005.png, en_05m_415_140_se_r0014_c0006.png, en_05m_415_140_se_r0014_c0007.png, en_05m_415_140_se_r0014_c0008.png, en_05m_415_140_se_r0014_c0009.png, en_05m_415_140_se_r0014_c0010.png, en_05m_415_140_se_r0014_c0011.png, en_05m_415_140_se_r0014_c0012.png, en_05m_415_140_se_r0014_c0013.png, en_05m_415_140_se_r0014_c0014.png]
+- nom: tumulus_gb_eng_aim_ld648_05m_415_145_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_415_145_se_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_535_110_nw_v1
+  splits: [test]
+- nom: tumulus_gb_eng_aim_ld648_05m_535_110_se_v1
+  splits: [test]
+  tuiles: [en_05m_535_110_se_r0000_c0014.png, en_05m_535_110_se_r0001_c0014.png, en_05m_535_110_se_r0002_c0014.png, en_05m_535_110_se_r0003_c0014.png, en_05m_535_110_se_r0004_c0014.png, en_05m_535_110_se_r0005_c0014.png, en_05m_535_110_se_r0006_c0014.png, en_05m_535_110_se_r0007_c0014.png, en_05m_535_110_se_r0008_c0014.png, en_05m_535_110_se_r0009_c0014.png, en_05m_535_110_se_r0010_c0014.png, en_05m_535_110_se_r0011_c0014.png, en_05m_535_110_se_r0012_c0014.png, en_05m_535_110_se_r0013_c0014.png, en_05m_535_110_se_r0014_c0000.png, en_05m_535_110_se_r0014_c0001.png, en_05m_535_110_se_r0014_c0002.png, en_05m_535_110_se_r0014_c0003.png, en_05m_535_110_se_r0014_c0004.png, en_05m_535_110_se_r0014_c0005.png, en_05m_535_110_se_r0014_c0006.png, en_05m_535_110_se_r0014_c0007.png, en_05m_535_110_se_r0014_c0008.png, en_05m_535_110_se_r0014_c0009.png, en_05m_535_110_se_r0014_c0010.png, en_05m_535_110_se_r0014_c0011.png, en_05m_535_110_se_r0014_c0012.png, en_05m_535_110_se_r0014_c0013.png, en_05m_535_110_se_r0014_c0014.png]
+- nom: tumulus_gb_eng_aim_ld648_05m_530_110_nw_v1
+  splits: [valid]
+- nom: tumulus_gb_eng_aim_ld648_05m_530_110_se_v1
+  splits: [valid]
+  tuiles: [en_05m_530_110_se_r0000_c0014.png, en_05m_530_110_se_r0001_c0014.png, en_05m_530_110_se_r0002_c0014.png, en_05m_530_110_se_r0003_c0014.png, en_05m_530_110_se_r0004_c0014.png, en_05m_530_110_se_r0005_c0014.png, en_05m_530_110_se_r0006_c0014.png, en_05m_530_110_se_r0007_c0014.png, en_05m_530_110_se_r0008_c0014.png, en_05m_530_110_se_r0009_c0014.png, en_05m_530_110_se_r0010_c0014.png, en_05m_530_110_se_r0011_c0014.png, en_05m_530_110_se_r0012_c0014.png, en_05m_530_110_se_r0013_c0014.png, en_05m_530_110_se_r0014_c0000.png, en_05m_530_110_se_r0014_c0001.png, en_05m_530_110_se_r0014_c0002.png, en_05m_530_110_se_r0014_c0003.png, en_05m_530_110_se_r0014_c0004.png, en_05m_530_110_se_r0014_c0005.png, en_05m_530_110_se_r0014_c0006.png, en_05m_530_110_se_r0014_c0007.png, en_05m_530_110_se_r0014_c0008.png, en_05m_530_110_se_r0014_c0009.png, en_05m_530_110_se_r0014_c0010.png, en_05m_530_110_se_r0014_c0011.png, en_05m_530_110_se_r0014_c0012.png, en_05m_530_110_se_r0014_c0013.png, en_05m_530_110_se_r0014_c0014.png]
+- nom: tumulus_gb_eng_aim_ld648_05m_535_105_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_535_105_se_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_405_165_nw_v1
+  splits: [valid]
+- nom: tumulus_gb_eng_aim_ld648_05m_405_165_se_v1
+  splits: [valid]
+  tuiles: [en_05m_405_165_se_r0000_c0014.png, en_05m_405_165_se_r0001_c0014.png, en_05m_405_165_se_r0002_c0014.png, en_05m_405_165_se_r0003_c0014.png, en_05m_405_165_se_r0004_c0014.png, en_05m_405_165_se_r0005_c0014.png, en_05m_405_165_se_r0006_c0014.png, en_05m_405_165_se_r0007_c0014.png, en_05m_405_165_se_r0008_c0014.png, en_05m_405_165_se_r0009_c0014.png, en_05m_405_165_se_r0010_c0014.png, en_05m_405_165_se_r0011_c0014.png, en_05m_405_165_se_r0012_c0014.png, en_05m_405_165_se_r0013_c0014.png, en_05m_405_165_se_r0014_c0000.png, en_05m_405_165_se_r0014_c0001.png, en_05m_405_165_se_r0014_c0002.png, en_05m_405_165_se_r0014_c0003.png, en_05m_405_165_se_r0014_c0004.png, en_05m_405_165_se_r0014_c0005.png, en_05m_405_165_se_r0014_c0006.png, en_05m_405_165_se_r0014_c0007.png, en_05m_405_165_se_r0014_c0008.png, en_05m_405_165_se_r0014_c0009.png, en_05m_405_165_se_r0014_c0010.png, en_05m_405_165_se_r0014_c0011.png, en_05m_405_165_se_r0014_c0012.png, en_05m_405_165_se_r0014_c0013.png, en_05m_405_165_se_r0014_c0014.png]
+- nom: tumulus_gb_eng_aim_ld648_05m_405_140_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_405_140_se_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_360_85_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_360_85_se_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_365_85_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_365_85_se_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_270_140_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_270_140_se_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_355_90_nw_v1
+  splits: [test]
+- nom: tumulus_gb_eng_aim_ld648_05m_355_90_se_v1
+  splits: [test]
+  tuiles: [en_05m_355_90_se_r0000_c0014.png, en_05m_355_90_se_r0001_c0014.png, en_05m_355_90_se_r0002_c0014.png, en_05m_355_90_se_r0003_c0014.png, en_05m_355_90_se_r0004_c0014.png, en_05m_355_90_se_r0005_c0014.png, en_05m_355_90_se_r0006_c0014.png, en_05m_355_90_se_r0007_c0014.png, en_05m_355_90_se_r0008_c0014.png, en_05m_355_90_se_r0009_c0014.png, en_05m_355_90_se_r0010_c0014.png, en_05m_355_90_se_r0011_c0014.png, en_05m_355_90_se_r0012_c0014.png, en_05m_355_90_se_r0013_c0014.png, en_05m_355_90_se_r0014_c0000.png, en_05m_355_90_se_r0014_c0001.png, en_05m_355_90_se_r0014_c0002.png, en_05m_355_90_se_r0014_c0003.png, en_05m_355_90_se_r0014_c0004.png, en_05m_355_90_se_r0014_c0005.png, en_05m_355_90_se_r0014_c0006.png, en_05m_355_90_se_r0014_c0007.png, en_05m_355_90_se_r0014_c0008.png, en_05m_355_90_se_r0014_c0009.png, en_05m_355_90_se_r0014_c0010.png, en_05m_355_90_se_r0014_c0011.png, en_05m_355_90_se_r0014_c0012.png, en_05m_355_90_se_r0014_c0013.png, en_05m_355_90_se_r0014_c0014.png]
+- nom: tumulus_gb_eng_aim_ld648_05m_275_140_nw_v1
+  splits: [train]
+- nom: tumulus_gb_eng_aim_ld648_05m_275_140_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_565_5980_nw_v1
+  splits: [test]
+- nom: tumulus_de_sh_ld648_05m_565_5980_se_v1
+  splits: [test]
+  tuiles: [sh_05m_565_5980_se_r0000_c0014.png, sh_05m_565_5980_se_r0001_c0014.png, sh_05m_565_5980_se_r0002_c0014.png, sh_05m_565_5980_se_r0003_c0014.png, sh_05m_565_5980_se_r0004_c0014.png, sh_05m_565_5980_se_r0005_c0014.png, sh_05m_565_5980_se_r0006_c0014.png, sh_05m_565_5980_se_r0007_c0014.png, sh_05m_565_5980_se_r0008_c0014.png, sh_05m_565_5980_se_r0009_c0014.png, sh_05m_565_5980_se_r0010_c0014.png, sh_05m_565_5980_se_r0011_c0014.png, sh_05m_565_5980_se_r0012_c0014.png, sh_05m_565_5980_se_r0013_c0014.png, sh_05m_565_5980_se_r0014_c0000.png, sh_05m_565_5980_se_r0014_c0001.png, sh_05m_565_5980_se_r0014_c0002.png, sh_05m_565_5980_se_r0014_c0003.png, sh_05m_565_5980_se_r0014_c0004.png, sh_05m_565_5980_se_r0014_c0005.png, sh_05m_565_5980_se_r0014_c0006.png, sh_05m_565_5980_se_r0014_c0007.png, sh_05m_565_5980_se_r0014_c0008.png, sh_05m_565_5980_se_r0014_c0009.png, sh_05m_565_5980_se_r0014_c0010.png, sh_05m_565_5980_se_r0014_c0011.png, sh_05m_565_5980_se_r0014_c0012.png, sh_05m_565_5980_se_r0014_c0013.png, sh_05m_565_5980_se_r0014_c0014.png]
+- nom: tumulus_de_sh_ld648_05m_610_5945_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_610_5945_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_600_5945_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_600_5945_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_515_6000_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_515_6000_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_530_6040_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_530_6040_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_545_5995_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_545_5995_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_605_5945_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_605_5945_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_605_6015_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_605_6015_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_510_5980_nw_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_510_5980_se_v1
+  splits: [train]
+- nom: tumulus_de_sh_ld648_05m_605_5995_nw_v1
+  splits: [test]
+- nom: tumulus_de_sh_ld648_05m_605_5995_se_v1
+  splits: [test]
+  tuiles: [sh_05m_605_5995_se_r0000_c0014.png, sh_05m_605_5995_se_r0001_c0014.png, sh_05m_605_5995_se_r0002_c0014.png, sh_05m_605_5995_se_r0003_c0014.png, sh_05m_605_5995_se_r0004_c0014.png, sh_05m_605_5995_se_r0005_c0014.png, sh_05m_605_5995_se_r0006_c0014.png, sh_05m_605_5995_se_r0007_c0014.png, sh_05m_605_5995_se_r0008_c0014.png, sh_05m_605_5995_se_r0009_c0014.png, sh_05m_605_5995_se_r0010_c0014.png, sh_05m_605_5995_se_r0011_c0014.png, sh_05m_605_5995_se_r0012_c0014.png, sh_05m_605_5995_se_r0013_c0014.png, sh_05m_605_5995_se_r0014_c0000.png, sh_05m_605_5995_se_r0014_c0001.png, sh_05m_605_5995_se_r0014_c0002.png, sh_05m_605_5995_se_r0014_c0003.png, sh_05m_605_5995_se_r0014_c0004.png, sh_05m_605_5995_se_r0014_c0005.png, sh_05m_605_5995_se_r0014_c0006.png, sh_05m_605_5995_se_r0014_c0007.png, sh_05m_605_5995_se_r0014_c0008.png, sh_05m_605_5995_se_r0014_c0009.png, sh_05m_605_5995_se_r0014_c0010.png, sh_05m_605_5995_se_r0014_c0011.png, sh_05m_605_5995_se_r0014_c0012.png, sh_05m_605_5995_se_r0014_c0013.png, sh_05m_605_5995_se_r0014_c0014.png]
+- nom: tumulus_de_sh_ld648_05m_525_5995_nw_v1
+  splits: [valid]
+- nom: tumulus_de_sh_ld648_05m_525_5995_se_v1
+  splits: [valid]
+  tuiles: [sh_05m_525_5995_se_r0000_c0014.png, sh_05m_525_5995_se_r0001_c0014.png, sh_05m_525_5995_se_r0002_c0014.png, sh_05m_525_5995_se_r0003_c0014.png, sh_05m_525_5995_se_r0004_c0014.png, sh_05m_525_5995_se_r0005_c0014.png, sh_05m_525_5995_se_r0006_c0014.png, sh_05m_525_5995_se_r0007_c0014.png, sh_05m_525_5995_se_r0008_c0014.png, sh_05m_525_5995_se_r0009_c0014.png, sh_05m_525_5995_se_r0010_c0014.png, sh_05m_525_5995_se_r0011_c0014.png, sh_05m_525_5995_se_r0012_c0014.png, sh_05m_525_5995_se_r0013_c0014.png, sh_05m_525_5995_se_r0014_c0000.png, sh_05m_525_5995_se_r0014_c0001.png, sh_05m_525_5995_se_r0014_c0002.png, sh_05m_525_5995_se_r0014_c0003.png, sh_05m_525_5995_se_r0014_c0004.png, sh_05m_525_5995_se_r0014_c0005.png, sh_05m_525_5995_se_r0014_c0006.png, sh_05m_525_5995_se_r0014_c0007.png, sh_05m_525_5995_se_r0014_c0008.png, sh_05m_525_5995_se_r0014_c0009.png, sh_05m_525_5995_se_r0014_c0010.png, sh_05m_525_5995_se_r0014_c0011.png, sh_05m_525_5995_se_r0014_c0012.png, sh_05m_525_5995_se_r0014_c0013.png, sh_05m_525_5995_se_r0014_c0014.png]
+- nom: tumulus_de_sh_ld648_05m_620_5945_nw_v1
+  splits: [valid]
+- nom: tumulus_de_sh_ld648_05m_620_5945_se_v1
+  splits: [valid]
+  tuiles: [sh_05m_620_5945_se_r0000_c0014.png, sh_05m_620_5945_se_r0001_c0014.png, sh_05m_620_5945_se_r0002_c0014.png, sh_05m_620_5945_se_r0003_c0014.png, sh_05m_620_5945_se_r0004_c0014.png, sh_05m_620_5945_se_r0005_c0014.png, sh_05m_620_5945_se_r0006_c0014.png, sh_05m_620_5945_se_r0007_c0014.png, sh_05m_620_5945_se_r0008_c0014.png, sh_05m_620_5945_se_r0009_c0014.png, sh_05m_620_5945_se_r0010_c0014.png, sh_05m_620_5945_se_r0011_c0014.png, sh_05m_620_5945_se_r0012_c0014.png, sh_05m_620_5945_se_r0013_c0014.png, sh_05m_620_5945_se_r0014_c0000.png, sh_05m_620_5945_se_r0014_c0001.png, sh_05m_620_5945_se_r0014_c0002.png, sh_05m_620_5945_se_r0014_c0003.png, sh_05m_620_5945_se_r0014_c0004.png, sh_05m_620_5945_se_r0014_c0005.png, sh_05m_620_5945_se_r0014_c0006.png, sh_05m_620_5945_se_r0014_c0007.png, sh_05m_620_5945_se_r0014_c0008.png, sh_05m_620_5945_se_r0014_c0009.png, sh_05m_620_5945_se_r0014_c0010.png, sh_05m_620_5945_se_r0014_c0011.png, sh_05m_620_5945_se_r0014_c0012.png, sh_05m_620_5945_se_r0014_c0013.png, sh_05m_620_5945_se_r0014_c0014.png]
+- nom: tumulus_de_sh_ld648_05m_515_6025_nw_v1
+  splits: [test]
+- nom: tumulus_de_sh_ld648_05m_515_6025_se_v1
+  splits: [test]
+  tuiles: [sh_05m_515_6025_se_r0000_c0014.png, sh_05m_515_6025_se_r0001_c0014.png, sh_05m_515_6025_se_r0002_c0014.png, sh_05m_515_6025_se_r0003_c0014.png, sh_05m_515_6025_se_r0004_c0014.png, sh_05m_515_6025_se_r0005_c0014.png, sh_05m_515_6025_se_r0006_c0014.png, sh_05m_515_6025_se_r0007_c0014.png, sh_05m_515_6025_se_r0008_c0014.png, sh_05m_515_6025_se_r0009_c0014.png, sh_05m_515_6025_se_r0010_c0014.png, sh_05m_515_6025_se_r0011_c0014.png, sh_05m_515_6025_se_r0012_c0014.png, sh_05m_515_6025_se_r0013_c0014.png, sh_05m_515_6025_se_r0014_c0000.png, sh_05m_515_6025_se_r0014_c0001.png, sh_05m_515_6025_se_r0014_c0002.png, sh_05m_515_6025_se_r0014_c0003.png, sh_05m_515_6025_se_r0014_c0004.png, sh_05m_515_6025_se_r0014_c0005.png, sh_05m_515_6025_se_r0014_c0006.png, sh_05m_515_6025_se_r0014_c0007.png, sh_05m_515_6025_se_r0014_c0008.png, sh_05m_515_6025_se_r0014_c0009.png, sh_05m_515_6025_se_r0014_c0010.png, sh_05m_515_6025_se_r0014_c0011.png, sh_05m_515_6025_se_r0014_c0012.png, sh_05m_515_6025_se_r0014_c0013.png, sh_05m_515_6025_se_r0014_c0014.png]

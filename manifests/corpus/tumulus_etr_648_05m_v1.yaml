@@ -1,0 +1,869 @@
+corpus: tumulus_etr_648_05m_v1
+genere_le: '2026-12-05'
+outil: tools/build_corpus.py
+outil_commit: 0a5c8f0
+config_sha1: e78e8c2b6f264029e633917dc923fde447d24fcb
+classes:
+- tumulus
+fusions: {}
+datasets:
+  tumulus_gb_eng_aim_ld648_05m_410_140_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 137
+        annotations:
+          tumulus: 142
+    split_manifest_sha1: fc04694560be12c5dfc3194d2894959945bfba49
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_410_140_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_410_140_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 117
+        annotations:
+          tumulus: 130
+    split_manifest_sha1: 454f5526af0169bae1da73ce706f3d728eb47edc
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_410_140_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_415_145_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 50
+        annotations:
+          tumulus: 45
+    split_manifest_sha1: dacfc7f46d1e866fc594fa47540a70a116673c3c
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_415_145_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_415_145_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 55
+        annotations:
+          tumulus: 55
+    split_manifest_sha1: 0522c9de7ef3f4585e79cc36cd35e619cbc6a685
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_415_145_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_535_105_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 67
+        annotations:
+          tumulus: 116
+    split_manifest_sha1: cfe3db62c99e7c06fbdffa53756839bb0f9af177
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_535_105_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_535_105_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 70
+        annotations:
+          tumulus: 122
+    split_manifest_sha1: 614ea781450e434127e288569f769269d3b11cae
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_535_105_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_405_140_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 23
+        annotations:
+          tumulus: 28
+    split_manifest_sha1: 2fc90f1bed5bcec8d75f50a2be26d9dd673b6cbb
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_405_140_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_405_140_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 27
+        annotations:
+          tumulus: 38
+    split_manifest_sha1: 379a6c0e4e8685c639f0ddc1e1b0b0182ced9c08
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_405_140_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_360_85_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 85
+        annotations:
+          tumulus: 61
+    split_manifest_sha1: 2cbd01047709bbbd07eb42808496c8b279c34af7
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_360_85_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_360_85_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 87
+        annotations:
+          tumulus: 61
+    split_manifest_sha1: ed65c81d752446269628f4c91e78b5a8335fb315
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_360_85_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_365_85_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 93
+        annotations:
+          tumulus: 93
+    split_manifest_sha1: a07ea007b19d8def955760fe2261de8a3b4cec49
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_365_85_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_365_85_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 105
+        annotations:
+          tumulus: 87
+    split_manifest_sha1: 7888902c44d2c15c41cba7399414fc5a266cc50f
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_365_85_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_270_140_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 47
+        annotations:
+          tumulus: 25
+    split_manifest_sha1: 49e08e1bcd7c1edb770f3d3a7d5a689075c66e0d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_270_140_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_270_140_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 35
+        annotations:
+          tumulus: 20
+    split_manifest_sha1: a3ccf3c45accf6e35d1f625cd488ff9b15065d29
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_270_140_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_275_140_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 7
+        annotations:
+          tumulus: 3
+    split_manifest_sha1: 4a1f85d7f4514d99b35b41348438e279563a27ac
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_275_140_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_275_140_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      train:
+        images: 7
+        annotations:
+          tumulus: 3
+    split_manifest_sha1: 125884195bad9111c0dad68bae85b524c63957d3
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_275_140_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_610_5945_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 57
+        annotations:
+          tumulus: 79
+    split_manifest_sha1: aaefc2db93b866016fe453c481cb37d08d8cd720
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_610_5945_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_610_5945_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 70
+        annotations:
+          tumulus: 80
+    split_manifest_sha1: 00e8fbc19f78851df4104547688a7fe89c48dae7
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_610_5945_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_600_5945_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 23
+        annotations:
+          tumulus: 89
+    split_manifest_sha1: b80f362ed53c04821aed8378b4e20f919e94b287
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_600_5945_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_600_5945_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 25
+        annotations:
+          tumulus: 91
+    split_manifest_sha1: af855012b69bf348b9eb95fb09cae05c3a3a591d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_600_5945_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_515_6000_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 45
+        annotations:
+          tumulus: 73
+    split_manifest_sha1: b87dc9d814e0858ed21fa692d298ca21ef248095
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_515_6000_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_515_6000_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 43
+        annotations:
+          tumulus: 65
+    split_manifest_sha1: 3fa33d04ccb76d7e4a354b30dc49a6e15c1cfc3d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_515_6000_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_530_6040_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 13
+        annotations:
+          tumulus: 81
+    split_manifest_sha1: 9d5fad062b23d7c06cf8ff268828147705e0fa36
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_530_6040_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_530_6040_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 13
+        annotations:
+          tumulus: 83
+    split_manifest_sha1: 1da820a613558169df5af0043cfa685d4ec3c36c
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_530_6040_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_545_5995_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 7
+        annotations:
+          tumulus: 14
+    split_manifest_sha1: ab9557849625dc1eecf6306eeef4e17887f07af0
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_545_5995_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_545_5995_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 10
+        annotations:
+          tumulus: 15
+    split_manifest_sha1: 50792cdc81721feec1615e90ed1fac2a11c852a8
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_545_5995_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_605_5945_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 7
+        annotations:
+          tumulus: 60
+    split_manifest_sha1: 30bc54f1d8c3a5b3e3fe3e091f9cca01cdad7ea5
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_605_5945_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_605_5945_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 15
+        annotations:
+          tumulus: 61
+    split_manifest_sha1: 09be31233017e74b1f9b18d09f1ccdd629ebb5c5
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_605_5945_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_605_6015_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 23
+        annotations:
+          tumulus: 78
+    split_manifest_sha1: 66918804381484d36b92e9f7cf94acafdadc365c
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_605_6015_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_605_6015_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 20
+        annotations:
+          tumulus: 48
+    split_manifest_sha1: 86827547e99effb6953385387c3adbb50e1dc77e
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_605_6015_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_510_5980_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 75
+        annotations:
+          tumulus: 59
+    split_manifest_sha1: 21b4ee85ea08fe98da96fa98b61deb0cc1771710
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_510_5980_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_de_sh_ld648_05m_510_5980_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      train:
+        images: 83
+        annotations:
+          tumulus: 57
+    split_manifest_sha1: 1cbb0ae7c52aabbb983ad8e2cb741c05647e8068
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_510_5980_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_530_110_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      valid:
+        images: 223
+        annotations:
+          tumulus: 55
+    split_manifest_sha1: 515a6c5aaf726390f23efcb9a4ee9733f026d59f
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_530_110_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_530_110_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      valid:
+        images: 29
+        annotations:
+          tumulus: 11
+    split_manifest_sha1: 2b8bd045473a22958664bda60cd62efa62128718
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_530_110_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: 29
+  tumulus_gb_eng_aim_ld648_05m_405_165_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      valid:
+        images: 212
+        annotations:
+          tumulus: 40
+    split_manifest_sha1: c798e08dcfb432433c8054921959e4e65401f57d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_405_165_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_405_165_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      valid:
+        images: 29
+        annotations:
+          tumulus: 1
+    split_manifest_sha1: 86ebb9e9d52718daa5358e7e7472627fcbfae4b0
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_405_165_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: 29
+  tumulus_de_sh_ld648_05m_525_5995_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      valid:
+        images: 218
+        annotations:
+          tumulus: 33
+    split_manifest_sha1: 442bd6b0a0f9f48a812d40dbb22916061a40ae02
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_525_5995_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: null
+  tumulus_de_sh_ld648_05m_525_5995_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      valid:
+        images: 29
+        annotations:
+          tumulus: 8
+    split_manifest_sha1: 3e93f48d0c64b64229b27d2eb3ef8776eef4ef9d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_525_5995_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: 29
+  tumulus_de_sh_ld648_05m_620_5945_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      valid:
+        images: 225
+        annotations:
+          tumulus: 51
+    split_manifest_sha1: 9ee9e561fe1eca5df05ff796ce4c0110bd0f2280
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_620_5945_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: null
+  tumulus_de_sh_ld648_05m_620_5945_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      valid:
+        images: 29
+        annotations:
+          tumulus: 3
+    split_manifest_sha1: bd027175b332fa79f6c6e32af450ed72cee88df1
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_620_5945_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - valid
+      tuiles: 29
+  tumulus_gb_eng_aim_ld648_05m_415_140_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      test:
+        images: 220
+        annotations:
+          tumulus: 66
+    split_manifest_sha1: 5cf71ce38a66bfefed55162aed9946a9c2f26684
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_415_140_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_415_140_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      test:
+        images: 29
+        annotations:
+          tumulus: 11
+    split_manifest_sha1: 687b79edb967e8c173bbe9e5f18f4f5021b66e8c
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_415_140_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: 29
+  tumulus_gb_eng_aim_ld648_05m_535_110_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      test:
+        images: 222
+        annotations:
+          tumulus: 65
+    split_manifest_sha1: 654b97eff168e05b4ab4a63fc8ef33b41c854297
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_535_110_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_535_110_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      test:
+        images: 29
+        annotations:
+          tumulus: 10
+    split_manifest_sha1: d943d7a41fe374802a8c429093335716b6e7206a
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_535_110_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: 29
+  tumulus_gb_eng_aim_ld648_05m_355_90_nw_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      test:
+        images: 215
+        annotations:
+          tumulus: 52
+    split_manifest_sha1: c42887bab0c16b21ef8bea7a74b7b056fbc786e2
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_355_90_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_gb_eng_aim_ld648_05m_355_90_se_v1:
+    zone: angleterre/gb_eng_aim_historic_england
+    splits:
+      test:
+        images: 29
+        annotations:
+          tumulus: 10
+    split_manifest_sha1: 1171b615b88c705650b84aab65667960b1d50a59
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_gb_eng_aim_ld648_05m_355_90_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: 29
+  tumulus_de_sh_ld648_05m_565_5980_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      test:
+        images: 221
+        annotations:
+          tumulus: 96
+    split_manifest_sha1: 6bec9b4e6f9d3b3914bb84b56d359313304b0c49
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_565_5980_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_de_sh_ld648_05m_565_5980_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      test:
+        images: 29
+        annotations: {}
+    split_manifest_sha1: 4b19eff8c7c8804af68162e1536c90704457aab8
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_565_5980_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: 29
+  tumulus_de_sh_ld648_05m_605_5995_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      test:
+        images: 225
+        annotations:
+          tumulus: 60
+    split_manifest_sha1: da577598a2acddf98748f30d9e343b5d9418b549
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_605_5995_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_de_sh_ld648_05m_605_5995_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      test:
+        images: 29
+        annotations: {}
+    split_manifest_sha1: 91f1239d24a3d062f29ee228232f455334cfb99a
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_605_5995_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: 29
+  tumulus_de_sh_ld648_05m_515_6025_nw_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      test:
+        images: 224
+        annotations:
+          tumulus: 52
+    split_manifest_sha1: ea273247c3bfd9b7ba97f11bc42854ba9d33105c
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_515_6025_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_de_sh_ld648_05m_515_6025_se_v1:
+    zone: allemagne/de_sh_denkmalliste
+    splits:
+      test:
+        images: 29
+        annotations:
+          tumulus: 27
+    split_manifest_sha1: cce037bd63daec3309d2abb2dec001c5b88d2e70
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_05m_515_6025_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-05'
+    restriction:
+      splits:
+      - test
+      tuiles: 29
+splits:
+  train:
+    images: 1541
+    coco_sha1: ff6f35a3ea4b91be2b8692f59e81b58dc22a6024
+    annotations:
+      tumulus: 2062
+  valid:
+    images: 994
+    coco_sha1: d53d349ec4bc311e424314f50b66f5268efee526
+    annotations:
+      tumulus: 202
+  test:
+    images: 1501
+    coco_sha1: 94efbb45793276b64ad71b31744a8bc173a4d18b
+    annotations:
+      tumulus: 449
+gsd_m: 0.5
+rvt: LD
+notes:
+- 'ATTENTION: 0,5 m obtenu par agrandissement x2 (INTER_LINEAR) du LD natif 1 m —
+  mêmes carrés, mêmes splits, mêmes objets que tumulus_etr_648_1m_v1 ; seul le cadrage
+  change (tuiles de 324 m)'
+- 'DÉCISION 2026-12-05: tumulus circulaires seuls (longs exclus, tuiles écartées)
+  ; split par carré entier ; deux grilles par carré en train (un même objet peut y
+  figurer deux fois, dans deux cadrages)'
+- 'ATTENTION: revue_auto_annotations Angleterre = 27 objets > 60 m (disc/bell barrows
+  de Stonehenge 410_140, 415_140, 415_145, 365_85 — validés à la revue, max 111 m)
+  ; Schleswig-Holstein RAS'
+- 'ATTENTION: exhaustivité de la revue dans les carrés non confirmée (négatifs possiblement
+  porteurs de tumulus non inventoriés) : la précision mesurée est un plancher'
