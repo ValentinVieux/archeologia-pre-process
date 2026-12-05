@@ -251,8 +251,11 @@ SEUIL_AIRE_PX = 2.0   # un morceau clippé plus petit est un artefact de bord de
 SEUIL_DIM_PX = 0.5    # idem pour un ruban plus fin qu'un demi-pixel (buffer affleurant)
 
 
-def annotations_tuile(polys_par_classe, bounds, tuile_px):
-    """Clip des polygones à la tuile -> annotations {classe, segmentation, bbox_px, aire_px}."""
+def annotations_tuile(polys_par_classe, bounds, tuile_px, min_part=None):
+    """Clip des polygones à la tuile -> annotations {classe, segmentation, bbox_px, aire_px}.
+
+    min_part : un objet dont moins de cette part de la surface tombe dans la tuile n'y est pas
+    annoté (bout de butte coupé par le bord : étiquette sans forme lisible)."""
     tuile_geo = boite(*bounds)
     sx = tuile_px / (bounds[2] - bounds[0])
     sy = tuile_px / (bounds[3] - bounds[1])
@@ -262,6 +265,8 @@ def annotations_tuile(polys_par_classe, bounds, tuile_px):
             if not p.intersects(tuile_geo):
                 continue
             clip = p.intersection(tuile_geo)
+            if min_part and clip.area < min_part * p.area:
+                continue
             morceaux = ([clip] if clip.geom_type == "Polygon"
                         else [g for g in getattr(clip, "geoms", ())
                               if g.geom_type == "Polygon"])
@@ -325,7 +330,11 @@ CHAMPS_REQUIS = ("dataset", "zone", "raster", "gpkg", "couches", "tuile_px",
                  "bloc_m", "split")
 DEFAUTS = {"negatifs_pct": 10, "min_couverture_valide": 0.5,
            "min_visibilite_annotation": 0.5, "assign_crs": None,
-           "nodata_supplementaire": None}
+           "nodata_supplementaire": None,
+           # options du 2026-12-05 (zones revues par carrés, chantier tumulus) — inactives par défaut :
+           "split_impose": None,     # train|valid|test : TOUT le dataset dans un split (carré entier tenu à l'écart)
+           "min_part_objet": None,   # 0-1 : morceau d'objet coupé par la tuile écarté sous cette part de l'objet
+           "prefixe_tuiles": None}   # préfixe des noms de tuiles (défaut : id de zone) — plusieurs datasets d'une zone
 
 
 def charger_config(chemin):
@@ -346,12 +355,21 @@ def charger_config(chemin):
         if "<" in str(cfg[cle]):
             sys.exit(f"config invalide : {cle} = {cfg[cle]} — placeholder "
                      "<copie locale> à remplacer par le chemin local réel")
+    if cfg["split_impose"] is not None and cfg["split_impose"] not in ORDRE_SPLITS:
+        sys.exit(f"config invalide : split_impose = {cfg['split_impose']} (train, valid ou test)")
+    if cfg["min_part_objet"] is not None and not 0 < cfg["min_part_objet"] <= 1:
+        sys.exit("config invalide : min_part_objet doit être dans ]0 ; 1]")
     for nom, spec in cfg["couches"].items():
+        if isinstance(spec, dict) and spec.get("ecarter_tuile"):
+            # couche d'exclusion : toute tuile qui la touche est ÉCARTÉE (positive comme négative) —
+            # un objet non entraîné laissé dans une tuile positive y serait appris comme du fond
+            spec["ignorer"] = True
         if not isinstance(spec, dict) or ("classe" not in spec
                                           and not spec.get("ignorer")):
             sys.exit(f"config invalide : couche {nom} sans champ 'classe' ni 'ignorer'")
         spec.setdefault("buffer_m", None)
         spec.setdefault("ignorer", False)
+        spec.setdefault("ecarter_tuile", False)
     return cfg
 
 
@@ -417,7 +435,7 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
         # Une couche `ignorer` (classe non entraînée, ex. rempart) ne produit aucune
         # annotation mais ses emprises interdisent la tuile aux négatifs : exporter
         # comme « fond » une structure visible apprendrait au modèle à l'ignorer.
-        polys, classes_polys, polys_ignores = [], [], []
+        polys, classes_polys, polys_ignores, polys_exclus = [], [], [], []
         classes_ordre = []
         for nom_couche, spec in cfg["couches"].items():
             gdf = gpd.read_file(cfg["gpkg"], layer=nom_couche)
@@ -426,6 +444,8 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
             prepares = preparer_entites(gdf, spec["buffer_m"])
             if spec["ignorer"]:
                 polys_ignores.extend(prepares)
+                if spec["ecarter_tuile"]:
+                    polys_exclus.extend(prepares)
                 continue
             polys.extend(prepares)
             classes_polys.extend([spec["classe"]] * len(prepares))
@@ -433,6 +453,8 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
                 classes_ordre.append(spec["classe"])
         index_spatial = STRtree(polys) if polys else None
         index_ignores = STRtree(polys_ignores) if polys_ignores else None
+        index_exclus = STRtree(polys_exclus) if polys_exclus else None
+        n_exclues = 0
 
         # --- passe 1 : validité + annotations par tuile (sans garder les pixels)
         tuiles = grille_tuiles(src.transform, src.width, src.height, tuile_px)
@@ -445,6 +467,10 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
                 continue
             annos, entites_presentes = [], False
             boite_t = boite(*t["bounds"])
+            if index_exclus is not None and any(polys_exclus[i].intersects(boite_t)
+                                                for i in index_exclus.query(boite_t)):
+                n_exclues += 1
+                continue
             if index_spatial is not None:
                 candidats = index_spatial.query(boite_t)
                 # présence = intersection GÉOMÉTRIQUE brute, PAS les annotations
@@ -458,7 +484,8 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
                     par_classe.setdefault(classes_polys[i], []).append(polys[i])
                 # l'ordre des classes suit la config (déterminisme du COCO)
                 par_classe = {c: par_classe[c] for c in classes_ordre if c in par_classe}
-                annos = [a for a in annotations_tuile(par_classe, t["bounds"], tuile_px)
+                annos = [a for a in annotations_tuile(par_classe, t["bounds"], tuile_px,
+                                                      cfg["min_part_objet"])
                          if _visibilite_bbox(a["bbox_px"], masque, tuile_px)
                          >= cfg["min_visibilite_annotation"]]
             if not entites_presentes and index_ignores is not None:
@@ -478,7 +505,10 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
             if cpt:  # bloc annoté : équilibrer aussi le volume de tuiles, pas
                 cpt["__tuiles__"] = tuiles_par_bloc[b]  # seulement les annotations
         affectation = affecter_splits(annos_par_bloc, cfg["split"], seed)
-        if split_depuis:
+        if cfg["split_impose"]:
+            # TOUS les blocs, annotés ou non : un carré tenu à l'écart garde ses tuiles vides (négatifs)
+            affectation = {t["bloc"]: cfg["split_impose"] for t in gardees}
+        elif split_depuis:
             affectation = imposer_split(affectation, split_depuis)
 
         annotees = [t for t in gardees if t["annos"] and t["bloc"] in affectation]
@@ -494,7 +524,7 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
         selection = sorted(annotees + negatives, key=lambda t: (t["row"], t["col"]))
         for t in selection:
             t["split"] = affectation[t["bloc"]]
-            t["nom"] = f"{zone_id}_r{t['row']:04d}_c{t['col']:04d}.png"
+            t["nom"] = f"{cfg['prefixe_tuiles'] or zone_id}_r{t['row']:04d}_c{t['col']:04d}.png"
 
         # --- passe 2 : écriture des images + COCO par split, avec dédup de contenu.
         # La plateforme Roboflow déduplique par CONTENU : deux tuiles aux pixels
@@ -581,14 +611,15 @@ def run_slicing(cfg, out_dir, seed=42, split_depuis=None):
 
     par_split = {s: sum(1 for t in selection if t["split"] == s) for s in ORDRE_SPLITS}
     for s in ORDRE_SPLITS:
-        if par_split[s] == 0:
+        if par_split[s] == 0 and not cfg["split_impose"]:
             print(f"AVERTISSEMENT : le split {s} est VIDE (trop peu de blocs annotés "
                   "pour la taille de bloc demandée) — dataset inutilisable tel quel "
                   "pour l'évaluation ; réduire bloc_m ou revoir la zone.")
     stats = {"tuiles": len(selection),
              "annotees": sum(1 for t in selection if t["annos"]),
              "negatives": sum(1 for t in selection if not t["annos"]),
-             "ecartees_nodata": len(tuiles) - len(gardees),
+             "ecartees_nodata": len(tuiles) - len(gardees) - n_exclues,
+             "ecartees_exclusion": n_exclues,
              "vides_non_retenues": len(vivier_neg) - len(negatives),
              "doublons_contenu_ecartes": doublons_negatifs,
              "collisions_contenu_annotees": collisions_annotees,
@@ -686,6 +717,7 @@ def main():
             for s in ("train", "valid", "test"))
         print(f"  {classe:20s} {parts}")
     print(f"écartées : {stats['ecartees_nodata']} sous couverture valide, "
+          f"{stats['ecartees_exclusion']} par couche d'exclusion, "
           f"{stats['vides_non_retenues']} vides non retenues")
     print(f"contrôle visuel : {out_dir / 'controle_blocs.html'}")
     print(f"Sorties : {out_dir}")

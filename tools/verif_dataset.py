@@ -76,7 +76,10 @@ def main():
         for iid, nom in par_nom.items():
             assert n_par_img.get(iid, 0) == manif_n[nom], f"n_annotations {nom}"
         for classe in classes:
-            assert comptes.get(classe, 0) > 0, f"classe {classe} absente de {s}"
+            if cfg.get("split_impose") in (None, s):  # carré entier imposé à un split : les autres sont vides
+                assert comptes.get(classe, 0) > 0, f"classe {classe} absente de {s}"
+        if cfg.get("split_impose") and s != cfg["split_impose"]:
+            assert not disque[s], f"split_impose={cfg['split_impose']} mais {s} contient des tuiles"
 
     entites = []
     for couche, spec in cfg["couches"].items():
@@ -86,6 +89,32 @@ def main():
     negs = [t for t in tuiles if t["n_annotations"] == 0]
     touches = [t["nom"] for t in negs if boite(*t["bounds"]).intersects(union)]
     assert not touches, f"négatif(s) impurs : {touches[:5]}"
+
+    # couches d'exclusion (ecarter_tuile) : aucune tuile exportée ne doit les toucher
+    exclus = []
+    for couche, spec in cfg["couches"].items():
+        if spec.get("ecarter_tuile"):
+            exclus += preparer_entites(gpd.read_file(gpkg, layer=couche), spec.get("buffer_m"))
+    if exclus:
+        u_ex = gpd.GeoSeries(exclus).union_all()
+        fautes = [t["nom"] for t in tuiles if boite(*t["bounds"]).intersects(u_ex)]
+        assert not fautes, f"tuile(s) touchant une couche d'exclusion : {fautes[:5]}"
+    # min_part_objet : recompte indépendant des objets annotés par tuile (objets d'un seul tenant)
+    if cfg.get("min_part_objet"):
+        objets = []
+        for couche, spec in cfg["couches"].items():
+            if not spec.get("ignorer"):
+                objets += preparer_entites(gpd.read_file(gpkg, layer=couche), spec.get("buffer_m"))
+        arbre = gpd.GeoSeries(objets).sindex
+        px2 = (cfg["tuile_px"] / (tuiles[0]["bounds"][2] - tuiles[0]["bounds"][0])) ** 2 if tuiles else 1
+        for t in tuiles:
+            b = boite(*t["bounds"])
+            attendu = 0
+            for i in arbre.query(b, predicate="intersects"):
+                a = objets[i].intersection(b).area
+                if a >= cfg["min_part_objet"] * objets[i].area and a * px2 >= 2.0:
+                    attendu += 1
+            assert attendu == t["n_annotations"],                 f"min_part_objet : {t['nom']} porte {t['n_annotations']} annotations, {attendu} attendues"
 
     n = {s: len(disque[s]) for s in ORDRE_SPLITS}
     tot = sum(n.values())

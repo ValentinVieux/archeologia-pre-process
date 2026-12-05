@@ -1,0 +1,129 @@
+dataset: tumulus_de_sh_ld648_1m_545_5995_se_v1
+zone: allemagne/de_sh_denkmalliste
+seed: 42
+split_depuis: null
+genere_le: '2026-12-05'
+config:
+  assign_crs: null
+  bloc_m: 2000
+  couches:
+    tumulus:
+      classe: tumulus
+      buffer_m: null
+      ignorer: false
+      ecarter_tuile: false
+    tumulus_long:
+      ecarter_tuile: true
+      ignorer: true
+      buffer_m: null
+    rejetees_relief:
+      ignorer: true
+      buffer_m: null
+      ecarter_tuile: false
+  dataset: tumulus_de_sh_ld648_1m_545_5995_se_v1
+  gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+  min_couverture_valide: 0.5
+  min_part_objet: 0.4
+  min_visibilite_annotation: 0.5
+  negatifs_pct: 150
+  nodata_supplementaire: null
+  prefixe_tuiles: sh_1m_545_5995_se
+  raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_1m_545_5995_se_v1.tif
+  split:
+    train: 70
+    valid: 20
+    test: 10
+  split_impose: train
+  tuile_px: 648
+  zone: allemagne/de_sh_denkmalliste
+grille:
+  origine:
+  - 545464.0
+  - 5999536.0
+  gsd_m_px:
+  - 1.0
+  - 1.0
+  tuile_px: 648
+  crs: EPSG:25832
+comptes:
+  train:
+    tumulus: 3
+  valid: {}
+  test: {}
+hashes_sha1:
+  train: 34624d69b845f9457a5c9383f86cf236129fe5b3
+  valid: da39a3ee5e6b4b0d3255bfef95601890afd80709
+  test: da39a3ee5e6b4b0d3255bfef95601890afd80709
+tuiles:
+- nom: sh_1m_545_5995_se_r0000_c0001.png
+  row: 0
+  col: 1
+  bloc:
+  - 273
+  - 2999
+  split: train
+  bounds:
+  - 546112.0
+  - 5998888.0
+  - 546760.0
+  - 5999536.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_545_5995_se_r0001_c0000.png
+  row: 1
+  col: 0
+  bloc:
+  - 272
+  - 2999
+  split: train
+  bounds:
+  - 545464.0
+  - 5998240.0
+  - 546112.0
+  - 5998888.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_545_5995_se_r0003_c0002.png
+  row: 3
+  col: 2
+  bloc:
+  - 273
+  - 2998
+  split: train
+  bounds:
+  - 546760.0
+  - 5996944.0
+  - 547408.0
+  - 5997592.0
+  n_annotations: 2
+  classes:
+  - tumulus
+- nom: sh_1m_545_5995_se_r0004_c0002.png
+  row: 4
+  col: 2
+  bloc:
+  - 273
+  - 2998
+  split: train
+  bounds:
+  - 546760.0
+  - 5996296.0
+  - 547408.0
+  - 5996944.0
+  n_annotations: 1
+  classes:
+  - tumulus
+- nom: sh_1m_545_5995_se_r0006_c0000.png
+  row: 6
+  col: 0
+  bloc:
+  - 272
+  - 2997
+  split: train
+  bounds:
+  - 545464.0
+  - 5995000.0
+  - 546112.0
+  - 5995648.0
+  n_annotations: 0
+  classes: []

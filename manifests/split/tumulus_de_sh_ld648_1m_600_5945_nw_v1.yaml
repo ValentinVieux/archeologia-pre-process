@@ -1,0 +1,273 @@
+dataset: tumulus_de_sh_ld648_1m_600_5945_nw_v1
+zone: allemagne/de_sh_denkmalliste
+seed: 42
+split_depuis: null
+genere_le: '2026-12-05'
+config:
+  assign_crs: null
+  bloc_m: 2000
+  couches:
+    tumulus:
+      classe: tumulus
+      buffer_m: null
+      ignorer: false
+      ecarter_tuile: false
+    tumulus_long:
+      ecarter_tuile: true
+      ignorer: true
+      buffer_m: null
+    rejetees_relief:
+      ignorer: true
+      buffer_m: null
+      ecarter_tuile: false
+  dataset: tumulus_de_sh_ld648_1m_600_5945_nw_v1
+  gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+  min_couverture_valide: 0.5
+  min_part_objet: 0.4
+  min_visibilite_annotation: 0.5
+  negatifs_pct: 150
+  nodata_supplementaire: null
+  prefixe_tuiles: sh_1m_600_5945_nw
+  raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_1m_600_5945_nw_v1.tif
+  split:
+    train: 70
+    valid: 20
+    test: 10
+  split_impose: train
+  tuile_px: 648
+  zone: allemagne/de_sh_denkmalliste
+grille:
+  origine:
+  - 600000.0
+  - 5950000.0
+  gsd_m_px:
+  - 1.0
+  - 1.0
+  tuile_px: 648
+  crs: EPSG:25832
+comptes:
+  train:
+    tumulus: 89
+  valid: {}
+  test: {}
+hashes_sha1:
+  train: fbe9373c2cbd6e0aae189a39c18bd9414197d9a9
+  valid: da39a3ee5e6b4b0d3255bfef95601890afd80709
+  test: da39a3ee5e6b4b0d3255bfef95601890afd80709
+tuiles:
+- nom: sh_1m_600_5945_nw_r0000_c0001.png
+  row: 0
+  col: 1
+  bloc:
+  - 300
+  - 2974
+  split: train
+  bounds:
+  - 600648.0
+  - 5949352.0
+  - 601296.0
+  - 5950000.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0000_c0006.png
+  row: 0
+  col: 6
+  bloc:
+  - 302
+  - 2974
+  split: train
+  bounds:
+  - 603888.0
+  - 5949352.0
+  - 604536.0
+  - 5950000.0
+  n_annotations: 4
+  classes:
+  - tumulus
+- nom: sh_1m_600_5945_nw_r0001_c0000.png
+  row: 1
+  col: 0
+  bloc:
+  - 300
+  - 2974
+  split: train
+  bounds:
+  - 600000.0
+  - 5948704.0
+  - 600648.0
+  - 5949352.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0001_c0001.png
+  row: 1
+  col: 1
+  bloc:
+  - 300
+  - 2974
+  split: train
+  bounds:
+  - 600648.0
+  - 5948704.0
+  - 601296.0
+  - 5949352.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0001_c0002.png
+  row: 1
+  col: 2
+  bloc:
+  - 300
+  - 2974
+  split: train
+  bounds:
+  - 601296.0
+  - 5948704.0
+  - 601944.0
+  - 5949352.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0002_c0001.png
+  row: 2
+  col: 1
+  bloc:
+  - 300
+  - 2974
+  split: train
+  bounds:
+  - 600648.0
+  - 5948056.0
+  - 601296.0
+  - 5948704.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0002_c0002.png
+  row: 2
+  col: 2
+  bloc:
+  - 300
+  - 2974
+  split: train
+  bounds:
+  - 601296.0
+  - 5948056.0
+  - 601944.0
+  - 5948704.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0002_c0004.png
+  row: 2
+  col: 4
+  bloc:
+  - 301
+  - 2974
+  split: train
+  bounds:
+  - 602592.0
+  - 5948056.0
+  - 603240.0
+  - 5948704.0
+  n_annotations: 2
+  classes:
+  - tumulus
+- nom: sh_1m_600_5945_nw_r0002_c0005.png
+  row: 2
+  col: 5
+  bloc:
+  - 301
+  - 2974
+  split: train
+  bounds:
+  - 603240.0
+  - 5948056.0
+  - 603888.0
+  - 5948704.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0003_c0003.png
+  row: 3
+  col: 3
+  bloc:
+  - 301
+  - 2973
+  split: train
+  bounds:
+  - 601944.0
+  - 5947408.0
+  - 602592.0
+  - 5948056.0
+  n_annotations: 78
+  classes:
+  - tumulus
+- nom: sh_1m_600_5945_nw_r0003_c0004.png
+  row: 3
+  col: 4
+  bloc:
+  - 301
+  - 2973
+  split: train
+  bounds:
+  - 602592.0
+  - 5947408.0
+  - 603240.0
+  - 5948056.0
+  n_annotations: 3
+  classes:
+  - tumulus
+- nom: sh_1m_600_5945_nw_r0005_c0000.png
+  row: 5
+  col: 0
+  bloc:
+  - 300
+  - 2973
+  split: train
+  bounds:
+  - 600000.0
+  - 5946112.0
+  - 600648.0
+  - 5946760.0
+  n_annotations: 1
+  classes:
+  - tumulus
+- nom: sh_1m_600_5945_nw_r0005_c0004.png
+  row: 5
+  col: 4
+  bloc:
+  - 301
+  - 2973
+  split: train
+  bounds:
+  - 602592.0
+  - 5946112.0
+  - 603240.0
+  - 5946760.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0006_c0003.png
+  row: 6
+  col: 3
+  bloc:
+  - 301
+  - 2972
+  split: train
+  bounds:
+  - 601944.0
+  - 5945464.0
+  - 602592.0
+  - 5946112.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_600_5945_nw_r0006_c0004.png
+  row: 6
+  col: 4
+  bloc:
+  - 301
+  - 2972
+  split: train
+  bounds:
+  - 602592.0
+  - 5945464.0
+  - 603240.0
+  - 5946112.0
+  n_annotations: 1
+  classes:
+  - tumulus

@@ -1,0 +1,28 @@
+# Série tumulus 1re génération — angleterre/gb_eng_aim_historic_england, LD 1 m AGRANDI x2 en INTER_LINEAR comme le plugin (bras de comparaison). Outil : tools/slice_carres.py (un dataset par carré revu et par grille).
+# Stratégie : D:/brouillons/tumulus_648_v2/analyse_entrainement/analyse_entrainement_tumulus.html (décision utilisateur 2026-12-05).
+# Indice : LD 5-10 m 8 bits, chaîne du plugin (generer_ld) sur EA LIDAR Composite DTM 1 m (EPSG:27700, OGL v3), carrés de 5 km + halo 200 m.
+serie: tumulus_gb_eng_aim_ld648_05m_v1
+zone: angleterre/gb_eng_aim_historic_england
+prefixe: en_05m
+gpkg: D:/brouillons/tumulus_648_v2/entites/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg  # = Drive zones/angleterre/gb_eng_aim_historic_england/training/vecteurs/gb_eng_aim_historic_england_tumulus_entites_bng_v1.gpkg
+couche_carres: carres_revus
+ld: D:/brouillons/tumulus_648_v2/aim_essai/ld_{carre}.tif  # = Drive zones/angleterre/gb_eng_aim_historic_england/raw/MNT/tumulus_carres/ld_<carre>.tif
+rasters_out: D:/brouillons/tumulus_648_v2/decoupe/rasters  # régénérables (rognage + agrandissement de `ld`)
+gsd_m: 0.5
+grilles: [nw, se]
+tuile_px: 648
+min_part_objet: 0.4  # bout d'objet coupé par la tuile, < 40 % de l'objet : pas d'annotation
+couches:
+  tumulus:
+    classe: tumulus
+  tumulus_long:
+    ecarter_tuile: true  # 1er entraînement = tumulus circulaires seuls : toute tuile portant un long est écartée
+  rejetees_relief:
+    ignorer: true  # propositions rejetées à la revue mais à relief : jamais un exemple négatif
+splits:  # carrés ENTIERS tenus à l'écart (éval gelée, jamais re-tirée) ; les autres = train
+  test: ["415_140", "535_110", "355_90"]
+  valid: ["405_165", "530_110"]
+negatifs_pct:
+  train: 150
+  valid: 100000  # toutes les tuiles : fausses alertes par km² mesurables
+  test: 100000

@@ -1,0 +1,100 @@
+dataset: tumulus_de_sh_ld648_1m_605_5945_nw_v1
+zone: allemagne/de_sh_denkmalliste
+seed: 42
+split_depuis: null
+genere_le: '2026-12-05'
+config:
+  assign_crs: null
+  bloc_m: 2000
+  couches:
+    tumulus:
+      classe: tumulus
+      buffer_m: null
+      ignorer: false
+      ecarter_tuile: false
+    tumulus_long:
+      ecarter_tuile: true
+      ignorer: true
+      buffer_m: null
+    rejetees_relief:
+      ignorer: true
+      buffer_m: null
+      ecarter_tuile: false
+  dataset: tumulus_de_sh_ld648_1m_605_5945_nw_v1
+  gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+  min_couverture_valide: 0.5
+  min_part_objet: 0.4
+  min_visibilite_annotation: 0.5
+  negatifs_pct: 150
+  nodata_supplementaire: null
+  prefixe_tuiles: sh_1m_605_5945_nw
+  raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_de_sh_ld648_1m_605_5945_nw_v1.tif
+  split:
+    train: 70
+    valid: 20
+    test: 10
+  split_impose: train
+  tuile_px: 648
+  zone: allemagne/de_sh_denkmalliste
+grille:
+  origine:
+  - 605000.0
+  - 5950000.0
+  gsd_m_px:
+  - 1.0
+  - 1.0
+  tuile_px: 648
+  crs: EPSG:25832
+comptes:
+  train:
+    tumulus: 17
+  valid: {}
+  test: {}
+hashes_sha1:
+  train: dd2e71c1f2a6928b48bcd78277f55888754d00f9
+  valid: da39a3ee5e6b4b0d3255bfef95601890afd80709
+  test: da39a3ee5e6b4b0d3255bfef95601890afd80709
+tuiles:
+- nom: sh_1m_605_5945_nw_r0001_c0001.png
+  row: 1
+  col: 1
+  bloc:
+  - 302
+  - 2974
+  split: train
+  bounds:
+  - 605648.0
+  - 5948704.0
+  - 606296.0
+  - 5949352.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_605_5945_nw_r0005_c0006.png
+  row: 5
+  col: 6
+  bloc:
+  - 304
+  - 2973
+  split: train
+  bounds:
+  - 608888.0
+  - 5946112.0
+  - 609536.0
+  - 5946760.0
+  n_annotations: 0
+  classes: []
+- nom: sh_1m_605_5945_nw_r0006_c0006.png
+  row: 6
+  col: 6
+  bloc:
+  - 304
+  - 2972
+  split: train
+  bounds:
+  - 608888.0
+  - 5945464.0
+  - 609536.0
+  - 5946112.0
+  n_annotations: 17
+  classes:
+  - tumulus

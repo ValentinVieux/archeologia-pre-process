@@ -1,0 +1,28 @@
+# Série tumulus 1re génération — allemagne/de_sh_denkmalliste, LD 1 m AGRANDI x2 en INTER_LINEAR comme le plugin (bras de comparaison). Outil : tools/slice_carres.py (un dataset par carré revu et par grille).
+# Stratégie : D:/brouillons/tumulus_648_v2/analyse_entrainement/analyse_entrainement_tumulus.html (décision utilisateur 2026-12-05).
+# Indice : LD 5-10 m 8 bits, chaîne du plugin (generer_ld) sur DGM1 Schleswig-Holstein 1 m (EPSG:25832, CC BY 4.0), carrés de 5 km + halo 200 m.
+serie: tumulus_de_sh_ld648_05m_v1
+zone: allemagne/de_sh_denkmalliste
+prefixe: sh_05m
+gpkg: D:/brouillons/tumulus_648_v2/entites/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg  # = Drive zones/allemagne/de_sh_denkmalliste/training/vecteurs/de_sh_denkmalliste_tumulus_entites_utm32_v1.gpkg
+couche_carres: carres_revus
+ld: D:/brouillons/tumulus_648_v2/sh_essai/ld_{carre}.tif  # = Drive zones/allemagne/de_sh_denkmalliste/raw/MNT/tumulus_carres/ld_<carre>.tif
+rasters_out: D:/brouillons/tumulus_648_v2/decoupe/rasters  # régénérables (rognage + agrandissement de `ld`)
+gsd_m: 0.5
+grilles: [nw, se]
+tuile_px: 648
+min_part_objet: 0.4  # bout d'objet coupé par la tuile, < 40 % de l'objet : pas d'annotation
+couches:
+  tumulus:
+    classe: tumulus
+  tumulus_long:
+    ecarter_tuile: true  # 1er entraînement = tumulus circulaires seuls : toute tuile portant un long est écartée
+  rejetees_relief:
+    ignorer: true  # propositions rejetées à la revue mais à relief : jamais un exemple négatif
+splits:  # carrés ENTIERS tenus à l'écart (éval gelée, jamais re-tirée) ; les autres = train
+  test: ["565_5980", "605_5995", "515_6025"]
+  valid: ["525_5995", "620_5945"]
+negatifs_pct:
+  train: 150
+  valid: 100000  # toutes les tuiles : fausses alertes par km² mesurables
+  test: 100000
