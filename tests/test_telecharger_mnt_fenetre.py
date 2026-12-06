@@ -69,10 +69,10 @@ def test_osgb() -> None:
 
 
 def test_compte_exige() -> None:
-    sauve = {k: os.environ.pop(k, None) for k in ("DATAFORSYNINGEN_TOKEN", "LANTMATERIET_USER",
+    sauve = {k: os.environ.pop(k, None) for k in ("DATAFORDELER_APIKEY", "LANTMATERIET_USER",
                                                    "LANTMATERIET_PASSWORD")}
     try:
-        assert "dataforsyningen.dk" in refuse(t.telecharger, "dk", (526000, 6179000, 526500, 6179500),
+        assert "datafordeler.dk" in refuse(t.telecharger, "dk", (526000, 6179000, 526500, 6179500),
                                               25832, "x.tif")
         assert "Geotorget" in refuse(t.telecharger, "se", (590500, 6611000, 591000, 6611500), 3006, "x.tif")
     finally:

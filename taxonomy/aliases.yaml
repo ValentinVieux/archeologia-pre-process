@@ -1047,6 +1047,56 @@ aliases:
   - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie warft', decided: '2026-12-03', entity_id: tertre_habitat, raw: Wehle | Deich | Späthing, source_dataset: de_sh_denkmalliste}
   - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie enceinte', decided: '2026-12-03', entity_id: enceinte, raw: befestigter Herrensitz  | Burg, source_dataset: de_sh_denkmalliste}
   - {context: 'objektbezeichnung (libellé combiné), 1 occurrences, groupe galerie motte', decided: '2026-12-03', entity_id: motte, raw: befestigter Herrensitz  | Turmhügelburg, source_dataset: de_sh_denkmalliste}
+  # dk_fund_og_fortidsminder — audit 2026-12-06 (galerie audits/dk_fund_og_fortidsminder/galerie_groupe, décisions exportées) : un alias par anlaegstype jugé
+  - {context: 'anlaegstype, 24511 polygones protégés, groupe galerie tumulus_rundhoej — PROTÉGÉS seulement (wfs_*_fredet : cercles, bosse 40/40, hauteur médiane 1,49 m) ; les 66 825 non protégés sont arasés (bosse 22 % contre 12 % au hasard) : à écarter à la vectorisation', decided: '2026-12-06', entity_id: tumulus, raw: Rundhøj, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 1647 polygones protégés, groupe galerie tertre_long_langhoej — tertre funéraire allongé ; non protégés (1 881 points) ignorés ; hors entraînement tumulus rond', decided: '2026-12-06', entity_id: tertre_megalithique_allonge, raw: Langhøj, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 170 polygones protégés, groupe galerie voie', decided: '2026-12-06', entity_id: chemin_creux, raw: Hulvej, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 929 polygones protégés, groupe galerie cairn_roese — cairn funéraire ; certaines entités sont des regroupements (remarque utilisateur) : à redécouper à la vectorisation', decided: '2026-12-06', entity_id: tumulus, raw: Gravrøse, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 32 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Hus (evt. med stald), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 23 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: 'Bosættelse, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 616 polygones protégés, groupe galerie voldsted — château à butte et fossés (proposition motte | enceinte)', decided: '2026-12-06', entity_id: motte, raw: Borg/Voldsted, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 600 polygones protégés, groupe galerie saltudvinding — buttes de saunage (extraction du sel) ; nature à confirmer (remarque utilisateur)', decided: '2026-12-06', entity_id: butte, raw: Saltudvinding, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 20 polygones protégés, groupe galerie parcellaire — À REVOIR ABSOLUMENT (remarque utilisateur) : tracés étonnants par rapport à nos parcellaires', decided: '2026-12-06', entity_id: parcellaire, raw: Marksystem, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 45 polygones protégés, groupe galerie voie', decided: '2026-12-06', entity_id: voie, raw: Vej, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 296 polygones protégés, groupe galerie fortification', decided: '2026-12-06', entity_id: fortification, raw: Skanse, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 171 polygones protégés, groupe galerie stensaetning', decided: '2026-12-06', entity_id: megalithe, raw: Stensætning, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 215 polygones protégés, groupe galerie tuegrav — petite tombe sous tertre bas (hauteur médiane 0,45 m)', decided: '2026-12-06', entity_id: tumulus, raw: Tuegrav, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 48 polygones protégés, groupe galerie megalithe', decided: '2026-12-06', entity_id: megalithe, raw: Stenkiste, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 36 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Kirke, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 160 polygones protégés, groupe galerie megalithe', decided: '2026-12-06', entity_id: megalithe, raw: Dysse eller jættestue, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 172 polygones protégés, groupe galerie fortification', decided: '2026-12-06', entity_id: fortification, raw: Befæstning, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 22 polygones protégés, groupe galerie megalithe', decided: '2026-12-06', entity_id: megalithe, raw: Stenbygget grav, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 25 polygones protégés, groupe galerie voie', decided: '2026-12-06', entity_id: voie, raw: Hjulspor, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 15 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Bygning, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 102 polygones protégés, groupe galerie voie', decided: '2026-12-06', entity_id: voie, raw: Vejkiste, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 94 polygones protégés, groupe galerie dyrefold', decided: '2026-12-06', entity_id: enclos, raw: Dyrefold, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 97 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Mølledæmning, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 83 polygones protégés, groupe galerie parcellaire — À REVOIR ABSOLUMENT (remarque utilisateur) : tracés étonnants par rapport à nos parcellaires', decided: '2026-12-06', entity_id: parcellaire, raw: Markrøse, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 88 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dæmning (uspecificeret), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 82 polygones protégés, groupe galerie fortification', decided: '2026-12-06', entity_id: fortification, raw: Fæstningsanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 42 polygones protégés, groupe galerie cairn_roese — cairn funéraire ; certaines entités sont des regroupements (remarque utilisateur) : à redécouper à la vectorisation', decided: '2026-12-06', entity_id: tumulus, raw: Røse, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 11 polygones protégés, groupe galerie megalithe', decided: '2026-12-06', entity_id: megalithe, raw: Dysse, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 53 polygones protégés, groupe galerie fortification', decided: '2026-12-06', entity_id: fortification, raw: Forsvarsvold, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 36 polygones protégés, groupe galerie fosse', decided: '2026-12-06', entity_id: fosse, raw: Grøft (afvanding), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 56 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Ødekirke, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 54 polygones protégés, groupe galerie stensaetning', decided: '2026-12-06', entity_id: megalithe, raw: Skibssætning, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 36 polygones protégés, groupe galerie fortification', decided: '2026-12-06', entity_id: fortification, raw: Batteri, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 35 polygones protégés, groupe galerie voldsted — château à butte et fossés (proposition motte | enceinte)', decided: '2026-12-06', entity_id: motte, raw: Herregårdsanlæg/Slot, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 40 polygones protégés, groupe galerie voldsted — château à butte et fossés (proposition motte | enceinte)', decided: '2026-12-06', entity_id: motte, raw: Vandfyldt grav, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 39 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Klosteranlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 9 polygones protégés, groupe galerie voie', decided: '2026-12-06', entity_id: voie, raw: Vejdæmning, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 28 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Platform for hus eller gård, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 15 polygones protégés, groupe galerie charbon_foret — à examiner (remarque utilisateur) : pas sûr que ce soient des charbonnières', decided: '2026-12-06', entity_id: charbonniere, raw: Trækul, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 18 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (uspecificeret), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 20 polygones protégés, groupe galerie charbon_foret — à examiner (remarque utilisateur) : pas sûr que ce soient des charbonnières', decided: '2026-12-06', entity_id: charbonniere, raw: Skovbrug, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 16 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Ødekirkegård, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 14 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (kystsikring), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 7 polygones protégés, groupe galerie habitat_bati', decided: '2026-12-06', entity_id: batiment, raw: Kirkegård, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 16 polygones protégés, groupe galerie fortification', decided: '2026-12-06', entity_id: fortification, raw: Skyttegrav, source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 3 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (mark), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 1 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (amt/sogn), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 1 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (ejerlav), source_dataset: dk_fund_og_fortidsminder}
+  - {context: 'anlaegstype, 1 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (skov), source_dataset: dk_fund_og_fortidsminder}
 
 ignored:
   # champ 'type' — fourre-tout et objets sans signature LiDAR
@@ -3096,3 +3146,1839 @@ ignored:
   - {decided: '2026-12-03', raw: monuments_polygones, source_dataset: de_sh_denkmalliste}
   - {decided: '2026-12-03', raw: monuments_sans_geometrie, source_dataset: de_sh_denkmalliste}
   - {decided: '2026-12-03', raw: 'Überpflügter vorgeschichtlicher Grabhügel; Hügeldurchmesser 20 m, Höhe 0,25 m.', source_dataset: de_sh_denkmalliste}
+  # dk_fund_og_fortidsminder — audit 2026-12-06 : types ignorés en galerie (pierres, bornes, mémoriaux, amas coquilliers, rares), types absents des polygones protégés, valeurs non typologiques
+  - {decided: '2026-12-06', raw: Oldtid, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kulturhistorisk, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Begravelse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Danske Afd., Danmarks Oldtid', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stenalder, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Nyere tid, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal berejsning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Enkeltfund, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Jernalder, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sagsbehandling og planlægning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Udateret, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vrag, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Historisk Tid, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '#000000', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Diverse sagsbehandling, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bronzealder, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Skov- og Naturstyrelsen, 10. kontor', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal besigtigelse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Genstand, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Diverse anlæg og genstande, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Diverse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Middelalder, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Institutionssag uden journaldata, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bosættelse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fredning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tinglysning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brandgrav (uspecificeret type), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Genforeningssten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dyrkning og fiskeri, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Milepæl/-sten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Administrativ, uvis anlæg', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Registrering af forlisdata, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skåltegn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Affaldsgrube, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Nyberejsning af fredede lokaliteter, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kulturarvsareal, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bautasten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Jordfæstegrav, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal udgravning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bro, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Krigergrav, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Haderslev Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kogegrube, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Mindesmærke, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vikingetid, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Grube (uspecificeret funktion), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal prøvegravning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat opsamling, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dyrkning/land- og skovbrug, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Genstand givet til museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ikke-kulturhistorisk, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kulturlag, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Anmeldelse fra privat, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tro og tradition, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal rekognoscering, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Det Kulturhistoriske Centralregister, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bygge- og anlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Farvandsvæsenet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Diverse anlæg og genstande, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kilometersten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Uspecificeret aktivitet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Efterretning om forsvunden genstand, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Rigsantikvarens Arkæologiske Sekretariat, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fyns Stiftsmuseum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fredningsstyrelsens Fortidsmindeforvaltning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Votivfund, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Odense, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160608', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skaldynge, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400120a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400120c, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Danske Afd., Danmarks Middelalder og Renæssance', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Depotfund, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Planlagt byggeri/anlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Råstof, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vildtbaneafmærkning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brandplet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'KUAS, Fortidsminder', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Byggeri og anlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Genstand registreret i privateje, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Megalitgrav (uspecificeret type), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '#f68908', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Periodisk tilsyn med fredede lokaliteter, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Moesgård Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Begravelse, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Graveaktivitet (ikke antikvarisk), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Danefæ erklæring ved Nationalmuseet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museet på Sønderborg Slot, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Helleristning/billedsten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Runesten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Viborg Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sagnsten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180810', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Grøft ved byggeri/anlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401221', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Danefæ indsendt af lokalmuseum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat besigtigelse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Anker, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Holstebro Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Horsens Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130812', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Helligkilde, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sløjfet ved land- og skovbrug, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat udgravning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat detektorbrug, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180604', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bangsbo Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bornholms Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190603', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Gård, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Møntfund, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Danske Afd., Den kgl. Mønt- og Medaillesamling', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kulturhistorisk Museum Randers, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Luftfartøj, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190604', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal grafisk eller digital dokumentation, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Registrering via historisk dokumentation, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Urnegrav (uspecificeret type), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vragdel, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tørvegravning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020306', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Militærvæsen, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stenlægning/Stensamling, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180413', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Afventer oplysninger, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Thy, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Reserveret KUAS/4 F-projekt, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brønd, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170908', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skelsten (ejendom), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vejmærke, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stolpehul m. uvis funktion, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museerne.dk, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ildsted, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Langelands Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400120e, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Den antikvariske Samling i Ribe, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skelsten (offentlig administration), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Aalborg Historiske Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Nordjyske Museer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170813', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130612', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: VejleMuseerne, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vendsyssel Historiske Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Grubehus, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Anden transaktion om genstand, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100613', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Efterreformatorisk tid, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Besigtigelse/oversejling, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401370', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020310', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kalundborg  Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Grus-/sandgravning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130302', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal forundersøgelse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130801', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Jernbaneanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brolægning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401753', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Skibshistorisk Laboratorium', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400110e, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '400126', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401730', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Køb af genstand til museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: ROMU, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160606', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401740', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Militærvæsen, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Svendborg Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vesthimmerlands Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400110c, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Analyser af materiale, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fjernelse kulturhistorisk objekt, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Lolland-Falsters Stiftsmuseum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180401', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2403107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Særlig registrering af kulturarv, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Folkemuseet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kultanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401263', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Graveaktivitet/land- og skovbrug, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130803', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Kolding, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skelet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160605', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401710a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040313', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skive Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '250963', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2903106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Forskningsafd., Marinarkæologiske Undersøgelser', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020307', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401264', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Holbæk Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401531', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Holbo Herreds Kulturhistoriske Centre, Gilleleje Museum', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400110b, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Sorø Amts Museum, Arkæologisk Afdeling', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190713', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Transport, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Næstved Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100614', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401752', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brandgrav i stenkiste, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170907', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Beskadigelse/hærværk, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130816', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Djurslands Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '270366', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400120b, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Silkeborg Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180704', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180304', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401513', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dyrkningsspor, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Planlagt dyrkning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '240235', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401186', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kroppedal Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Diverse fiskeri/trawl aktivitet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Uspecificeret institution, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401451', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Planlagt rør-,kabelføring', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401284', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130815', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401754', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120310', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Esbjerg Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401341', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130112', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fundet på luftfoto, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Hegn/gærde, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040223', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170818', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401611', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fyldskifte (uspecificeret), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal restaurering, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Mors, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Jern, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130806', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401744', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Slots- og Kulturstyrelsen, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170904', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180809', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tegl, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vardemuseerne, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150311', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180504', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Primær subsistens, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sekundær subsistens/produktion, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120814', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '300923', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Søllerød Museum, amtsarkæologisk afd.', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120415', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Køge Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Guldborgsund Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ovnanlæg (uspecificeret), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sydvestsjællands Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160602', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180804', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401537a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400110a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Gravgenstand, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sydhimmerlands Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '250962', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401751', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Led, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Havn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Begravelsesplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401222', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401282', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Lolland-Falster, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stenlægning/stensamling, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vandmølle, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Grøftegravning/land- og skovbrug, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180713', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401216', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401257', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fyns Oldtid - Hollufgård, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190545', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401312', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Aflysning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stenrække, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402263', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400120f, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401333', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Planering ved byggeri/anlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180702', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '310745', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401256', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skibsbro, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '#0071c2', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190702', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401265', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Mølledam, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Odsherreds Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Uspecificeret museal aktivitet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '400132', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401213', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401215', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401273', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401743', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Skanderborg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130603', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '310744', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401452', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401720', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Natur, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401212', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401661', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401721', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ringkøbing Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130711', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190805', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401283', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Forgæves eftersøgt på marint område, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Landingsplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401311', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Antropologisk Laboratorium, Panum Instituttet', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dyreben, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 010108, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130715', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180208', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401710', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stendyngegrav, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120514', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '300131', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401511', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180502', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401375', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kulturarvsarealer af regional betydning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401313', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401521', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Midtjylland, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Møllekanal, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat observation fra luftfartøj, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vadested, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401345', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120709', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190501', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230928', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '240241', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401254', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401411', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401741', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kapel, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401354', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020216', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401272', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Diverse vind og vanderosion, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Københavns Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tørv, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210582', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2204167', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sydvestjyske Museer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: U, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170810', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Afvigende positionsdata fra anden kilde, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Beskyttelsesanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Voldgrav, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Gravsten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kogegrubekompleks, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180321', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230612', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '270897', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401423', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401664', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Højsagn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Tro og tradition, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Diverse råstofgravning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Social og samfund, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vikingeskibsmuseet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170906', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190806', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400110d, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401321', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401424', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '240236', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '240237', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2403105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '250960', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '310746', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401241', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130808', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401342', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401441', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215842', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401275', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kulturarvsarealer af national betydning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120605', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140901', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160411', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '372629', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Naturvidenskabelige Undersøgelser', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sejlspærring, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170816', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401514', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ad hoc tilsyn med fredede lokaliteter, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: G, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Registrering af knoglemateriale, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010301', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180811', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190803', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401271', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401730a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402533', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kildeanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215957', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216074', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401351', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Moselig, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150501', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401255', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401433', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Nordsjælland, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401352', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401562', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museet for Syddjurs, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museet på Sønderskov, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '#ff0000', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120510', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130804', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401287', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401374', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: H, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museet Færgegården, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Primær fødeerhverv, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401276', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401746', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/221268', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120801', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200209', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401414', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401651', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kunstigt anlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180209', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401353', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Grøft (skel), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216056', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130807', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401251', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401277', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Transportgods, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401673', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kælderanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Transport, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010602', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120517', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160306', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160401', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180802', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210108', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '380662', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401322', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401379', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401634', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401642', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Sydøstdanmark, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401622', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museal detektorbrug, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Urnegrav (stenomsat), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401281', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401329', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401532', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401624', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401725', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903149', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '240238', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2709159', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402262', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '503469', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fangstgrube, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '#7130a1', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130614', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130716', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131002', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180412', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401214', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401218', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401538', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fur Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Hørsholm Egns Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Østjylland, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vindmølle, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200650', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401141', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401183', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401223', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401290', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401377', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401512', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401552', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401732', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401749', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180307', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903159', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2403106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2409106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401181', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401567', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401723', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fiskebod, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219485', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401187', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401443', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401568', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401736', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401759', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bygningssten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: L, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 070408, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100314', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110206', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180512', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200207', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401231', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401242', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401457', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401561', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401636', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Færgested, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Zoologisk Museum, kvartærzool. afd.', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120502', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130303', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1412153', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180417', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '250263', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '300729', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '372628', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401143', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401240', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: M, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Social og samfund, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Østfyns Museer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020302', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030401', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 050109, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130116', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130905', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131213', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180805', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401108', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401253', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401635', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402208', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: J, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: K, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Keramik, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Sønderjylland, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Pælerække (uspecificeret), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215874', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110706', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401173', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401328', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401413', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401422', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401720a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401742', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401747', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fiskegård, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Metal, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/226319', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131207', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140312', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150213', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1512114', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903154', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2204168', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2903104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401419', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401544', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401641', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401740a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bjærgning/hævning af vrag, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Observation fra luftfartøj, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Rigsantikvarens Fortidsmindeforvaltning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/201088', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401191', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401206', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401252', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401542', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401565', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401710b, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401757', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kertemindeegnens Museer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010603', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120408', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130810', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180416', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180501', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180711', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180714', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 400132a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401442', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401554', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401733', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Flyvestation, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Hørtørringsanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Odsherreds Kulturhistoriske Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Planlagt gravning efter råstof, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Værløse Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219416', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '250967', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '3208207', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401258', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401334', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401413a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401415', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401545', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '513381', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: ARKVEST Arkæologi Vestjylland, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ler- /mergelgravning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010312', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050401', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130906', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140309', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140701', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150304', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180707', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401371', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401376', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401421', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401456', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401539', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402749', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Militærdepot, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Rettersted, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Søfort, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Urnebrandgrube, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/230002', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/231830', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010313', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401250', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401434', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401522', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Hovedbygning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stammekiste, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tingsted, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/209560', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215875', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140501', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140609', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180319', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180408', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190408', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190511', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190705', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200502', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210309', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '250964', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '300728', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '3108123', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401235', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401523', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401631', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401676', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402412', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sonar- sidescanning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/222939', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/244140', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120606', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130814', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401145', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401146', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401193', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401327', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401361', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401534', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401553', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401566', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401737', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kors, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: P, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Sekundær subsistens/produktion, uspec undergruppe', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/201089', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216055', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216057', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216067', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/227079', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Økomuseum Samsø, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030404', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060401', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140702', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160408', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170901', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180309', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180703', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190108', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401378', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401671', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401672', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401711', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402207', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402264', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402511', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Baunehøj, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dræn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Nyborg og Omegns Museer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vandingsanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/231566', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903158', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190712', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '250965', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '280985', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '3208205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '3208206', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '400131', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401131', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401142', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401291', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401362', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401632', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401722', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '5235115', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Hulbælte, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Industrimuseet Frederiks Værk, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Luftværnsanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sorø Amts Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vogndel, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060206', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130811', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140603', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141004', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170806', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170902', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180517', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190306', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401185', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401286', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401373', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401533', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401535', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401643', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401675', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401758', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dyrs aktivitet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Kieler Samlingen, Archäologisches Landesmuseum', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, C 14-Laboratoriet', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Registreringsprojekt/vejspor, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sømærke, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Trædesten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401144', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401412', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401453', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401525', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401633', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401655', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401674', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401726', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402206', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Embedsbolig, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Handel, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kultanlæg med systemgrøfter, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Mole, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Overvågningsanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Plankekiste, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Q, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skjern-Egvad Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tekstil, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020303', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050707', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080205, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100605', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110704', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140311', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140707', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180312', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180709', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180908', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190301', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903155', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2006153', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2006154', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230561', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230815', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '240239', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2709160', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '310930', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '350532', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '372626', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401150', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401323', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401526', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401551', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401735', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401755', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '5235114', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brandgrav i trækiste, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Forsamlingsplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Nationalmuseet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: R, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Registreringsprojekt/ødekirker, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skagens Fortidsminder, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skel (offentlig administration), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stademærke, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sten- og grenkast, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vandledning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/217362', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '#008100', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140706', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160502', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170909', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401134', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401188', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401217', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401274', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401372', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401432', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401436', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401524', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401614', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402611', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bymuseet Møntergården, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bådhus, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Flinthuggeplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Korsør Produktions Højskole, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ler, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Milepælhøj, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, FF, Danmarks middelalder og renæssance', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sagntræ, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Silkeborg Kulturhistoriske Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206195', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215936', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216063', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216485', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010412', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010503', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030412', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060304', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 070109, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110207', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110209', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130301', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130409', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131215', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150507', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150602', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160507', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160514', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170604', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170808', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190509', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190711', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401365', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401537b, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401713', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401745', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401756', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Flintmine, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kommunikationsanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Marstal Søfartsmuseum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skel (uspecificeret), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/201137', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206259', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216066', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100602', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130613', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130805', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131208', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180801', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903143', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903146', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903150', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903151', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903156', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2204169', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230822', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '251455', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '3108111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '311118', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '322088', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '372627', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401184', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401261b, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401262', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401541', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401714', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402108', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '402542', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '513442', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Aarhus Universitet, Afd. for Arkæologi', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bådplads i vandkant/Kås, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Drivvej, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Indsamling-/jagtplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Jættestue, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Salling, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museum Vestsjælland, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/221870', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/226566', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/233241', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/26434', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Øhavsmuseet Fåborg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010314', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 020208, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020613', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050206', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050604', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080612, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090104, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110213', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130712', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130914', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140708', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141011', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141013', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160115', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160307', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180108', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180605', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190307', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190804', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200312', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401174', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401326', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401417', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401536', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401678', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fartøj, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fiskeplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Gottorp Slot, Archäologisches Landesmuseum', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kogestensrøse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ringkøbing Fjord Museer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/198832', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200770', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206184', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/222027', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120515', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160513', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401128', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401133', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401324', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401418', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401637', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401652', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bolværk, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brændsel, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Flådebase/-havn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Have, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Indskrift, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: KO-kontrol på fredede lokaliteter, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kalk, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Forskningsafd., Naturvidenskabelige Undersøgelser', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Pinsebod, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skelsten (uspecificeret), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Spang, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Trævarer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200761', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216490', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219789', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Øvelsesområde, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 010409, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060301', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080302, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080713, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110212', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110311', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130503', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130901', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140308', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140602', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150604', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1512115', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160506', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160512', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170401', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170805', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170812', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180409', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903147', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903148', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903152', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903153', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190710', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200208', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2006152', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220106', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220304', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230301', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '240242', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2609140', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '262857', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '280986', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '310743', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '310928', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '320791', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '340822', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '34152', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '350531', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '362977', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401454', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401455', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401612', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401621', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '513441', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bom, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: De Kulturhistoriske Museer i Holstebro Kommune, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kammergrav, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kildeblok, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kultanlæg med palisader, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kystsikring, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Værksted, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215967', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/222405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/237529', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100119', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200507', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401126', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401233', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401285', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401325', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Grus, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kloak, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Plankevej, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Registreringsprojekt/milesten, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sti, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Y, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Z, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215855', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216506', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219475', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/222096', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/222414', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/235089', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010401', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010404', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020213', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050412', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050507', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070213', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080219, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080709, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080720, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090306, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090411, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090412, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110409', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110611', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120411', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120608', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120704', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140407', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140711', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140910', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160108', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160113', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160303', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160503', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170502', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180404', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180603', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180715', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180803', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180806', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190208', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190513', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190517', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200307', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401124', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401132', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401172', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401425', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401547', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401712', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401715', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ballastbunke, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Begivenhed, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bygningsarkæologisk undersøgelse (uden udgravning), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Båd-/skibsværft, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Danmarks og Grønlands Geologiske Undersøgelse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Forrådshus, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Jættestue med bikammer, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kampanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Klokkestabel/-tårn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kro, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Latrin og toilet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Lejrplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ligbrændingsplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Middelfart Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Afdeling for Oldtid og Middelalder', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat restaurering, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ringe Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Risvej, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skel (ejendom), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Stenbrud, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/142635', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/190844', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/211234', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215864', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216032', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216065', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216504', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216806', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216867', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/221882', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/239139', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 070619, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 0820641, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090406, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100603', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110304', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1303110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130809', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1713198', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190303', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903144', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903145', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '1903157', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '191850', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2006151', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210503', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2203140', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '23093', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2409104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2409107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '262788', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '263044', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '263045', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '292890', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '292936', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '292940', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '300727', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '3108124', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '3108125', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '313016', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '360847', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401112', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401192', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401364', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401426', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401435', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401613', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401734', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '420531', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '42097', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '442681', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '45261', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '5033127', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '5033210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '503470', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '523695', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Aabenraa Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bageovn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Båd-/skibsgrav, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dambrug, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kirkeinventar, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kisteløs begravelse (jordfæste), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Lystanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Dansk Folkemuseum', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Danske Afd., Nyere Tids Samling', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Toldsted, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tønder Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Varslingsstation, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/190163', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/201650', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206064', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206183', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206187', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206191', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215907', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216135', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216489', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216719', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219499', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/222896', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/225871', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/237408', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/241264', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Øm Kloster Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 010309, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010407', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010411', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010502', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010607', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 020209, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020214', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020215', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020504', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '020506', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030110', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030407', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '030710', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 040109, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040112', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040206', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040306', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040315', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 040319, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040415', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040506', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '040513', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 050509, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050510', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '050612', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060302', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '060403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070306', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070507', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070511', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070514', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070605', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '070610', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '07202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080104, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080112, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080407, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080707, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080807, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090102, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090107, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090109, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090209, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090307, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090414, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090415, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090419, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090506, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090507, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 090705, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 0920391, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100309', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100311', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100705', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110307', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110506', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110510', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110711', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120108', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120208', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120613', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120803', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130308', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130310', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130406', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130510', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130610', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130620', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130908', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130910', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130911', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '131210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140207', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140465', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140466', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140908', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141002', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141104', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '141107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150404', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150407', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '150506', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160208', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160209', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160509', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160510', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170404', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170411', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170704', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170705', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170707', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170804', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180902', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180910', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190204', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190407', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190502', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '190504', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200306', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200311', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200402', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '200505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210107', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '210306', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220202', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '220205', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '230304', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '263036', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '291736', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '2924109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '322086', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '331712', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '361011', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '382111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '39215', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '392510', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401117', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401121', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401122', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401123', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401261c, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401416', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401677', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '411326', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '413066', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '422724', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '42299', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '452672', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '462626', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '513580', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '523343', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'AMS Laboratoriet, Institut for Fysik og Astronomi,  Aarhus Universitet', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Afløbsrende, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Den Fynske Landsby, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dyregrav, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fortøjningspæl, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Historiens Hus, Ringsted', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kirkelade, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kulturarvsareal af international betydning, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Limfjordsmuseet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Mineralolie, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Møns Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Bevaringsafdelingen', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Nationalmuseet, Forskningsafd., Marinarkæologisk Forskningscenter', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Troldebakke, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/190165', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191420', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/194776', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197980', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200419', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200772', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/201087', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206071', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206177', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206182', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206190', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/212362', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216487', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/218349', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219800', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219822', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/220417', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/221997', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/222092', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/233479', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/238542', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/239632', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/5356', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '010601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '03137', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '05172', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 080106, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100102', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100303', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100404', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100612', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100617', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '100708', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110705', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '110710', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120113', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120207', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120414', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120601', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120602', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120607', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120610', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '120615', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130105', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130111', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130504', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130507', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130606', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130701', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130706', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130709', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130909', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '130917', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140608', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '140703', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160301', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '160407', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170405', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '170802', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180109', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180510', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '180511', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '262796', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '29139', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '313024', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '322090', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401113', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401115', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401147', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401160', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401164', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401262a, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 401263d, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '401731', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '422543', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '49368', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '5033201', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: '513546', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Arkæologi Sydfyn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Arkæologi Sydvestjylland, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Bedding, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Billund Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Botanisk Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Brunkulsleje, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Den Gamle By, Danmarks Købstadmuseum', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dige (kirkegård), source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Dødehus, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Fiskedam, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Flensborg Samlingen, Archäologisches Landesmuseum', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Flynderupgård Museet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Geologisk Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Gravkapel, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Gårdsplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Handels- og Søfartsmuseet på Kronborg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: In situ-bevaring af fortidsminder, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Industrianlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Kampplads, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'Kroppedal, Museum for Astronomi', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Læsø Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Markhegn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Museerne i Fredericia, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Navnetræ, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Nordfyns Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Odder Museum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Orlogsmuseet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Pesttjørn, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Poznan Radiocarbon Laboratory, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Privat grafisk eller digital dokumentation, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Red, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Registreringsprojekt/Militære anlæg fra verdenskrigene, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Replica, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sejlløb, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Skagen By- og Egnsmuseum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Sportsanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Tankanlæg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Vejle Kunstmuseum, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: dk_fund_og_fortidsminder, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: ff_anlaeg, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: ff_begivenhed, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: ff_lokalitet_lignes, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: ff_lokalitet_points, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: ff_lokalitet_polygones, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/105596', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111408', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111429', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111668', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111675', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111775', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111781', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111783', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111785', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111790', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111799', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111909', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111910', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111940', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111944', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111945', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111946', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111947', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/111952', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/112849', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/112964', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/112965', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/112966', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/113632', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/115805', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/116477', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/116500', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/120590', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/120597', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/120598', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/120599', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/120600', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/121964', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/121981', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122000', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122029', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122103', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122345', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122347', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122351', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122354', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122356', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122359', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/122378', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/123648', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/124304', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/125184', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/125429', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/125431', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/127135', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/128578', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/128580', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/128938', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/134877', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/136892', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/141296', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/141297', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143438', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143460', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143499', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143530', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143531', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143561', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143592', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143664', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143683', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/143745', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/148125', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/149025', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/151133', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/151873', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/152576', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/163165', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/163278', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/166028', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/166131', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/166147', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/167210', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/167211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/189052', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/189346', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/189816', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/189894', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/190185', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/190305', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/190349', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/190427', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191004', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191026', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191028', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191029', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191037', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191324', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191332', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191384', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191399', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191400', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/191403', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/192487', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/193043', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/194134', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197059', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197074', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197086', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197089', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197101', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197112', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197116', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197203', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197230', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197321', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197442', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197939', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197944', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197954', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197956', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/197974', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/198095', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/199211', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/199863', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/199902', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200074', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200680', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/200682', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206186', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/206193', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/208552', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/210536', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/210588', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/215873', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216033', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216411', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216462', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216467', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216486', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/216505', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/218273', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/218702', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219375', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219590', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/219608', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/221768', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/223410', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/223473', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/234389', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/235074', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/237567', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/244959', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/246308', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/246319', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/246320', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250057', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250060', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250061', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250062', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250068', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250078', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250079', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250081', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250082', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250086', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250087', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250095', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/250813', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/251081', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/252163', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/252837', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/2639', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/32789', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/42685', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/4592', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/4851', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/4852', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/5179', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/6620', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/72001', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/85319', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/87255', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/88426', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/88651', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/88831', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/89654', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/89682', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/89746', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/92115', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/92877', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/92878', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/93465', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/94025', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/96408', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/96892', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/96959', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/96960', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/96961', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/97171', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/9746', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: 'http://www.kulturarv.dk/fundogfortidsminder/Lokalitet/98233', source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_areal_adm, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_areal_alle, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_areal_beskyttelse, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_areal_fredet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_areal_ka, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_areal_marin, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_linie_alle, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_linie_marin, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_linje_fredet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_punkt_fredet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_punkt_ikkefredet, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: wfs_punkt_marin, source_dataset: dk_fund_og_fortidsminder}
+  - {decided: '2026-12-06', raw: Ølgod Museum, source_dataset: dk_fund_og_fortidsminder}

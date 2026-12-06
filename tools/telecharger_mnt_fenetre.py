@@ -26,8 +26,8 @@ Backends (--pays) et accès (vérifiés le 2026-10-29) :
          Modellicentie Gratis Hergebruik
   no     Kartverket NHM DTM 1 m, WCS 1.0.0 nhm_dtm_topo_25833 (0 = mer/hors couverture),
          EPSG:25833, CC BY 4.0
-  dk     SDFI DHM/Terræn 0,4 m, WCS dhm_wcs_DAF : jeton GRATUIT exigé, variable
-         d'environnement DATAFORSYNINGEN_TOKEN (compte à créer sur dataforsyningen.dk)
+  dk     SDFI DHM/Terræn 0,4 m, WCS Datafordeler dhm_wcs : clé GRATUITE exigée, variable
+         d'environnement DATAFORDELER_APIKEY (compte à créer sur portal.datafordeler.dk)
   se     Lantmäteriet Markhöjdmodell 1 m, STAC stac-hojd collection dtm-cog : COG en
          Basic auth, compte Geotorget GRATUIT exigé, variables LANTMATERIET_USER et
          LANTMATERIET_PASSWORD ; EPSG:3006, CC BY 4.0
@@ -193,12 +193,13 @@ def _exiger_env(*noms: str, message: str) -> None:
 
 
 def _dk(bbox, res, tmp):
-    _exiger_env("DATAFORSYNINGEN_TOKEN", message="compte GRATUIT à créer par l'utilisateur sur "
-                "dataforsyningen.dk, puis jeton dans DATAFORSYNINGEN_TOKEN")
+    # 2026-12-06 : le DHM a quitté dataforsyningen.dk (INSPIRE/HVD déplacés le 2026-10-29) pour Datafordeler
+    _exiger_env("DATAFORDELER_APIKEY", message="compte GRATUIT à créer par l'utilisateur sur "
+                "portal.datafordeler.dk (IT-system puis API-Key, active ~15 min après), clé dans DATAFORDELER_APIKEY")
     return _par_blocs(
-        "https://api.dataforsyningen.dk/dhm_wcs_DAF?service=WCS&version=1.0.0&request=GetCoverage"
+        "https://wcs.datafordeler.dk/DHMNedboer/dhm_wcs/1.0.0/WCS?service=WCS&version=1.0.0&request=GetCoverage"
         "&coverage=dhm_terraen&CRS=EPSG:25832&BBOX={xmin},{ymin},{xmax},{ymax}"
-        "&WIDTH={w}&HEIGHT={h}&FORMAT=GTiff&token={DATAFORSYNINGEN_TOKEN}")(bbox, res, tmp)
+        "&WIDTH={w}&HEIGHT={h}&FORMAT=GTiff&apikey={DATAFORDELER_APIKEY}")(bbox, res, tmp)
 
 
 def _se(bbox, res, tmp):
