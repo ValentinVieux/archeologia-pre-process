@@ -1,0 +1,158 @@
+# Corpus tumulus DANEMARK à 1 m — test de résolution sur relief NATIF fin (décision utilisateur 2026-12-09) : deux corpus
+# jumeaux tumulus_dk_648_1m_v1 / tumulus_dk_648_05m_v1, mêmes carrés, mêmes annotations, même split ; seule la résolution change.
+# Décisions :
+#   - UNE classe `tumulus` = tumulus ronds ET tumulus longs (décision utilisateur 2026-12-09 : écarter les tuiles à tumulus
+#     long retirait 4 fois plus de terrain à 1 m qu'à 0,5 m ; 70 longs = trop peu pour une classe à part) ;
+#     supprimés à la revue mais à relief net en `ignorer` ;
+#   - annotations : revue simplifiée de 11 carrés de 5 km (inventaire Fund og Fortidsminder + propositions du modèle
+#     tumulus_det_ld_1m_v1, décisions utilisateur 2026-12-08/09) ; découpe par carré, deux grilles (NW, SE) ;
+#   - split PAR CARRÉ ENTIER (validé par l'utilisateur 2026-12-09, jamais re-tiré) : test 665_6135, 500_6260, 460_6180 ;
+#     valid 550_6295, 720_6190 ; train 470_6305, 525_6205, 555_6095, 605_6265, 700_6080, 880_6125 ;
+#   - morceaux d'objet < 40 % de l'objet non annotés ; négatifs train 150 %, valid/test toutes les tuiles ;
+#   - LD 5-10 m 8 bits, chaîne du plugin, calculé sur DHM/Terræn 0,4 m NATIF (EPSG:25832) puis réduit à 1.0 m par
+#     cv2 INTER_AREA (tools/reduire_indice.py, comme le plugin réduit une fenêtre prise sur un MNT plus fin que le modèle).
+# Série de découpe : configs/tumulus_carres_dk_fof_ld648_1m_v1.yaml.
+# Usage : .venv\Scripts\python.exe tools\build_corpus.py configs\corpus_tumulus_dk_648_1m_v1.yaml datasets   # JAMAIS --out corpus
+corpus: tumulus_dk_648_1m_v1
+classes: [tumulus]
+fusions: {}
+gsd_m: 1.0
+rvt: LD
+notes:
+  - "DÉCISION 2026-12-09: test de résolution Danemark seul, bras 1.0 m ; jumeau de l autre bras (mêmes carrés, annotations, split)"
+  - "DÉCISION 2026-12-09: tumulus longs ENTRAÎNÉS dans la classe tumulus (contrairement aux corpus tumulus_etr : longs exclus)"
+  - "ATTENTION: LD natif 0,4 m réduit (facteur non entier) ; Rmin13/Rmax25 px à 0,4 m = arrondi du plugin (px_de_m)"
+  - "ATTENTION: revue simplifiée assistée par le modèle 1 m (acceptés d office non regardés un par un) ; exhaustivité non garantie : la précision mesurée est un plancher"
+  - "ATTENTION: carré 880_6125 (Bornholm) pauvre : 31 tumulus gardés, 87 supprimés à la revue"
+datasets:
+- nom: tumulus_dk_fof_ld648_1m_460_6180_nw_v1
+  splits:
+  - test
+- nom: tumulus_dk_fof_ld648_1m_460_6180_se_v1
+  splits:
+  - test
+  tuiles:
+  - dk_1m_460_6180_se_r0000_c0006.png
+  - dk_1m_460_6180_se_r0001_c0006.png
+  - dk_1m_460_6180_se_r0002_c0006.png
+  - dk_1m_460_6180_se_r0003_c0006.png
+  - dk_1m_460_6180_se_r0004_c0006.png
+  - dk_1m_460_6180_se_r0005_c0006.png
+  - dk_1m_460_6180_se_r0006_c0000.png
+  - dk_1m_460_6180_se_r0006_c0001.png
+  - dk_1m_460_6180_se_r0006_c0002.png
+  - dk_1m_460_6180_se_r0006_c0003.png
+  - dk_1m_460_6180_se_r0006_c0004.png
+  - dk_1m_460_6180_se_r0006_c0005.png
+  - dk_1m_460_6180_se_r0006_c0006.png
+- nom: tumulus_dk_fof_ld648_1m_470_6305_nw_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_470_6305_se_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_500_6260_nw_v1
+  splits:
+  - test
+- nom: tumulus_dk_fof_ld648_1m_500_6260_se_v1
+  splits:
+  - test
+  tuiles:
+  - dk_1m_500_6260_se_r0000_c0006.png
+  - dk_1m_500_6260_se_r0001_c0006.png
+  - dk_1m_500_6260_se_r0002_c0006.png
+  - dk_1m_500_6260_se_r0003_c0006.png
+  - dk_1m_500_6260_se_r0004_c0006.png
+  - dk_1m_500_6260_se_r0005_c0006.png
+  - dk_1m_500_6260_se_r0006_c0000.png
+  - dk_1m_500_6260_se_r0006_c0001.png
+  - dk_1m_500_6260_se_r0006_c0002.png
+  - dk_1m_500_6260_se_r0006_c0003.png
+  - dk_1m_500_6260_se_r0006_c0004.png
+  - dk_1m_500_6260_se_r0006_c0005.png
+  - dk_1m_500_6260_se_r0006_c0006.png
+- nom: tumulus_dk_fof_ld648_1m_525_6205_nw_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_525_6205_se_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_550_6295_nw_v1
+  splits:
+  - valid
+- nom: tumulus_dk_fof_ld648_1m_550_6295_se_v1
+  splits:
+  - valid
+  tuiles:
+  - dk_1m_550_6295_se_r0000_c0006.png
+  - dk_1m_550_6295_se_r0001_c0006.png
+  - dk_1m_550_6295_se_r0002_c0006.png
+  - dk_1m_550_6295_se_r0003_c0006.png
+  - dk_1m_550_6295_se_r0004_c0006.png
+  - dk_1m_550_6295_se_r0005_c0006.png
+  - dk_1m_550_6295_se_r0006_c0000.png
+  - dk_1m_550_6295_se_r0006_c0001.png
+  - dk_1m_550_6295_se_r0006_c0002.png
+  - dk_1m_550_6295_se_r0006_c0003.png
+  - dk_1m_550_6295_se_r0006_c0004.png
+  - dk_1m_550_6295_se_r0006_c0005.png
+  - dk_1m_550_6295_se_r0006_c0006.png
+- nom: tumulus_dk_fof_ld648_1m_555_6095_nw_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_555_6095_se_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_605_6265_nw_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_605_6265_se_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_665_6135_nw_v1
+  splits:
+  - test
+- nom: tumulus_dk_fof_ld648_1m_665_6135_se_v1
+  splits:
+  - test
+  tuiles:
+  - dk_1m_665_6135_se_r0000_c0006.png
+  - dk_1m_665_6135_se_r0001_c0006.png
+  - dk_1m_665_6135_se_r0002_c0006.png
+  - dk_1m_665_6135_se_r0003_c0006.png
+  - dk_1m_665_6135_se_r0004_c0006.png
+  - dk_1m_665_6135_se_r0005_c0006.png
+  - dk_1m_665_6135_se_r0006_c0000.png
+  - dk_1m_665_6135_se_r0006_c0001.png
+  - dk_1m_665_6135_se_r0006_c0002.png
+  - dk_1m_665_6135_se_r0006_c0003.png
+  - dk_1m_665_6135_se_r0006_c0004.png
+  - dk_1m_665_6135_se_r0006_c0005.png
+  - dk_1m_665_6135_se_r0006_c0006.png
+- nom: tumulus_dk_fof_ld648_1m_700_6080_nw_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_700_6080_se_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_720_6190_nw_v1
+  splits:
+  - valid
+- nom: tumulus_dk_fof_ld648_1m_720_6190_se_v1
+  splits:
+  - valid
+  tuiles:
+  - dk_1m_720_6190_se_r0000_c0006.png
+  - dk_1m_720_6190_se_r0006_c0000.png
+  - dk_1m_720_6190_se_r0006_c0001.png
+  - dk_1m_720_6190_se_r0006_c0002.png
+  - dk_1m_720_6190_se_r0006_c0003.png
+  - dk_1m_720_6190_se_r0006_c0004.png
+  - dk_1m_720_6190_se_r0006_c0005.png
+  - dk_1m_720_6190_se_r0006_c0006.png
+- nom: tumulus_dk_fof_ld648_1m_880_6125_nw_v1
+  splits:
+  - train
+- nom: tumulus_dk_fof_ld648_1m_880_6125_se_v1
+  splits:
+  - train

@@ -136,7 +136,11 @@ def main() -> None:
 
     src = rasterio.open(a.mnt)
     res = abs(src.res[0])
-    rmin, rmax = max(round(ANNEAU_M[0] / res), 1), max(round(ANNEAU_M[1] / res), 2)
+    # arrondi du PLUGIN (px_de_m : demi vers le haut), pas round() bancaire — à 0,4 m : Rmin13, pas 12 (constat 2026-12-09)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_plugin_indices_metres", PLUGIN / "app/services/indices_metres.py")
+    im = importlib.util.module_from_spec(spec); sys.modules[spec.name] = im; spec.loader.exec_module(im)
+    rmin, rmax = im.px_de_m(ANNEAU_M[0], res), max(im.px_de_m(ANNEAU_M[1], res), 2)
     if rmin < 2:
         sys.exit(f"résolution {res} m/px trop grossière : rmin={rmin} px < 2 (anneau 5-10 m) — "
                  "générer le LD n'aurait pas de sens, sur-échantillonner le MNT d'abord")

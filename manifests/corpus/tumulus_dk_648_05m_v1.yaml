@@ -1,0 +1,389 @@
+corpus: tumulus_dk_648_05m_v1
+genere_le: '2026-12-09'
+outil: tools/build_corpus.py
+outil_commit: 47feed3
+config_sha1: a8907f3f7a33d222d2cf70f1f8267c8e49461586
+classes:
+- tumulus
+fusions: {}
+datasets:
+  tumulus_dk_fof_ld648_05m_470_6305_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 123
+        annotations:
+          tumulus: 102
+    split_manifest_sha1: 1569e529c8ca0b114ab7f65563e724b9e3a73601
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_470_6305_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_470_6305_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 135
+        annotations:
+          tumulus: 112
+    split_manifest_sha1: 87c8f91ea63e3f3c8af1b8ee703cb1ca3d715a1e
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_470_6305_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_525_6205_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 175
+        annotations:
+          tumulus: 141
+    split_manifest_sha1: 383bc672af27e1c07c48a4e981158bca1a3e6f27
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_525_6205_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_525_6205_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 190
+        annotations:
+          tumulus: 138
+    split_manifest_sha1: b9b6fa2643229defb860a3cbc82584dbc565e687
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_525_6205_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_555_6095_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 55
+        annotations:
+          tumulus: 64
+    split_manifest_sha1: 5513fe56e0303e50194b069582855578b598555d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_555_6095_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_555_6095_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 61
+        annotations:
+          tumulus: 68
+    split_manifest_sha1: c20234e816dd82eef84e6d6ddb77874910b961c0
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_555_6095_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_605_6265_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 49
+        annotations:
+          tumulus: 85
+    split_manifest_sha1: 4d3f58c06dae06ce11a9cd62491b7b0ef2a72358
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_605_6265_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_605_6265_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 55
+        annotations:
+          tumulus: 86
+    split_manifest_sha1: 7405b2ee5165c82db96247d8a5d3071674e994b3
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_605_6265_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_700_6080_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 43
+        annotations:
+          tumulus: 142
+    split_manifest_sha1: f0f6b0c7e2c39e05dd1f8a66fa5307045ccf8437
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_700_6080_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_700_6080_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 58
+        annotations:
+          tumulus: 161
+    split_manifest_sha1: 9489617b4bed726df54b4358db4b09c16ba4d8b4
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_700_6080_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_880_6125_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 23
+        annotations:
+          tumulus: 31
+    split_manifest_sha1: 101d25246a916f50b39ffcf60ea81ca1591f02c9
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_880_6125_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_880_6125_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      train:
+        images: 25
+        annotations:
+          tumulus: 31
+    split_manifest_sha1: bef9fb3390c92caf802174cdff8cc8894a58c87d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_880_6125_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - train
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_550_6295_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      valid:
+        images: 222
+        annotations:
+          tumulus: 119
+    split_manifest_sha1: 733e83c7c22b3d39461cbe2d7c667cafddcc0994
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_550_6295_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - valid
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_550_6295_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      valid:
+        images: 29
+        annotations:
+          tumulus: 4
+    split_manifest_sha1: 7a92ae5345a1d5fe0f1e4ea73a4a23e8a9e9e23d
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_550_6295_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - valid
+      tuiles: 29
+  tumulus_dk_fof_ld648_05m_720_6190_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      valid:
+        images: 193
+        annotations:
+          tumulus: 109
+    split_manifest_sha1: 3ca059132363f20d7acd06184410a96b77feddc4
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_720_6190_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - valid
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_720_6190_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      valid:
+        images: 15
+        annotations:
+          tumulus: 11
+    split_manifest_sha1: 7568d502b0e4fb90d3ad5e00aac06cc84ab16e82
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_720_6190_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - valid
+      tuiles: 15
+  tumulus_dk_fof_ld648_05m_460_6180_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      test:
+        images: 221
+        annotations:
+          tumulus: 72
+    split_manifest_sha1: 5f6301d5fdc77bd254d94e6dbf49cd9daaa02ef5
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_460_6180_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_460_6180_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      test:
+        images: 29
+        annotations:
+          tumulus: 6
+    split_manifest_sha1: 8b86d10bf393ee603ff729704263431e0c133b8b
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_460_6180_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - test
+      tuiles: 29
+  tumulus_dk_fof_ld648_05m_500_6260_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      test:
+        images: 223
+        annotations:
+          tumulus: 95
+    split_manifest_sha1: c8c536d234a3dee3e4286a073ea542b4f0746730
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_500_6260_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_500_6260_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      test:
+        images: 27
+        annotations:
+          tumulus: 6
+    split_manifest_sha1: d4132703e484c40a3b82a4a975110f05201c1b63
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_500_6260_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - test
+      tuiles: 27
+  tumulus_dk_fof_ld648_05m_665_6135_nw_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      test:
+        images: 216
+        annotations:
+          tumulus: 159
+    split_manifest_sha1: d4b34d35805517ef33098855d3c4c4326179cc1e
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_665_6135_nw_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - test
+      tuiles: null
+  tumulus_dk_fof_ld648_05m_665_6135_se_v1:
+    zone: danemark/dk_fund_og_fortidsminder
+    splits:
+      test:
+        images: 25
+        annotations: {}
+    split_manifest_sha1: b0a5440809a8b70a916b8f685b8732f56239b767
+    raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_05m_665_6135_se_v1.tif
+    gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+    tuile_px: 648
+    genere_le_dataset: '2026-12-09'
+    restriction:
+      splits:
+      - test
+      tuiles: 25
+splits:
+  train:
+    images: 992
+    coco_sha1: 160a593855e3c0974dfce26ec6cafdf70bb58b7e
+    annotations:
+      tumulus: 1161
+  valid:
+    images: 459
+    coco_sha1: 9ab81b33e563958369eae4b0e850f850421748aa
+    annotations:
+      tumulus: 243
+  test:
+    images: 741
+    coco_sha1: 9e0af878ae492a3e1f3d880cdddf1d7cc0b5d399
+    annotations:
+      tumulus: 338
+gsd_m: 0.5
+rvt: LD
+notes:
+- 'DÉCISION 2026-12-09: test de résolution Danemark seul, bras 0.5 m ; jumeau de l
+  autre bras (mêmes carrés, annotations, split)'
+- 'DÉCISION 2026-12-09: tumulus longs ENTRAÎNÉS dans la classe tumulus (contrairement
+  aux corpus tumulus_etr : longs exclus)'
+- 'ATTENTION: LD natif 0,4 m réduit (facteur non entier) ; Rmin13/Rmax25 px à 0,4
+  m = arrondi du plugin (px_de_m)'
+- 'ATTENTION: revue simplifiée assistée par le modèle 1 m (acceptés d office non regardés
+  un par un) ; exhaustivité non garantie : la précision mesurée est un plancher'
+- 'ATTENTION: carré 880_6125 (Bornholm) pauvre : 31 tumulus gardés, 87 supprimés à
+  la revue'

@@ -1,0 +1,30 @@
+# Série tumulus DANEMARK v1 (test de résolution 1 m / 0,5 m sur relief NATIF fin, décision utilisateur 2026-12-09) — danemark/dk_fund_og_fortidsminder, bras 0.5 m. Outil : tools/slice_carres.py (un dataset par carré revu et par grille).
+# Annotations : revue simplifiée des 11 carrés de 5 km (2026-12-08/09, propositions du modèle tumulus_det_ld_1m_v1 + inventaire Fund og Fortidsminder, décisions utilisateur) -> D:/brouillons/tumulus_648_v2/dk_essai/entites_dk.py.
+# Indice : LD 5-10 m 8 bits, chaîne du plugin (generer_ld, Rmin13/Rmax25 px) sur DHM/Terræn 0,4 m NATIF (EPSG:25832, Datafordeler), carrés de 5 km + halo 200 m,
+# PUIS réduit à 0.5 m par tools/reduire_indice.py (cv2 INTER_AREA, comme le plugin réduit une fenêtre prise sur un MNT plus fin que le modèle) — jamais un LD calculé sur un MNT rééchantillonné.
+# Les deux bras (1 m, 0,5 m) partagent carrés, annotations et split : seule la résolution change.
+serie: tumulus_dk_fof_ld648_05m_v1
+zone: danemark/dk_fund_og_fortidsminder
+prefixe: dk_05m
+gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg  # = Drive zones/danemark/dk_fund_og_fortidsminder/training/vecteurs/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+couche_carres: carres_revus
+ld: D:/brouillons/tumulus_648_v2/dk_essai/ld_04m_vers_05m/ld_{carre}.tif  # = Drive zones/danemark/dk_fund_og_fortidsminder/raw/MNT/tumulus_carres/ld_04m_vers_05m/ld_<carre>.tif
+rasters_out: D:/brouillons/tumulus_648_v2/decoupe/rasters  # régénérables (rognage de `ld`)
+gsd_m: 0.5
+grilles: [nw, se]
+tuile_px: 648
+min_part_objet: 0.4  # bout d'objet coupé par la tuile, < 40 % de l'objet : pas d'annotation
+couches:
+  tumulus:
+    classe: tumulus
+  tumulus_long:
+    classe: tumulus  # décision utilisateur 2026-12-09 : les tumulus longs sont ENTRAÎNÉS au Danemark, dans la même classe (70 objets : trop peu pour une classe à part) — écarter leurs tuiles retirait 4 fois plus de terrain à 1 m qu'à 0,5 m (696 ronds gardés contre 913)
+  rejetees_relief:
+    ignorer: true  # supprimés à la revue mais à relief net : jamais un exemple négatif (même règle qu'en Angleterre / Schleswig-Holstein)
+splits:  # carrés ENTIERS tenus à l'écart ; les autres = train (470_6305, 525_6205, 555_6095, 605_6265, 700_6080, 880_6125)
+  test: ["665_6135", "500_6260", "460_6180"]
+  valid: ["550_6295", "720_6190"]
+negatifs_pct:
+  train: 150
+  valid: 100000  # toutes les tuiles : fausses alertes mesurables
+  test: 100000

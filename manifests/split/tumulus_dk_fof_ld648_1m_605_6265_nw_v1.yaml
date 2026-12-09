@@ -1,0 +1,351 @@
+dataset: tumulus_dk_fof_ld648_1m_605_6265_nw_v1
+zone: danemark/dk_fund_og_fortidsminder
+seed: 42
+split_depuis: null
+genere_le: '2026-12-09'
+config:
+  assign_crs: null
+  bloc_m: 2000
+  couches:
+    tumulus:
+      classe: tumulus
+      buffer_m: null
+      ignorer: false
+      ecarter_tuile: false
+    tumulus_long:
+      classe: tumulus
+      buffer_m: null
+      ignorer: false
+      ecarter_tuile: false
+    rejetees_relief:
+      ignorer: true
+      buffer_m: null
+      ecarter_tuile: false
+  dataset: tumulus_dk_fof_ld648_1m_605_6265_nw_v1
+  gpkg: D:/brouillons/tumulus_648_v2/entites/dk_fund_og_fortidsminder_tumulus_entites_utm32_v1.gpkg
+  min_couverture_valide: 0.5
+  min_part_objet: 0.4
+  min_visibilite_annotation: 0.5
+  negatifs_pct: 150
+  nodata_supplementaire: null
+  prefixe_tuiles: dk_1m_605_6265_nw
+  raster: D:/brouillons/tumulus_648_v2/decoupe/rasters/tumulus_dk_fof_ld648_1m_605_6265_nw_v1.tif
+  split:
+    train: 70
+    valid: 20
+    test: 10
+  split_impose: train
+  tuile_px: 648
+  zone: danemark/dk_fund_og_fortidsminder
+grille:
+  origine:
+  - 605000.0
+  - 6270000.0
+  gsd_m_px:
+  - 1.0
+  - 1.0
+  tuile_px: 648
+  crs: EPSG:25832
+comptes:
+  train:
+    tumulus: 75
+  valid: {}
+  test: {}
+hashes_sha1:
+  train: 1b605a316096e8232d219f19e6420598f00ee547
+  valid: da39a3ee5e6b4b0d3255bfef95601890afd80709
+  test: da39a3ee5e6b4b0d3255bfef95601890afd80709
+tuiles:
+- nom: dk_1m_605_6265_nw_r0000_c0000.png
+  row: 0
+  col: 0
+  bloc:
+  - 302
+  - 3134
+  split: train
+  bounds:
+  - 605000.0
+  - 6269352.0
+  - 605648.0
+  - 6270000.0
+  n_annotations: 0
+  classes: []
+- nom: dk_1m_605_6265_nw_r0003_c0002.png
+  row: 3
+  col: 2
+  bloc:
+  - 303
+  - 3133
+  split: train
+  bounds:
+  - 606296.0
+  - 6267408.0
+  - 606944.0
+  - 6268056.0
+  n_annotations: 0
+  classes: []
+- nom: dk_1m_605_6265_nw_r0004_c0000.png
+  row: 4
+  col: 0
+  bloc:
+  - 302
+  - 3133
+  split: train
+  bounds:
+  - 605000.0
+  - 6266760.0
+  - 605648.0
+  - 6267408.0
+  n_annotations: 0
+  classes: []
+- nom: dk_1m_605_6265_nw_r0004_c0002.png
+  row: 4
+  col: 2
+  bloc:
+  - 303
+  - 3133
+  split: train
+  bounds:
+  - 606296.0
+  - 6266760.0
+  - 606944.0
+  - 6267408.0
+  n_annotations: 0
+  classes: []
+- nom: dk_1m_605_6265_nw_r0004_c0004.png
+  row: 4
+  col: 4
+  bloc:
+  - 303
+  - 3133
+  split: train
+  bounds:
+  - 607592.0
+  - 6266760.0
+  - 608240.0
+  - 6267408.0
+  n_annotations: 1
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0004_c0005.png
+  row: 4
+  col: 5
+  bloc:
+  - 304
+  - 3133
+  split: train
+  bounds:
+  - 608240.0
+  - 6266760.0
+  - 608888.0
+  - 6267408.0
+  n_annotations: 4
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0004_c0006.png
+  row: 4
+  col: 6
+  bloc:
+  - 304
+  - 3133
+  split: train
+  bounds:
+  - 608888.0
+  - 6266760.0
+  - 609536.0
+  - 6267408.0
+  n_annotations: 7
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0005_c0000.png
+  row: 5
+  col: 0
+  bloc:
+  - 302
+  - 3133
+  split: train
+  bounds:
+  - 605000.0
+  - 6266112.0
+  - 605648.0
+  - 6266760.0
+  n_annotations: 0
+  classes: []
+- nom: dk_1m_605_6265_nw_r0005_c0001.png
+  row: 5
+  col: 1
+  bloc:
+  - 302
+  - 3133
+  split: train
+  bounds:
+  - 605648.0
+  - 6266112.0
+  - 606296.0
+  - 6266760.0
+  n_annotations: 5
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0005_c0002.png
+  row: 5
+  col: 2
+  bloc:
+  - 303
+  - 3133
+  split: train
+  bounds:
+  - 606296.0
+  - 6266112.0
+  - 606944.0
+  - 6266760.0
+  n_annotations: 5
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0005_c0003.png
+  row: 5
+  col: 3
+  bloc:
+  - 303
+  - 3133
+  split: train
+  bounds:
+  - 606944.0
+  - 6266112.0
+  - 607592.0
+  - 6266760.0
+  n_annotations: 7
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0005_c0004.png
+  row: 5
+  col: 4
+  bloc:
+  - 303
+  - 3133
+  split: train
+  bounds:
+  - 607592.0
+  - 6266112.0
+  - 608240.0
+  - 6266760.0
+  n_annotations: 9
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0005_c0005.png
+  row: 5
+  col: 5
+  bloc:
+  - 304
+  - 3133
+  split: train
+  bounds:
+  - 608240.0
+  - 6266112.0
+  - 608888.0
+  - 6266760.0
+  n_annotations: 1
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0005_c0006.png
+  row: 5
+  col: 6
+  bloc:
+  - 304
+  - 3133
+  split: train
+  bounds:
+  - 608888.0
+  - 6266112.0
+  - 609536.0
+  - 6266760.0
+  n_annotations: 23
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0006_c0000.png
+  row: 6
+  col: 0
+  bloc:
+  - 302
+  - 3132
+  split: train
+  bounds:
+  - 605000.0
+  - 6265464.0
+  - 605648.0
+  - 6266112.0
+  n_annotations: 0
+  classes: []
+- nom: dk_1m_605_6265_nw_r0006_c0001.png
+  row: 6
+  col: 1
+  bloc:
+  - 302
+  - 3132
+  split: train
+  bounds:
+  - 605648.0
+  - 6265464.0
+  - 606296.0
+  - 6266112.0
+  n_annotations: 0
+  classes: []
+- nom: dk_1m_605_6265_nw_r0006_c0002.png
+  row: 6
+  col: 2
+  bloc:
+  - 303
+  - 3132
+  split: train
+  bounds:
+  - 606296.0
+  - 6265464.0
+  - 606944.0
+  - 6266112.0
+  n_annotations: 4
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0006_c0003.png
+  row: 6
+  col: 3
+  bloc:
+  - 303
+  - 3132
+  split: train
+  bounds:
+  - 606944.0
+  - 6265464.0
+  - 607592.0
+  - 6266112.0
+  n_annotations: 1
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0006_c0004.png
+  row: 6
+  col: 4
+  bloc:
+  - 303
+  - 3132
+  split: train
+  bounds:
+  - 607592.0
+  - 6265464.0
+  - 608240.0
+  - 6266112.0
+  n_annotations: 5
+  classes:
+  - tumulus
+- nom: dk_1m_605_6265_nw_r0006_c0005.png
+  row: 6
+  col: 5
+  bloc:
+  - 304
+  - 3132
+  split: train
+  bounds:
+  - 608240.0
+  - 6265464.0
+  - 608888.0
+  - 6266112.0
+  n_annotations: 3
+  classes:
+  - tumulus

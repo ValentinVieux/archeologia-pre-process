@@ -62,6 +62,9 @@ def main() -> int:
     ap.add_argument("--cfg", action="append", default=[], metavar="CHEMIN=VALEUR",
                     help="réglage de la config du plugin, chemin pointé EXISTANT (ex. rvt_params.ldo.min_radius_m=15, "
                          "processing.tile_overlap=50) ; valeur JSON (nombre, booléen) sinon texte")
+    ap.add_argument("--seuil", action="append", default=[], metavar="ENTITE=VALEUR",
+                    help="seuil de confiance surchargé pour une entité, comme le réglage avancé de l'interface "
+                         "(ex. tumulus=0.05 : voir les détections sous le seuil déployé)")
     ap.add_argument("--plugin", type=Path, default=PLUGIN)
     ap.add_argument("--nom", default="")
     a = ap.parse_args()
@@ -80,7 +83,8 @@ def main() -> int:
     catalogue = load_entities_catalog(a.plugin / "data" / "entities_catalog.json")
     if not a.entites and not a.indices:
         print("rien à faire : --entites et/ou --indices"); return 2
-    runs = resolve_runs_from_entities(a.entites, {}, installes, catalogue) if a.entites else []
+    seuils = {e: {"confidence_threshold": float(v)} for e, v in (x.split("=") for x in a.seuil)}
+    runs = resolve_runs_from_entities(a.entites, {}, installes, catalogue, entity_thresholds=seuils) if a.entites else []
     if a.entites and not runs:
         print(f"aucune analyse pour {a.entites} : entité inconnue ou sans modèle installé"); return 2
     cfg = ConfigManager(a.plugin).default_config()

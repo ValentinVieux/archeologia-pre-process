@@ -120,6 +120,7 @@ def main() -> None:
             v.setRenderer(QgsSingleSymbolRenderer(symbole(g, couleur_de(comme) if comme else "230,30,30")))
         if etiq:
             s = QgsPalLayerSettings(); s.fieldName = etiq; s.isExpression = not v.fields().names().count(etiq)
+            f = s.format(); p = f.font(); p.setFamily("Arial"); f.setFont(p); s.setFormat(f)  # hors écran la police par défaut est Helvetica, absente de Windows (avertissement à chaque ouverture)
             v.setLabeling(QgsVectorLayerSimpleLabeling(s)); v.setLabelsEnabled(True)
         couches.append(v)
     for nom, val in map(paire, a.ligne):
