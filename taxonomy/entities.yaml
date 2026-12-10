@@ -353,3 +353,47 @@ entities:
     status: candidate
     plugin_entity_id: null
     roboflow_classes: []
+  # Audit no_askeladden du 2026-12-10 (décisions utilisateur sur galerie de jugement) : 6 entités candidates
+  # Kullgrop (NO) : fosse à charbon de bois, entonnoir à bourrelet (âge du fer - Moyen Âge) ; rapprochement visuel
+  # avec fosse_de_piegeage noté par l'utilisateur : les deux pourraient servir à entraîner une détection de mines ou d'autres creux
+  - id: fosse_a_charbon
+    label_fr: Fosses à charbon
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # Fangstgrop / Fangstgrav (NO) : fosse de piégeage de l'élan ou du renne, souvent en lignes ; cf. fosse_a_charbon
+  - id: fosse_de_piegeage
+    label_fr: Fosses de piégeage
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # Steinsetning (NO) : tombe marquée par des pierres en figure, plate (bosse 55 % contre 51 % au hasard à 1 m)
+  - id: arrangement_de_pierres
+    label_fr: Tombes à arrangement de pierres
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # Rydningsrøys (NO) : tas d'épierrement agricole, en nappes ; ne se distingue pas du hasard à 1 m (42 % contre 41 %)
+  - id: tas_epierrement
+    label_fr: Tas d'épierrement
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # Røys (NO) : tas de pierres de nature non déterminée (funéraire ou épierrement)
+  - id: cairn_indetermine
+    label_fr: Cairns indéterminés
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []
+  # Jernvinneovn (NO) : bas fourneau de réduction du fer (emprise souvent posée en cercle de 23,7 m)
+  - id: bas_fourneau
+    label_fr: Bas fourneaux
+    morphology: circulaire
+    status: candidate
+    plugin_entity_id: null
+    roboflow_classes: []

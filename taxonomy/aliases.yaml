@@ -1097,6 +1097,136 @@ aliases:
   - {context: 'anlaegstype, 1 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (amt/sogn), source_dataset: dk_fund_og_fortidsminder}
   - {context: 'anlaegstype, 1 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (ejerlav), source_dataset: dk_fund_og_fortidsminder}
   - {context: 'anlaegstype, 1 polygones protégés, groupe galerie digue', decided: '2026-12-06', entity_id: digue, raw: Dige (skov), source_dataset: dk_fund_og_fortidsminder}
+  # no_askeladden — audit 2026-12-10 (galerie audits/no_askeladden/galerie_groupe, décisions exportées) : un alias par enkeltminneart_libelle d'un groupe gardé
+  - {context: 'enkeltminneart_libelle, 49678 inscrits dont 3663 visibles à 1 m près, groupe galerie fangstgrop_piegeage', decided: '2026-12-10', entity_id: fosse_de_piegeage, raw: Fangstgrop, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 40713 inscrits dont 13783 visibles à 1 m près, groupe galerie kullgrop_fosse_a_charbon', decided: '2026-12-10', entity_id: fosse_a_charbon, raw: Kullgrop, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 25907 inscrits dont 5199 visibles à 1 m près, groupe galerie gravroys_cairn_funeraire — cairn funéraire de pierres, À EXAMINER (remarque utilisateur) : bosse 68 % contre 41 % au hasard, hauteur médiane 0,66 m, diamètre médian 6,1 m ; à garder séparable des tertres à la vectorisation', decided: '2026-12-10', entity_id: tumulus, raw: Gravrøys, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 24926 inscrits dont 6438 visibles à 1 m près, groupe galerie gravhaug_tertre — tertre funéraire de terre ; garder synlig = 1 et noyaktighet <= 100 cm (6 438) ; bosse à 5 m 88 % contre 47 % au hasard, hauteur médiane 0,93 m, diamètre médian 8,7 m ; MNT Kartverket 1 m', decided: '2026-12-10', entity_id: tumulus, raw: Gravhaug, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 18033 inscrits dont 4093 visibles à 1 m près, groupe galerie rydningsroys_epierrement', decided: '2026-12-10', entity_id: tas_epierrement, raw: Rydningsrøys, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 14729 inscrits dont 5231 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Tuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 8660 inscrits dont 1850 visibles à 1 m près, groupe galerie roys_tas_indetermine', decided: '2026-12-10', entity_id: cairn_indetermine, raw: Røys, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 6768 inscrits dont 1236 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Hustuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 5983 inscrits dont 1217 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Grop, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 4886 inscrits dont 2418 visibles à 1 m près, groupe galerie charbonniere', decided: '2026-12-10', entity_id: charbonniere, raw: Kullmile, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3911 inscrits dont 85 visibles à 1 m près, groupe galerie fangstgrop_piegeage', decided: '2026-12-10', entity_id: fosse_de_piegeage, raw: Fangstgrav, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3811 inscrits dont 490 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Gammetuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3103 inscrits dont 287 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Veg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 2428 inscrits dont 1771 visibles à 1 m près, groupe galerie jernvinne_bas_fourneau', decided: '2026-12-10', entity_id: bas_fourneau, raw: Jernvinneovn, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 2384 inscrits dont 450 visibles à 1 m près, groupe galerie chemin_creux', decided: '2026-12-10', entity_id: chemin_creux, raw: Hulveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 2047 inscrits dont 526 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Krigsminne, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1831 inscrits dont 389 visibles à 1 m près, groupe galerie mur', decided: '2026-12-10', entity_id: mur, raw: Steingard-gjerde, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1686 inscrits dont 196 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Vegfar, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1472 inscrits dont 163 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Skytterstilling, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1459 inscrits dont 75 visibles à 1 m près, groupe galerie digue', decided: '2026-12-10', entity_id: digue, raw: Dam-demning, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1424 inscrits dont 192 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Ruin (bygningsrest), source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1279 inscrits dont 100 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Kjøttgjemme, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1105 inscrits dont 66 visibles à 1 m près, groupe galerie haug_butte', decided: '2026-12-10', entity_id: butte, raw: Haug, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1097 inscrits dont 288 visibles à 1 m près, groupe galerie mur', decided: '2026-12-10', entity_id: mur, raw: Mur, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1039 inscrits dont 31 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: 'Gruve, alle typer', source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1016 inscrits dont 228 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Nausttuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 896 inscrits dont 457 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Hellegrop, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 855 inscrits dont 179 visibles à 1 m près, groupe galerie steinsetning', decided: '2026-12-10', entity_id: arrangement_de_pierres, raw: Steinsetning, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 851 inscrits dont 30 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Tipphaug/bruddmasser, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 823 inscrits dont 72 visibles à 1 m près, groupe galerie gardshaug_butte_de_ferme', decided: '2026-12-10', entity_id: butte, raw: Gårdshaug, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 777 inscrits dont 303 visibles à 1 m près, groupe galerie charbonniere', decided: '2026-12-10', entity_id: charbonniere, raw: Reismile, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 706 inscrits dont 26 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: 'Batteri, del av festning', source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 704 inscrits dont 59 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Forsvarsverk-installasjon, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 659 inscrits dont 67 visibles à 1 m près, groupe galerie mur', decided: '2026-12-10', entity_id: mur, raw: Ledegjerde, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 488 inscrits dont 29 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Kvernsteinsbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 465 inscrits dont 91 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Kjeller-jordkjeller, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 459 inscrits dont 43 visibles à 1 m près, groupe galerie bygdeborg_fortification', decided: '2026-12-10', entity_id: fortification, raw: Bygdeborg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 447 inscrits dont 70 visibles à 1 m près, groupe galerie mur', decided: '2026-12-10', entity_id: mur, raw: Steinstreng, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 445 inscrits dont 50 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Bunker, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 432 inscrits dont 78 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Stakktuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 426 inscrits dont 9 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Postveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 416 inscrits dont 28 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Steinbrudd (uspesifisert), source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 326 inscrits dont 6 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Sagtuft-ruin, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 323 inscrits dont 12 visibles à 1 m près, groupe galerie enclos — il faudrait en examiner plus pour savoir si ça colle (remarque utilisateur)', decided: '2026-12-10', entity_id: enclos, raw: Gieddi-reingjerde, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 314 inscrits dont 38 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Skjerp, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 259 inscrits dont 4 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Melkegrop, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 252 inscrits dont 23 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Klebersteinsbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 246 inscrits dont 65 visibles à 1 m près, groupe galerie megalithe', decided: '2026-12-10', entity_id: megalithe, raw: Steinring, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 243 inscrits dont 4 visibles à 1 m près, groupe galerie butte', decided: '2026-12-10', entity_id: butte, raw: Vete, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 229 inscrits dont 44 visibles à 1 m près, groupe galerie enclos — il faudrait en examiner plus pour savoir si ça colle (remarque utilisateur)', decided: '2026-12-10', entity_id: enclos, raw: Innhegning, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 206 inscrits dont 0 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Hvilestilling, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 153 inscrits dont 17 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Kirketuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 146 inscrits dont 38 visibles à 1 m près, groupe galerie chemin_creux', decided: '2026-12-10', entity_id: chemin_creux, raw: Geil, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 131 inscrits dont 15 visibles à 1 m près, groupe galerie megalithe', decided: '2026-12-10', entity_id: megalithe, raw: Gravkammer-gravkiste, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 118 inscrits dont 21 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Forrådsgrop, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 112 inscrits dont 21 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Torvuttak, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 95 inscrits dont 54 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Kanonstilling, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 89 inscrits dont 16 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Rideveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 82 inscrits dont 5 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Kavlebru, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 80 inscrits dont 11 visibles à 1 m près, groupe galerie butte', decided: '2026-12-10', entity_id: butte, raw: Mødding, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 80 inscrits dont 32 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Uspesifisert mineral-bergartsbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 78 inscrits dont 20 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Skanse, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 76 inscrits dont 19 visibles à 1 m près, groupe galerie megalithe', decided: '2026-12-10', entity_id: megalithe, raw: Steinkrets, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 72 inscrits dont 8 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Kongeveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 69 inscrits dont 5 visibles à 1 m près, groupe galerie megalithe', decided: '2026-12-10', entity_id: megalithe, raw: Hellekiste, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 69 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Kullgruve, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 68 inscrits dont 7 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Gamme, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 66 inscrits dont 25 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Kvartsbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 61 inscrits dont 6 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Ulvestue, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 60 inscrits dont 13 visibles à 1 m près, groupe galerie mur', decided: '2026-12-10', entity_id: mur, raw: Sperregjerde, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 55 inscrits dont 3 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Kalkbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 52 inscrits dont 20 visibles à 1 m près, groupe galerie digue', decided: '2026-12-10', entity_id: digue, raw: Molo, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 48 inscrits dont 9 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Kirkeruin, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 48 inscrits dont 25 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Grophus, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 46 inscrits dont 1 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Kjølegrop/kjølingsplass, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 44 inscrits dont 14 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Mangeromstuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 42 inscrits dont 0 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Kjerreveg-fransk prinsipp, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 40 inscrits dont 3 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Stallotuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 39 inscrits dont 13 visibles à 1 m près, groupe galerie charbonniere', decided: '2026-12-10', entity_id: charbonniere, raw: Kullhaug, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 33 inscrits dont 9 visibles à 1 m près, groupe galerie mur', decided: '2026-12-10', entity_id: mur, raw: Støttemur, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 27 inscrits dont 5 visibles à 1 m près, groupe galerie digue', decided: '2026-12-10', entity_id: digue, raw: Isdam, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 26 inscrits dont 10 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Kvartsittbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 25 inscrits dont 3 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Klosterruin, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 24 inscrits dont 1 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Diabasbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 22 inscrits dont 18 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Dekningsrom, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 21 inscrits dont 9 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Kommandoplass, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 21 inscrits dont 7 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Verdslig bygningsruin, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 20 inscrits dont 0 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Veg 1 generasjons bilveg - før 1960, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 19 inscrits dont 2 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Utkikkspost, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 19 inscrits dont 1 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Skiferbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 18 inscrits dont 1 visibles à 1 m près, groupe galerie chemin_creux', decided: '2026-12-10', entity_id: chemin_creux, raw: Fegate, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 18 inscrits dont 4 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Militærhistorisk landskap, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 18 inscrits dont 2 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Sæterveg/Stølsveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 17 inscrits dont 7 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Observasjonspost, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 16 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Dagbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 15 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Grorudittbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 14 inscrits dont 1 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Steinbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 13 inscrits dont 0 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Flyttevei, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 11 inscrits dont 2 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Festningsruin, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 10 inscrits dont 0 visibles à 1 m près, groupe galerie amenagement_militaire', decided: '2026-12-10', entity_id: amenagement_militaire, raw: Kasematt, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 9 inscrits dont 2 visibles à 1 m près, groupe galerie mur', decided: '2026-12-10', entity_id: mur, raw: Kirkegårdsmur, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 8 inscrits dont 0 visibles à 1 m près, groupe galerie circular_depression', decided: '2026-12-10', entity_id: circular_depression, raw: Bjørnegrav, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 8 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Kiselbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 7 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Chertbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 6 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Sandsteinsbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 6 inscrits dont 2 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Borg-slott, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 6 inscrits dont 1 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Granittbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 6 inscrits dont 1 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Bastion, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 5 inscrits dont 0 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Kjerrat, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 5 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Myrmalmuttak, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 5 inscrits dont 0 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Forbindelsesveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 5 inscrits dont 3 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Marmorbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 4 inscrits dont 3 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Slottsruin, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 4 inscrits dont 1 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Geistlig bygningsruin, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 4 inscrits dont 0 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: 'Fort, del av festning', source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 4 inscrits dont 1 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Høgfjellsveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 4 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Sjakt, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Bergkrystallbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3 inscrits dont 0 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Kanontårn/donjon, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3 inscrits dont 0 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Klostertuft, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3 inscrits dont 1 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Feltspatbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3 inscrits dont 0 visibles à 1 m près, groupe galerie batiment', decided: '2026-12-10', entity_id: batiment, raw: Ruin (middelalder), source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 3 inscrits dont 1 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Jaspisbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 2 inscrits dont 0 visibles à 1 m près, groupe galerie voie', decided: '2026-12-10', entity_id: voie, raw: Mellomriksveg, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 2 inscrits dont 0 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Forterreng, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1 inscrits dont 0 visibles à 1 m près, groupe galerie fortification', decided: '2026-12-10', entity_id: fortification, raw: Utenverk, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1 inscrits dont 1 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Kalsedonbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Rhyolittbrudd, source_dataset: no_askeladden}
+  - {context: 'enkeltminneart_libelle, 1 inscrits dont 0 visibles à 1 m près, groupe galerie extraction', decided: '2026-12-10', entity_id: extraction, raw: Grønnsteinsbrudd, source_dataset: no_askeladden}
 
 ignored:
   # champ 'type' — fourre-tout et objets sans signature LiDAR
@@ -4982,3 +5112,1932 @@ ignored:
   - {decided: '2026-12-06', raw: wfs_punkt_ikkefredet, source_dataset: dk_fund_og_fortidsminder}
   - {decided: '2026-12-06', raw: wfs_punkt_marin, source_dataset: dk_fund_og_fortidsminder}
   - {decided: '2026-12-06', raw: Ølgod Museum, source_dataset: dk_fund_og_fortidsminder}
+  # no_askeladden — audit 2026-12-10 : groupes ignorés en galerie, 408 types sans relief (bâti debout, objets, structures enfouies, statuts), valeurs non typologiques
+  - {decided: '2026-12-10', raw: Løsfunn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bolig, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kokegrop, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stolpehull, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Boplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bogastelle, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Aktivitetsområde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bygård, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bosetningsspor, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Dyrkingsflate, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bur-stabbur-loft, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Uthus-skjul, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Setervoll, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Heller, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Arran, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Nedgravning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Varde/Varderekke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hensynssone, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tjæremile i myr, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annet arkeologisk enkeltminne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Grav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annet tekn-ind. minne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Driftsbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slagghaug, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skålgrop, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annen bygningsart, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fjøs-stall, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ukjent, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skipsvrak, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ildsted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kirke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Helleristning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kulturlag, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Naust - båthus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Steinkonstruksjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slaggforekomst, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Grenserøys-grensestein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kirkegård, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Låve, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tjæremile, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Utomhuselement (andre), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Steinlegning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skole, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Garasje, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tradisjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bautastein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lagerbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hovedbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sel (seterbu), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Forretningsbygg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sjøhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Områdefredning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Naturdannelse, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gardfar, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fangstinnretning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sidefløy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fjernet kirkebygg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Boligblokk, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hytte-fritid, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Produksjonslokale, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Eldhus-bryggerhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kai-brygge, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Mølleruin-kvernstein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Flatmarksgrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Arbeiderbolig, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kullforekomst, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båtstø, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Teltring, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Åkerrein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fotgrøft til gravhaug, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Steinbu, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Koksteinsforekomst, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Urgrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Forsamlingslokale, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Blestertuft, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kontor, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hospital-sykehjem, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hytte-annet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vegetasjonsmerke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Smie, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Marint løsfunn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Verksted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skyttergrav-løpegrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kvernhus-mølle, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Teknisk bygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brønn-vannpost, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre hager, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Utedo, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Revefelle, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Plass-gårdsrom, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båtfeste, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hule, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Park, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Anker, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fangstinnretning for fisk, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ristning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Overnattingssted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fløtingsskjerm, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ballastrøys, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båtfunn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fabrikkbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Taubanebukker, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stolpe/mast, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ankerplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Veggrille, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kraftstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Badstu-bad-badehus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Innskrift, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stasjonsbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brurele, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Monument-minnesmerke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sag, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vanningsanlegg-renne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skipsdel, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Likkvile, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Varp, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Enebolighage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brakke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kapell, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ovn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ødeåker, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Internat-forlegning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kilde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gravplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Malmlager, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båtoppsett, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vognskjul, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Jernbaneminne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Telefonkiosk, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Røsteplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tunnel, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lysthus-paviljong, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Leirplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Administrativ bygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Beingjemme, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Smieplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tun, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fyr, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Offerstein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vegmerke-rodestein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Depot-forrådskammer, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Røykstue, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Liggesletter og møteplasser, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bistasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hellemaleri, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kalkovn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Museum-galleri, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Torvtørkeplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Koksteinsrøys, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vaktstue, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Landkar/Pilar/Pongtong, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vaskeplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bank-børsbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tjærehjell, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brannlag, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kanal, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lense, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Maskinhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Offersted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bakeri, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skipslast, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fundament, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Spekkovn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Branngrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Oppmålingsmerke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gårdstun, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Offer-depot, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Grøntanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tjærerenne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fengsel-celler, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rørgate, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bakgård, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Port-portal, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vadested, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stikkrenne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Dukkestue-lekestue, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båtvorr/steinkai, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hønsehus-fuglehus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Læge, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Leskur, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Teater-kino-konserthus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Restaurant-kafe, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skinnegang, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Chaussé, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rorbu, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Utskipingsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Offerring, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kjone (tørkehus), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Allé, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hvelvbru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kantine-kjøkken, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Seilingsmerke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ardspor, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Godsbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Trapp, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båtdrag, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annet grøntanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brannstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tårn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Runestein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tollbod, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre plass-gårdsrom, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tre-tuntre, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vognhall-lokomotivstall, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Strandvollgrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Forhage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hellig fjell, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vollanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Melkeplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fellesareal, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kanon/kanonanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Assebaktegrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fyrlykt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hellebru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bjelkebru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vuobman, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Barnehagebygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brønnhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Plass-gårdsrom: Skolegård', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre trafikkanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Melkebod-masstue, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slakteplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Boligfelt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sieidi, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hovedstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Áiti, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stavkirke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Drivhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Markedsplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Russekors, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Treningslokale, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Anneksjonsskilt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hangar, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Steinkar, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bombekrater, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bensinstasjonsbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Runeinnskrift, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annet marint enkeltminne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Magasin, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Steinkors, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Atelier, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Barnehjem, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sengebu, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre gravplasser, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Teglovn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hellig sted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rådhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Måkehus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slipt bergkunst, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Idrettsbane, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Politistasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Dyrkingsspor, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Taubane-linebane, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bibliotekbygning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tinghus-rettslokale, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fiskegjemme, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Apotek, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Badeplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tjærebrenning i gryte, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tingsted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Flyvrak, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slipp, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre grøntanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Steinplatting, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Platebru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Selvskudd for isbjørn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Fiskefartøy: Uspesifisert', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kompassrose, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre tekniske anlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre parker, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Trerekke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bygrunn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hjell, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fallosstein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rettersted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Holdeplass/ventebu, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Krigsgrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Idrettshall, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slusekammer, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lokalrutebåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ferjeleie, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre boligområder, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Melkerampe, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ferjekai, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tømmerskot, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hengebru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Blokkhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kulvert, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hoppbakke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tregjerde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slepebåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Flyplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vokterbolig, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Trallebane, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre idrettsbaner, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Garnfiske, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fangsthytte, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bilferge, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Labyrint, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bålplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Radar, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fagverksbru/Hengverksbru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Steinkjeller, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Barnevernsinstitusjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Telefonlinje, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Boligområde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gårdshage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kryss/Rundkjøring, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Latrine, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skilt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Selskapslokale, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Buebru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Klopp, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kjone - korntørke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vasskraftområder, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hvalfangst, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Åker, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stykkgodsfartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Naturhage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gang- og sykkelveg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gjerde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Enkeltallé, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Signalanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vinsjhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Falkefangeranlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Losfartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slusevokterbolig, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tåkeklokke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tunnelportal, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Dobbeltallé, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gateløp, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sprengverksbru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Dysse, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Scene, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rekkehushage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Naturpark, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Industriområder, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Støpul, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Privat gravsted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Løypestreng, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Minnelund, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Parker, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Antenne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stupetårn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Radiotårn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Redningsfartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Seilbåt: Konkurransebåt', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Torg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kjelehus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Snurper, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ungdomshjem, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Flyslipp-droppsted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Silo, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Uspesifisert passasjerfartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Veg 2-felts bilveg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Uspesifisert spesialfartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vollgrav, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kystrutebåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hulemaleri, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Solur, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Horg-hov, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Masovn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bypark, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Svømmehall, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lokalveg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Klosterfløy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kloster, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Trafikkanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tråler, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Seilsperring, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gangstein/Vadestein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fotballbane, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Pipe, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Husmannshage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Seilbåt: Turbåt', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Siktestasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tørkeplass for sjøsalt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Uspesifisert fritidsbåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Uspesifisert lastefartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bevegelig bru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tennisbane, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tjæreovn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Motorveg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Mødrehjem, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Njalla, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Frukthage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Urtehage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vegknute, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Botanisk hage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tørrlast, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Grøft, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gårdsdam, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Løkkehage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Motorbåt: Turbåt', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Jernbaneferge, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Likeretterstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Leirtak, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skråstagsbru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skyssbåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Motorbåt: Konkurransebåt', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gatetun, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fritt frambygd bru/Kassebru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Utsiktspunkt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tårnkanon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tollbåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Temapark, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ferjeterminal, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skredoverbygg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skoleskip, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Seterhage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Motorseiler: Turbåt', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Motorseiler: Konkurransebåt', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Motorbåt: Uspesifisert', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Slagsted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Mudringsfartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fergekaibru, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Prydhage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rasteplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vegkunst, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Servicebåt: Uspesifisert', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Snøre(jukse), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Campingplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Staudehage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Hage: Skolegård', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Delerøys, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lensmannsbåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Legeskyss, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kystvaktsbåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Havneferge, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gårdsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Idrettspark, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Linebåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Synagoge, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lokkeplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Jernbanepark, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bomstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brønnbåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brannbåt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Badeanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Atriumshage, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '20210217', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'https://data.geonorge.no/sosi/kulturminner/lokaliteter_enkeltminner_sikringssoner', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: KML, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: AUT, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 4 (Automatisk fredning), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Enkeltminne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Lokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sikringssone, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: L-ARK, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-ARK, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Innlandet fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1200', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Trøndelag fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: ukjent, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Agder fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2300', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: IKKEV, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: andre, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: UAV, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bosetning/aktivitetsområde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: typologisk, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vestland fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Buskerud fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2400', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1700', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sametinget, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '9900', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2500', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '000', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: FJE, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Telemark fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kullfremstillingsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '040', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '073', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2000', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Møre og Romsdal fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Akershus fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fangstlokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Østfold fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: L-BVF, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gravminne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Nordland fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vestfold fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Finnmark fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '072', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rogaland fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '020', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 4.2 (Samisk kulturminne fra år 1917 eller eldre), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: skriftligKilde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3422', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Funnsted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '100', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3338', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4204', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3330', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5021', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'KHM, Kulturhistorisk museum, Oslo', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '063', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4206', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4619', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4036', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3428', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3434', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5001', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-TEK, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4225', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4618', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '0301', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3453', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3328', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3435', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: FOR, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: radiologiskC14, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5006', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Troms fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '074', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4227', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3420', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2100', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sysselmesteren på Svalbard, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Riksantikvaren, Hovedkontor', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5025', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gravfelt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4205', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Byantikvaren i Oslo, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Seter/støl, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Jernvinneanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Veganlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 22a (Fredning av byggverk og anlegg i statens eie), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3909', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3452', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5059', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3105', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3411', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Skipsfunn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-BYG, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 14 (Fredning av skipsfunn), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5022', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3441', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2200', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3203', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 8.4 (Dispensasjon), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '075', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3907', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5622', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5042', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3432', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1506', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-MAR, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3107', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: strandlinje, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4222', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4003', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5601', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5603', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5632', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1100', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4207', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4601', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5027', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: VED, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '190', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3424', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3101', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1576', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5037', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5049', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5056', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4214', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4224', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1555', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1563', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1500', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3403', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4226', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '050', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1868', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5035', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '15 (Fredning av bygninger, anlegg m.v. fra nyere tid)', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '192', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3905', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4012', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rydningsrøyslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5612', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3412', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '021', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3413', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5501', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3407', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5057', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5028', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5544', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3431', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5628', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kokegroplokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4642', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3103', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '022', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '191', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annen arkeologisk lokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '041', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3423', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3427', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4622', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '070', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3118', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '180', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3419', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Utmarkskulturminner, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3454', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5041', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3442', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3436', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3418', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3332', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4219', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5610', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3310', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tjærebrenningsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bergkunst, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Vitenskapsmuseet, NTNU (arkeologi)', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3326', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5036', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3448', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4203', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5636', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Krigsminnelokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1813', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5038', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3903', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4640', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-BER, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1840', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5540', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3214', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4022', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5034', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3218', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4026', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4228', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '184', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1103', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: SVL, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1578', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5534', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4612', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4602', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Norges arktiske universitetsmuseum (arkeologi), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 39.1 (Faste kulturminner fra 1945 eller tidligere), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4001', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5052', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3305', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3312', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3451', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3324', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4621', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: OPP, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4631', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tradisjonslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5630', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3417', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4202', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1400', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3401', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '197', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4034', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3228', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Arkeologisk museum, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Universitetsmuseet i Bergen, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3216', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1108', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vandrerute, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3322', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1554', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3207', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3240', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4024', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1134', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5054', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3429', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5605', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '045', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5026', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '030', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1300', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1539', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4005', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4212', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-UTE, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3112', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3433', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4220', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3205', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: muntligKilde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Merkestein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fløtingsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1804', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1119', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4626', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1133', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4032', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3209', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2600', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3238', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3438', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4221', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2900', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3439', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3446', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3421', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1149', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1600', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3226', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3430', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Havneområde, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Mølle/kvernhus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Røysfelt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3320', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4217', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 20 (Fredning av kulturmiljø), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3303', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1875', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1832', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3437', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4620', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1515', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: KOM, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '193', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5520', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4215', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3440', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4216', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '047', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3449', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5512', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5047', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5524', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5503', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Haug/groplokalitet - ubestemt, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '183', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3316', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4617', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1508', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4030', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sagbruk, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4018', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3314', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3336', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5546', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4014', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5614', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bergverk/gruveanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3415', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1579', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5032', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5058', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1845', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Snåsa regionkontor, Sametinget', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1870', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1824', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gjerde/innhegning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '043', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4201', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5043', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1124', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4647', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1806', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1101', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4613', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1865', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Teltboplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5055', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5620', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Humanitær institusjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3405', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1826', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Forsvarsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: PBL, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4223', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5060', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3334', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '170', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '042', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1580', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1860', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3450', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Historisk arkeologisk lokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1577', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3201', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4648', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:30:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5053', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '044', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4028', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4614', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3236', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:29:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1505', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4649', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5607', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5033', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3120', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annen bygningslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4611', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Boligeiendom, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4616', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5007', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5046', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:28:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5530', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1825', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1121', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Felægre, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '182', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1833', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3301', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4644', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5538', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1866', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4651', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4010', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4020', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 8.1 (Dispensasjon), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1122', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5626', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Dam/demningsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1120', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Avkreftet kulturminne, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2520', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2700', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5624', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4650', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Finnmark regionkontor, Sametinget', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1851', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3110', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '181', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vannforsyningsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1531', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3911', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5522', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3443', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Trondheim kommune (5001), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1114', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1566', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3901', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3426', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4646', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1130', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1838', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3425', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3212', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3124', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '160', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1900', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4641', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5532', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Grøntområder, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4213', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4639', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5510', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Båtstøanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3318', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5618', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Norsk Maritimt Museum, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 19 (Fredning av område rundt et fredet kulturminne), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Industrianlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5536', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1146', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1560', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4624', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: STAT, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '053', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1520', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: L-KRK, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1516', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1547', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5634', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Husmannsplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1871', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4643', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1839', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4635', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1160', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1557', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:24', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1853', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1820', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Troms regionkontor, Sametinget', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:41:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:23', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5029', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:17', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1535', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1573', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1827', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:43:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1525', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:45:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4625', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:40:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bygårdsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:42:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annen marin lokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4627', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '174', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '173', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1811', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '194', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1145', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1528', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4218', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Feriested/landsted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3447', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1859', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kirkested, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1532', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bautasteinslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1106', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:26', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3122', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5045', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3220', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4628', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '062', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5616', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '046', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:27:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3414', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Innskrift/ristning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3116', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5516', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3416', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5014', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fiskevær/sjøbruksanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4211', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1848', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4016', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: FPG, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: stilart, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '032', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5031', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5542', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: dendrokronologisk, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '150', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3242', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '061', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3232', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vestfold og Telemark fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1514', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1511', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:44:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: sefrak-registrering, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1812', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4645', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '164', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Handelsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Jernbaneanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4630', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4638', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Forråd/depot, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4615', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Offentlig institusjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '071', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kraftverk, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Rituell/kultisk lokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '031', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '171', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: REG, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1111', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 4.3 (Fredning av byggverk 1537-1649), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '052', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5044', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bergen Sjøfartsmuseum, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1550', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1650', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2800', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '163', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1517', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '185', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '172', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1822', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '195', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fiske- og fangstsystem, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Forlislokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '023', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4637', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4636', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1112', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: BFL, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bruanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ekspedisjonslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 1 (Utgått paragraf), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '051', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Meieri/ysteri, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3234', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kongsgård/slott, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Torvproduksjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1834', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1837', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3222', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1816', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1835', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kulturinstitusjoner/forsamlingshus, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1800', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1874', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5020', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5061', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kirkegårdslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Overnattings-/serveringssted, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1841', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:39:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4632', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1867', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1127', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: innskrift, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5518', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Annen tekn./ind. lokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bergen kommune (4601), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Nordre Nordland regionkontor, Sametinget', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1836', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ankringsplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Folldal kommune (0439), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5514', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bygningsruin, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2022-03-09T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3114', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Handelsplass, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Glass-/keramikk-/teglproduksjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ovnslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1135', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:53:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Herregård/lystgård, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1815', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3224', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '9950', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Statens Naturoppsyn, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Undervisningsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Universitetet i Tromsø, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vegstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kystfort, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Runer/innskrifter, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1151', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '162', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hellegropslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '060', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1144', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 14a (Fredning av båter), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-RUI, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4623', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4633', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5528', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Brønn/kilde/vannpost, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-KRK, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fangstlokalitet (russisk), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Minnesmerke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sjømerke, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Student, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '161', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1856', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 39.4 (Kulturminner yngre enn 1945 med særskilt kulturhistorisk verdi), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Byantikvaren i Bergen, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hamar kommune (3403), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Saemien Sijte, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1828', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:42', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:38:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:39:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '3230', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hvalfangstlokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Idretts-/rekreasjonsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '196', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fartøy, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Molde kommune (1506), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: misvisning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:49:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2510', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '4634', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '5526', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stavanger Museum, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1997-07-31T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:49:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:36', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:49:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:56:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:56:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:39', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:39:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Embetsgård/embetsbolig, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Finansinstitusjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'NTNU-VM, Seksjon for arkeologi og kulturhistorie', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 08, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:01', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 8.2 (Dispensasjon), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 8.3 (Rettevedtak), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Andre museer, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: E-FAR, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fyrstasjon/losstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Kaianlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Nord-Aurdal kommune (3451), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Prestegård, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'Vitenskapsmuseet, NTNU (sjøfart)', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '165', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1818', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2010-12-15T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2019-02-08T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2020-01-24T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2024-03-26T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:31', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:53:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:56', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:14', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Høgskolen i Hedmark, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Norges arktiske universitetsmuseum (samisk-etnografisk), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Telekommunikasjonsanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1900-01-01T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2008-08-21T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:20', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:09', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:50:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:53:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:51', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:22', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:47', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:32:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:36:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:38:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Byanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: KIR, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: LIST, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: NIKU Norsk institutt for kulturminneforskning, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: OPPV, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tromsø kommune (5501), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Tynset kommune (0437), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1979-03-22T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 2 (Utgått paragraf), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2008-06-11T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '201', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2013-06-27T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:12', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:27', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:18', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:49', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:49:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:53:41', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:53:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:05', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:56:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:56:57', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:25', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:44', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:32:02', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:35:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:38:37', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:38:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 3 (Fornminneloven), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Alver kommune (4631), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Bensinstasjon, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: FML, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Hvalrossfangstlokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Klosteranlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Leir, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Norges arktiske universitetsmuseum (sjøfart), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Sunndal kommune (1563), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Universitetet i Bergen, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Verft, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Øyer kommune (3440), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '155', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1660', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '175', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1981-01-07T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1983-11-02T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1988-05-10T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '1991-11-06T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '200', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2006-09-27T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2006-11-08T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2008-09-17T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2019-11-19T00:00:00', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:46:34', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:28', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:30', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:45', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:58', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:47:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:13', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:15', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:16', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:29', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:33', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:35', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:38', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:40', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:48', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:50', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:48:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:52', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:54:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:07', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:11', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:19', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:55:53', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:56:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:03', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:04', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:06', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:57:08', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:21', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T00:58:32', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:46', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:54', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:55', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:31:59', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:32:10', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: '2026-10-28T01:38:43', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Aurland kommune (4641), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Dovre kommune (0511), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Elverum kommune (3420), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Fangeleir, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Farsund kommune (4206), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Flytteveg for rein, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gjemnes kommune (1557), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Gravlund, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Konsulentfirma, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Militæreanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Oppmålingslokalitet, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Ringformet tunanlegg, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Røros kommune (5025), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Stranda kommune (1525), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: 'UiO, IAKH', source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Universitetet i Oslo, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Vaksdal kommune (4628), source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: Viken fylkeskommune, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: enkeltminne_polygones, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: lokalitet_polygones, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: no_askeladden, source_dataset: no_askeladden}
+  - {decided: '2026-12-10', raw: sikringssone_polygones, source_dataset: no_askeladden}
