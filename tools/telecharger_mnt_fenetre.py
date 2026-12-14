@@ -67,6 +67,7 @@ from __future__ import annotations
 
 import argparse
 import email
+import http.client
 import json
 import math
 import os
@@ -111,19 +112,22 @@ class Refus(Exception):
 # ---------------------------------------------------------------- HTTP
 def _get(url: str) -> tuple[bytes, str]:
     req = urllib.request.Request(url, headers={"User-Agent": "archeologia-training-models"})
-    for essai in range(3):
+    # 5 essais : le WMS IGN coupe des transferts en cours de lecture (IncompleteRead, 2 carrés de suite le
+    # 2026-12-14) ; une connexion réinitialisée ou expirée se retente comme une erreur 5xx.
+    essais = 5
+    for essai in range(essais):
         try:
             with urllib.request.urlopen(req, timeout=300, context=_CTX) as r:
                 return r.read(), r.headers.get("Content-Type", "")
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
                 raise Refus(f"{url.split('?')[0]} : HTTP {e.code} — le service exige un compte ou un jeton")
-            if e.code < 500 or essai == 2:
+            if e.code < 500 or essai == essais - 1:
                 raise
-        except urllib.error.URLError:
-            if essai == 2:
+        except (urllib.error.URLError, http.client.IncompleteRead, ConnectionError, TimeoutError):
+            if essai == essais - 1:
                 raise
-        time.sleep(3 * (essai + 1))
+        time.sleep(5 * (essai + 1))
     raise AssertionError("inatteignable")
 
 
