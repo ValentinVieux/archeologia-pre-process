@@ -58,7 +58,7 @@ colle les sorties de cellules : les valider une à une.
   superposer dans `EVAL_BASELINES` (mêmes tuiles, même machine : jamais mélanger
   un cache Colab et un cache local), fusions dans `EVAL_FUSIONS` ; puis
   `verif_courbes_eval.py` dans la même cellule, verdict CONFORME exigé, puis la
-  cellule imprime l'**étude du seuil** (bloc `etude_seuil`). Sur le poste (venv_adaf)
+  cellule imprime l'**étude du seuil** (bloc `etude_seuil`). Sur le poste (venv_adaf_cu128)
   seulement pour une éval a posteriori ou une superposition hors Colab. Sorties dans
   `runs/training/<run>/evaluation/` du Drive :
   `metriques_eval.json` (CANONIQUE — seuils F1-max global + par classe, bloc
@@ -102,7 +102,7 @@ colle les sorties de cellules : les valider une à une.
   mesurés, zones apprises, « sans mesure »). Un lancement raté se supprime AVANT, sinon il
   apparaît en `RUN_SANS_POIDS_NI_EVAL`.
 - **Section 11 non exécutée dans Colab** (cas 2026-09-08) : éval sur le poste, en
-  chaîne (venv_adaf, un seul job CUDA) : (1) éval canonique `runs/training/<run>/
+  chaîne (venv_adaf_cu128, un seul job CUDA) : (1) éval canonique `runs/training/<run>/
   evaluation/` = nouveau modèle + modèle DÉPLOYÉ de la même famille superposés (même
   tâche) ; (2) concurrents d'une autre tâche (seg vs det) dans `comparaison_<vs>/`
   séparé ; (3) planche 3 modèles depuis les caches (`planche_principale` /
